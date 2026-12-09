@@ -1,0 +1,838 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業2-飲料店視覺傳達研究</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3dfcca07-25fd-80f5-be2d-ffca8fb21870" class="page sans"><header><h1 class="page-title" dir="auto">作業2-飲料店視覺傳達研究</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Tags</th><td></td></tr></tbody></table></header><div class="page-body"><h1 id="3dfcca07-25fd-8017-b1d7-de7bf9ffbacb" class="" dir="auto">得正 OOLONG TEA PROJECT｜從一杯烏龍茶開始的品牌計劃</h1><blockquote id="3dfcca07-25fd-80f9-bdb2-c8350b88c11d" class="" dir="auto"><strong>A new project starts with a cup of oolong tea.</strong></blockquote><hr id="3dfcca07-25fd-807f-8358-c55e48e9e503" dir="auto"/><h2 id="3dfcca07-25fd-80f8-ba62-fbbeafd3750b" class="" dir="auto">01｜案例介紹</h2><h3 id="3dfcca07-25fd-80fc-a106-c98564c4d654" class="" dir="auto">品牌基本資料</h3><ul id="3dfcca07-25fd-80d6-b4c3-c550ee63a923" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>品牌名稱：</strong> 得正 DE JENG</li></ul><ul id="3dfcca07-25fd-8004-ae37-c1d50e9262aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>英文名稱：</strong> OOLONG TEA PROJECT</li></ul><ul id="3dfcca07-25fd-80bf-8aeb-ebe1653b4d1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>創立時間：</strong> 2020 年</li></ul><ul id="3dfcca07-25fd-80e0-a6cf-fd4eb7e95025" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>品牌起源：</strong> 台中</li></ul><ul id="3dfcca07-25fd-8052-b445-fab9eadb6b6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>品牌核心：</strong> 烏龍茶</li></ul><ul id="3dfcca07-25fd-80c4-a612-d4a2ed060c4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主要特色：</strong> 透過不同發酵、焙火程度，呈現烏龍茶不同的風味</li></ul><ul id="3dfcca07-25fd-80a4-a9bc-dc8b73411ff5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>品牌關鍵字：</strong> 烏龍茶、井／#、Project、現代感、生活風格</li></ul><p id="3dfcca07-25fd-80ee-bf50-cdc02527d6ee" class="" dir="auto">得正從一杯烏龍茶出發，不只希望販售手搖飲，也試圖將傳統茶文化重新轉化成符合當代生活的品牌體驗。</p><p id="3dfcca07-25fd-80e3-955a-ea9322bdfa8c" class="" dir="auto">相較於直接使用茶葉、茶杯等常見茶飲符號，得正採用高度簡化的「井／#」作為核心識別，並以 <strong>OOLONG TEA PROJECT</strong> 定義品牌，使「喝烏龍茶」不只是購買一杯飲料，而像是一項持續進行的生活風格計劃。</p><hr id="3dfcca07-25fd-8041-86f7-cbd9805c6b68" dir="auto"/><h2 id="3dfcca07-25fd-80c3-9965-e707270776f0" class="" dir="auto">02｜「得正」的品牌名稱</h2><p id="3dfcca07-25fd-80dd-9605-c76d6f974a04" class="" dir="auto">得正曾如此解釋品牌名稱：</p><blockquote id="3dfcca07-25fd-807d-925e-e36ac5e01627" class="" dir="auto"><strong>行得正、坐得正、萬事得正。<br/>取名得正，得正業、得正心。</strong></blockquote><p id="3dfcca07-25fd-80cd-bb81-ebcd329392bd" class="" dir="auto">因此，「正」不只是品牌名稱，也包含正直、端正、規矩等品牌性格。</p><p id="3dfcca07-25fd-8023-90f7-ee8bdda2066f" class="" dir="auto">另外，網路上也有人將「得正」聯想到數學證明完成時的「得證」。目前沒有資料證明這是品牌最初命名的官方寓意，因此較適合作為「消費者產生的延伸解讀」，而非官方設定。</p><p id="3dfcca07-25fd-8010-8b21-f315c2ce8a33" class="" dir="auto">這也讓我注意到：品牌的意義未必完全由設計者決定。當一個識別保留一定的抽象性，消費者也可能在既有品牌故事之外，產生自己的理解。</p><hr id="3dfcca07-25fd-80d0-a130-f9f11980717a" dir="auto"/><h2 id="3dfcca07-25fd-80a2-b689-c9d95b19cf7f" class="" dir="auto">03｜Logo：「井」也是「#」</h2><h3 id="3dfcca07-25fd-80eb-a2c8-d63ae22379c4" class="" dir="auto">井｜傳統</h3><p id="3dfcca07-25fd-806d-8594-c3551544399f" class="" dir="auto">得正對 Logo 的解釋中，「井」具有多層意義：</p><ul id="3dfcca07-25fd-80dc-b66c-e34a372e0408" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古代聚落共同的飲用水來源</li></ul><ul id="3dfcca07-25fd-80b9-a1f2-d835146d23be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人與人生活的連結</li></ul><ul id="3dfcca07-25fd-802a-95d0-f3129e1071bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">煮飯、燒茶、過日子的地方</li></ul><ul id="3dfcca07-25fd-80e5-b402-d705c5fe848e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整齊、秩序、規矩</li></ul><p id="3dfcca07-25fd-80f6-8981-e921214ff2e1" class="" dir="auto">因此，「井」不只是因為「泡茶需要水」。</p><p id="3dfcca07-25fd-806c-99a0-c4e7d54c0d6a" class="" dir="auto">它同時連結了：</p><p id="3dfcca07-25fd-8072-bae8-d59c4ece1466" class="" dir="auto"><strong>水源 → 聚落 → 人與人的關係 → 日常生活 → 茶</strong></p><p id="3dfcca07-25fd-801a-b1d3-f9f2b28d7826" class="" dir="auto">而「井」所具有的整齊、秩序與規矩，又可以與品牌名稱中的「正」互相呼應。</p><h3 id="3dfcca07-25fd-802b-8278-d2786ee93d6f" class="" dir="auto">#｜現代</h3><p id="3dfcca07-25fd-8015-b432-c3db31612718" class="" dir="auto">同一個符號放到現代，又可以被理解成社群媒體中的 <strong>Hashtag #</strong>：</p><ul id="3dfcca07-25fd-808f-9782-fb31ac7f6a34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標籤</li></ul><ul id="3dfcca07-25fd-80d6-ab1a-e11fc9e107d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重點</li></ul><ul id="3dfcca07-25fd-8040-b06d-c61a6b60fb92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群</li></ul><ul id="3dfcca07-25fd-805f-87d9-de00fdc4fabb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">年輕文化</li></ul><ul id="3dfcca07-25fd-8018-9252-c1c8ab2cd131" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人與人的連結</li></ul><p id="3dfcca07-25fd-809d-a1dc-d08ea937de86" class="" dir="auto">
+</p><p id="3dfcca07-25fd-8030-8e3d-d983271acf7b" class="" dir="auto">
+</p><p id="3dfcca07-25fd-8070-8236-f2d123b10d8c" class="" dir="auto">
+</p><p id="3dfcca07-25fd-802c-ae60-c8778a4b207b" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80f0-a28d-c90ad26e46fe" class="" dir="auto">因此，「井／#」形成一個很有趣的古今對照：</p><table id="3dfcca07-25fd-808e-8a15-ca03a0283130" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3dfcca07-25fd-80ac-bc3d-f457576e6f06" dir="ltr"><th id=";JIq" class="simple-table-header-color simple-table-header">古代的「井」</th><th id="@:x[" class="simple-table-header-color simple-table-header">現代的「#」</th></tr></thead><tbody><tr id="3dfcca07-25fd-8014-ab31-ea22d3c60de4" dir="ltr"><td id=";JIq" class="">聚落</td><td id="@:x[" class="">社群</td></tr><tr id="3dfcca07-25fd-8083-8ec8-e3c9f42782f9" dir="ltr"><td id=";JIq" class="">人們聚集於井邊</td><td id="@:x[" class="">人們聚集於社群平台</td></tr><tr id="3dfcca07-25fd-8015-9954-c5a2601f06f4" dir="ltr"><td id=";JIq" class="">共同水源</td><td id="@:x[" class="">共同話題</td></tr><tr id="3dfcca07-25fd-80b4-976f-f3f260f2d89f" dir="ltr"><td id=";JIq" class="">連結村落生活</td><td id="@:x[" class="">連結具有相同興趣的人</td></tr><tr id="3dfcca07-25fd-8062-9e38-ef0ce1c28f6e" dir="ltr"><td id=";JIq" class="">煮飯、燒茶、生活</td><td id="@:x[" class="">分享、標記、交流</td></tr></tbody></table><p id="3dfcca07-25fd-80a9-b12e-f0731b33486f" class="" dir="auto">兩者雖然來自不同時代，卻都具有「<strong>將人連結起來</strong>」的功能。</p><hr id="3dfcca07-25fd-80b6-bd1f-ffa53192c6b3" dir="auto"/><h2 id="3dfcca07-25fd-8026-9f04-f593879d297b" class="" dir="auto">04｜為什麼不是「分店」，而是「計劃」？</h2><p id="3dfcca07-25fd-8096-80c3-e792217ea1bf" class="" dir="auto">得正的英文名稱並不是「DE JENG TEA SHOP」，而是：</p><blockquote id="3dfcca07-25fd-80c4-81bf-c16204f09898" class="" dir="auto"><strong>OOLONG TEA PROJECT</strong></blockquote><p id="3dfcca07-25fd-8072-97f5-d5c0bb5e4092" class="" dir="auto">因此，各地據點也不只是「○○店」，而是稱作「○○計劃」。</p><p id="3dfcca07-25fd-8085-9939-f14458bc9f01" class="" dir="auto">例如：</p><blockquote id="3dfcca07-25fd-808f-9f9e-c103c500fa40" class="" dir="auto">台北大安計劃<p id="3dfcca07-25fd-80ef-8833-d47bff83364c" class="" dir="auto">韓國計劃</p><p id="3dfcca07-25fd-807d-baf2-c60a77872a68" class="" dir="auto">香港計劃</p><p id="3dfcca07-25fd-80b2-b5e4-d44eba6f95d2" class="" dir="auto">美國計劃</p></blockquote><p id="3dfcca07-25fd-801d-af4c-eedc5da70233" class="" dir="auto">這讓每一間門市不像單純複製出來的連鎖店，而像是「烏龍茶計劃」在不同城市的一次落地。</p><p id="3dfcca07-25fd-800e-b829-d34547b893d7" class="" dir="auto">可以理解成：</p><p id="3dfcca07-25fd-80d4-ba9e-e606de98cd6b" class="" dir="auto"><strong>OOLONG TEA PROJECT</strong></p><p id="3dfcca07-25fd-803b-b5a7-c755768a3216" class="" dir="auto">↓</p><p id="3dfcca07-25fd-80d4-b9a2-c07738502a90" class="" dir="auto">不同城市、不同據點</p><p id="3dfcca07-25fd-8015-89fd-f1d88c76a9b8" class="" dir="auto">↓</p><p id="3dfcca07-25fd-80ab-86c9-cb0b77ba63d9" class="" dir="auto">一個又一個新的「計劃」</p><p id="3dfcca07-25fd-809d-b1c4-e1d8ced9bf49" class="" dir="auto">「Project」也讓品牌未來可以自然延伸到聯名、海外市場、超商商品與其他形式，而不必侷限於「開飲料店」。</p><hr id="3dfcca07-25fd-80eb-93a0-fb67602198f8" dir="auto"/><h2 id="3dfcca07-25fd-80c3-8faf-d8f16b8e404a" class="" dir="auto">05｜品牌視覺與周邊商品</h2><div id="3dfcca07-25fd-80c9-a695-e097c0628cf4" class="column-list" data-notion-column-list="" dir="auto"><div id="3dfcca07-25fd-806f-8e5b-fd6f0a0089ce" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3dfcca07-25fd-803b-a781-ef6774a57052" class="image" data-notion-image="images/dejeng-bag.png" dir="ltr"><a href="images/dejeng-bag.png"><img style="width:314.9921875px" src="images/dejeng-bag.png"/></a></figure><figure id="3dfcca07-25fd-80ee-954e-c17f8d794a22" class="image" data-notion-image="images/dejeng-tea-keychain.png" dir="ltr"><a href="images/dejeng-tea-keychain.png"><img style="width:314.9921875px" src="images/dejeng-tea-keychain.png"/></a></figure></div><div id="3dfcca07-25fd-8091-835d-c7df66aec5d4" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3dfcca07-25fd-8013-be14-c3bc2085de3d" class="image" data-notion-image="images/dejeng-blue-cup-bag.png" dir="ltr"><a href="images/dejeng-blue-cup-bag.png"><img style="width:691.9921875px" src="images/dejeng-blue-cup-bag.png"/></a></figure><figure id="3dfcca07-25fd-8090-8e04-f97aefd94564" class="image" data-notion-image="images/dejeng-accessory.png" dir="ltr"><a href="images/dejeng-accessory.png"><img style="width:314.9921875px" src="images/dejeng-accessory.png"/></a></figure><p id="3dfcca07-25fd-8071-88de-d8ac98a71720" class="" dir="auto">
+</p></div></div><p id="3dfcca07-25fd-8055-8511-ceaa15fe2f75" class="" dir="auto">從得正的提袋、杯袋、鑰匙圈及海外限定周邊，可以觀察到幾個反覆出現的視覺元素：</p><ul id="3dfcca07-25fd-806c-b1cc-f92af6dd6546" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>井／# Logo</strong></li></ul><ul id="3dfcca07-25fd-80fb-aed2-d61d73b04c75" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>品牌藍</strong></li></ul><ul id="3dfcca07-25fd-80f6-bce4-fc8f165560af" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>OOLONG TEA PROJECT</strong></li></ul><ul id="3dfcca07-25fd-80da-a855-f4f8113b0ad4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量留白</li></ul><ul id="3dfcca07-25fd-80c1-b084-db3e2786f222" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡潔、具有秩序感的排版</li></ul><ul id="3dfcca07-25fd-8001-8b33-eb942f548dc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶杯與茶湯顏色</li></ul><ul id="3dfcca07-25fd-80ce-b152-c3bd8e6f3f34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同烏龍茶款的視覺化</li></ul><ul id="3dfcca07-25fd-8040-970b-d2cdd306b74c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">門市／「計劃」本身也成為圖像元素</li></ul><p id="3dfcca07-25fd-800b-8ae8-eab394d8e5c6" class="" dir="auto">值得注意的是，得正並不是單純把 Logo 印到各種商品上。</p><p id="3dfcca07-25fd-80ed-ae87-d86972c05787" class="" dir="auto">例如將 Spring、Light、Dark 不同烏龍茶的茶湯顏色製作成茶杯造型鑰匙圈，就是將「產品特色」進一步轉變成「品牌符號」。</p><p id="3dfcca07-25fd-80bb-80c5-fdfd22547e60" class="" dir="auto">即使在韓國限定商品中加入愛心、手寫字與較可愛的元素，仍保留品牌藍、#、茶杯及 OOLONG TEA 等核心識別。</p><p id="3dfcca07-25fd-8049-8920-de29358463d5" class="" dir="auto">因此可以理解為：</p><blockquote id="3dfcca07-25fd-80c0-bb50-e1f9603f61ba" class="" dir="auto"><strong>固定的品牌核心 × 可因市場改變的表現方式</strong></blockquote><p id="3dfcca07-25fd-80c7-9031-dfce0838d691" class="" dir="auto">這也讓品牌在不同商品、不同國家與不同聯名中，仍然保有一致的「得正感」。</p><hr id="3dfcca07-25fd-8006-a4d9-c0e671ecf173" dir="auto"/><h2 id="3dfcca07-25fd-809b-9a93-d06f277a3fef" class="" dir="auto">06｜現場實拍照片</h2><p id="3dfcca07-25fd-80af-a08c-d81f3f34e4da" class="" dir="auto">於中午12:30最尖峰時期購買「芝士奶蓋烘吉茶」，現場工作人員6位，等待了10分鐘。</p><p id="3dfcca07-25fd-80bc-80a5-d998d765956f" class="" dir="auto">顧客有男有女，女性偏多，但不能排除是因為「得正政大計畫」周邊女性比本就比較高。</p><div id="3dfcca07-25fd-802b-ae01-cd04c5c85746" class="column-list" data-notion-column-list="" dir="auto"><div id="3dfcca07-25fd-803d-9edf-de76026fd415" style="width:33.333333333333336%" class="column" data-notion-column-ratio="0.33333333333333337" dir="auto"><figure id="3dfcca07-25fd-80db-a197-e691e12826ed" class="image" data-notion-image="images/dejeng-store-menu.jpg" dir="ltr"><a href="images/dejeng-store-menu.jpg"><img src="images/dejeng-store-menu.jpg"/></a></figure></div><div id="3dfcca07-25fd-8026-8cec-f1b66e002bae" style="width:33.333333333333336%" class="column" data-notion-column-ratio="0.33333333333333337" dir="auto"><figure id="3dfcca07-25fd-8020-b7aa-de4bc6f84fc9" class="image" data-notion-image="images/dejeng-store-counter.jpg" dir="ltr"><a href="images/dejeng-store-counter.jpg"><img src="images/dejeng-store-counter.jpg"/></a></figure></div><div id="3dfcca07-25fd-80f9-91c4-f94f7d223e48" style="width:33.33333333333333%" class="column" data-notion-column-ratio="0.3333333333333333" dir="auto"><figure id="3dfcca07-25fd-8087-933d-cd0561b02f92" class="image" data-notion-image="images/dejeng-store-drink.jpg" dir="ltr"><a href="images/dejeng-store-drink.jpg"><img src="images/dejeng-store-drink.jpg"/></a></figure></div></div><hr id="3dfcca07-25fd-8035-a6e2-c25e8908c4f4" dir="auto"/><h2 id="3dfcca07-25fd-806f-a5a0-d13bec327176" class="" dir="auto">07｜得正的產品核心</h2><p id="3dfcca07-25fd-80dc-acc9-fbac20389679" class="" dir="auto">得正最核心的產品並不是「很多不同口味的飲料」，而是<strong>烏龍茶本身</strong>。</p><p id="3dfcca07-25fd-8075-8ce9-d8b031dd3f2b" class="" dir="auto">品牌透過不同的發酵、焙火程度呈現烏龍茶不同的風味，例如：</p><p id="3dfcca07-25fd-800c-8e14-fd130fbd92f2" class="" dir="auto"><strong>春烏龍 → 輕盈、清爽</strong></p><p id="3dfcca07-25fd-80df-b504-fb4186903157" class="" dir="auto"><strong>輕烏龍 → 淡雅、溫潤</strong></p><p id="3dfcca07-25fd-809b-b3a9-fa8f2e533c62" class="" dir="auto"><strong>焙烏龍 → 焙火、醇厚</strong></p><p id="3dfcca07-25fd-8080-a374-fa5d44cade2f" class="" dir="auto"><strong>緋烏龍 → 重發酵、熟果與蜜香</strong></p><p id="3dfcca07-25fd-80a8-8026-eb79a1835450" class="" dir="auto">再從這些茶底向外延伸：</p><blockquote id="3dfcca07-25fd-8073-adc8-efbcee7df647" class="" dir="auto"><strong>烏龍原茶</strong><br/>↓<br/><strong>奶茶／鮮奶</strong><br/>↓<br/><strong>水果茶</strong><br/>↓<br/><strong>芝士奶蓋</strong><br/>↓<br/><strong>其他茶風味探索</strong></blockquote><hr id="3dfcca07-25fd-8025-b378-cd60ffe33ddb" dir="auto"/><h2 id="3dfcca07-25fd-80bf-89a5-df4daa204ffb" class="" dir="auto">08｜烘吉茶：不是烏龍，為什麼出現在得正？</h2><p id="3dfcca07-25fd-80b3-ba61-eb58954bcc43" class="" dir="auto">烘吉茶是得正很有意思的產品延伸。</p><p id="3dfcca07-25fd-80b0-b1d4-c3deb3da65f8" class="" dir="auto">它以日本 <strong>Hojicha（焙茶）</strong> 為概念，加入得正自己的烏龍元素，因此並不能單純視為得正原本的烏龍系列。</p><p id="3dfcca07-25fd-8040-a65a-d5abfad64f65" class="" dir="auto">它比較像是：</p><blockquote id="3dfcca07-25fd-8073-8622-c285eb65dba1" class="" dir="auto"><strong>從「烏龍茶」出發 → 延伸到「焙火茶香」 → 探索其他茶飲可能</strong></blockquote><p id="3dfcca07-25fd-80e5-8262-e410439195fe" class="" dir="auto">這也讓我認為，得正的定位正在從：</p><p id="3dfcca07-25fd-806d-a5d1-c77c618f2c69" class="" dir="auto"><strong>「只賣烏龍茶的品牌」</strong></p><p id="3dfcca07-25fd-80a0-b71d-d2b5f54ca40e" class="" dir="auto">逐漸變成：</p><p id="3dfcca07-25fd-8079-8a1e-f580c8b6110a" class="" dir="auto"><strong>「以烏龍茶為核心與起點的現代茶飲品牌」</strong></p><hr id="3dfcca07-25fd-8044-adf6-dff7336c5b5b" dir="auto"/><h1 id="3dfcca07-25fd-8026-97de-e7e0437aab3f" class="" dir="auto">09｜如果第一次喝得正，我推薦這三杯</h1><h2 id="3dfcca07-25fd-80d9-b849-da67e70c00b8" class="" dir="auto">① 焙烏龍</h2><p id="3dfcca07-25fd-805d-97d7-e00ba0cddfbb" class="" dir="auto"><strong>定位：品牌代表作</strong></p><p id="3dfcca07-25fd-8031-a0a3-fb51bd335228" class="" dir="auto">如果只能選一杯來理解「得正是什麼」，我會選焙烏龍。</p><p id="3dfcca07-25fd-80fb-b6e2-df2530bd5e7b" class="" dir="auto">它最直接呈現得正以不同焙火程度探索烏龍茶風味的品牌核心。</p><blockquote id="3dfcca07-25fd-800e-8b2e-d177c447d78a" class="" dir="auto">適合：第一次想認識「得正」的人。</blockquote><hr id="3dfcca07-25fd-80d0-be03-d0e288f29a2e" dir="auto"/><h2 id="3dfcca07-25fd-80e1-868e-e5aad79a0fed" class="" dir="auto">② 芝士奶蓋春烏龍</h2><p id="3dfcca07-25fd-80e5-a1ef-e61407e458da" class="" dir="auto"><strong>定位：大眾入口款</strong></p><p id="3dfcca07-25fd-806d-9ee6-c7aed6ad0e36" class="" dir="auto">春烏龍的清爽茶香搭配較濃郁的芝士奶蓋，可以呈現：</p><blockquote id="3dfcca07-25fd-800c-95c6-d5eb3d8170ff" class="" dir="auto"><strong>清爽茶香 × 濃厚奶蓋</strong></blockquote><p id="3dfcca07-25fd-8024-98fc-cc4fc39f6728" class="" dir="auto">它也代表得正如何將原本的烏龍茶核心，轉化成更具有享受感、更容易接近的手搖飲。</p><blockquote id="3dfcca07-25fd-80c8-bcbf-ebdfb4c9f48e" class="" dir="auto">適合：第一次喝得正、但不一定習慣喝純茶的人。</blockquote><hr id="3dfcca07-25fd-8085-bb8e-e60aa5332d22" dir="auto"/><h2 id="3dfcca07-25fd-804f-9512-ea0f40f1070b" class="" dir="auto">③ 烘吉鮮奶</h2><p id="3dfcca07-25fd-80ed-9900-d6aa03d0477a" class="" dir="auto"><strong>定位：品牌延伸款</strong></p><p id="3dfcca07-25fd-803e-a6b0-d6a44990e2a4" class="" dir="auto">烘吉鮮奶可以代表得正如何從烏龍茶核心，繼續探索其他焙火茶香。</p><p id="3dfcca07-25fd-801d-bf0f-d4858979ec9a" class="" dir="auto">因此三杯可以形成：</p><blockquote id="3dfcca07-25fd-8046-a3db-c52cf647b281" class="" dir="auto"><strong>焙烏龍</strong><br/>→ 得正的「核心」<p id="3dfcca07-25fd-80c1-8564-da6f84591a3d" class="" dir="auto"><strong>芝士奶蓋春烏龍</strong><br/>→ 核心如何轉變成大眾手搖飲</p><p id="3dfcca07-25fd-806e-897f-fddc72cf4508" class="" dir="auto"><strong>烘吉鮮奶</strong><br/>→ 品牌如何向其他茶風味延伸</p></blockquote><hr id="3dfcca07-25fd-8099-811d-e847f45190bf" dir="auto"/><h1 id="3dfcca07-25fd-80cf-b04b-c934e975e9a0" class="" dir="auto">10｜市場與競爭</h1><p id="3dfcca07-25fd-800c-b955-d81a3e143aa5" class="" dir="auto">得正於 2020 年從台中起家，目前已經從區域型品牌逐漸發展成全台連鎖品牌，並開始向韓國、香港、美國等海外市場發展。</p><p id="3dfcca07-25fd-80ae-aaa3-ee770301e0a8" class="" dir="auto">如果從「以茶本身建立品牌特色」來看，較適合與得正比較的競爭品牌包括：</p><h3 id="3dfcca07-25fd-8040-94a1-d166192b1a31" class="" dir="auto">可不可熟成紅茶</h3><p id="3dfcca07-25fd-806c-a613-c4a2928bc0aa" class="" dir="auto"><strong>得正：烏龍茶 × 現代 Project</strong></p><p id="3dfcca07-25fd-803e-940d-d9389dc9d1f8" class="" dir="auto"><strong>可不可：熟成紅茶 × 復古茶行</strong></p><p id="3dfcca07-25fd-80ab-955b-ff5b03c1b027" class="" dir="auto">兩者都不是單純用「飲料很多」建立品牌，而是以特定茶類與完整的品牌世界觀形成差異。</p><h3 id="3dfcca07-25fd-80fc-a7b2-d5aa972b0657" class="" dir="auto">龜記</h3><p id="3dfcca07-25fd-80d9-863a-eebcd303cce4" class="" dir="auto">強調台灣茶底與水果茶，與得正在「茶味型手搖飲」市場具有一定程度的重疊。</p><h3 id="3dfcca07-25fd-80ba-bfbd-c55ad9af1096" class="" dir="auto">烏弄</h3><p id="3dfcca07-25fd-801c-b595-eb2c26d4f70a" class="" dir="auto">同樣以台灣茶、烏龍茶建立產品特色，因此與得正的核心產品定位相近。</p><p id="3dfcca07-25fd-808a-b3d3-fbd037f6d621" class="" dir="auto">而 50嵐、CoCo、迷客夏、麻古等大型手搖品牌，則屬於更廣義的市場競爭者。</p><hr id="3dfcca07-25fd-8040-ab47-c59e4dfdb7be" dir="auto"/><h1 id="3dfcca07-25fd-8013-bf6f-e0cbf5f4c160" class="" dir="auto">11｜聯名：得正 × fwee</h1><p id="3dfcca07-25fd-801c-acda-f8a7a715ea58" class="" dir="auto">得正曾與韓系美妝品牌 fwee 合作，推出聯名飲品及限量唇釉小樣。</p><p id="3dfcca07-25fd-80e5-bfb7-e439728bd544" class="" dir="auto">這次合作很值得注意，因為它不是單純：</p><blockquote id="3dfcca07-25fd-80a8-9457-dc879b0bd99d" class="" dir="auto"><strong>Logo A + Logo B = 聯名</strong></blockquote><p id="3dfcca07-25fd-806a-9f07-cd62f3f8e2a4" class="" dir="auto">而是將 fwee「奶昔唇釉」的色彩、質地概念，轉化成飲料產品。</p><h3 id="3dfcca07-25fd-80cc-88fc-edd31ae3af78" class="" dir="auto">聯名的目的</h3><p id="3dfcca07-25fd-80cd-80f2-e6f0ef2a6b5c" class="" dir="auto">可能包括：</p><ul id="3dfcca07-25fd-8023-ad51-fd0578e46b7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">接觸原本不一定會喝得正的美妝消費者</li></ul><ul id="3dfcca07-25fd-808f-a4f8-e799162ee512" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製造社群討論與話題</li></ul><ul id="3dfcca07-25fd-80e4-8d0f-e37dadd3d69f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過限量商品形成 FOMO</li></ul><ul id="3dfcca07-25fd-8047-a51e-d4e66710411b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓消費者第一次走進得正</li></ul><ul id="3dfcca07-25fd-80a4-8742-fc17e289ef92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將聯名品牌的消費者轉換成得正顧客</li></ul><p id="3dfcca07-25fd-80c3-8d54-ed0f4b570fe4" class="" dir="auto">但這也產生一個問題：</p><blockquote id="3dfcca07-25fd-8023-b256-e53d35459af6" class="" dir="auto"><strong>如果消費者只是為了唇釉而來，唇釉送完後，他還願不願意買飲料？</strong></blockquote><p id="3dfcca07-25fd-80d5-819c-ddc86d76acff" class="" dir="auto">因此，聯名真正值得觀察的並不是「限量商品有沒有搶完」，而是：</p><blockquote id="3dfcca07-25fd-806e-86a8-d97750779fa3" class="" dir="auto"><strong>聯名替品牌帶來多少原本不會接觸得正的人？其中又有多少人在活動結束後因為產品本身留下來？</strong></blockquote><hr id="3dfcca07-25fd-8053-bbd9-d3b5e1bcc388" dir="auto"/><h1 id="3dfcca07-25fd-805f-aee3-c1330b329e31" class="" dir="auto">12｜為什麼手搖品牌還要進超商？</h1><p id="3dfcca07-25fd-8076-a112-c6e4c38b0b2e" class="" dir="auto">台灣手搖飲門市非常密集，因此超商聯名的目的並不只是解決「買不到得正」。</p><p id="3dfcca07-25fd-8061-a2dc-e510888977d2" class="" dir="auto">更重要的是增加不同的<strong>消費情境</strong>。</p><h3 id="3dfcca07-25fd-8016-babe-fb184f8d1d90" class="" dir="auto">手搖門市</h3><blockquote id="3dfcca07-25fd-8013-8c59-cfe443d06ae7" class="" dir="auto">想喝得正<p id="3dfcca07-25fd-80a1-a6df-cbbd6b4de7f4" class="" dir="auto">→ 找門市</p><p id="3dfcca07-25fd-8078-98c4-d418b7a54f70" class="" dir="auto">→ 選飲料</p><p id="3dfcca07-25fd-8046-b6ad-e114bc8a7352" class="" dir="auto">→ 選甜度冰量</p><p id="3dfcca07-25fd-80ed-8fb4-e190d5a5adfb" class="" dir="auto">→ 等待製作</p></blockquote><h3 id="3dfcca07-25fd-805a-a497-dc749b95a3d6" class="" dir="auto">超商商品</h3><blockquote id="3dfcca07-25fd-8026-8e25-d581cf9e920c" class="" dir="auto">原本只是去買早餐／午餐<p id="3dfcca07-25fd-8046-a1cb-c8d3f9ac2683" class="" dir="auto">→ 看到得正</p><p id="3dfcca07-25fd-8028-b6d0-fbaf47b9b2cc" class="" dir="auto">→ 順手購買</p></blockquote><p id="3dfcca07-25fd-8040-b3e7-c0cd8e8125f8" class="" dir="auto">因此：</p><blockquote id="3dfcca07-25fd-80d7-b934-c59390edb937" class="" dir="auto"><strong>門市展店是在增加「地點」；<br/>超商聯名是在增加「喝到這個品牌的情境」。</strong></blockquote><p id="3dfcca07-25fd-800d-8dec-d116077e61d0" class="" dir="auto">同時也能讓品牌從：</p><p id="3dfcca07-25fd-8034-9947-ee62ede9f82a" class="" dir="auto"><strong>「一家手搖飲店」</strong></p><p id="3dfcca07-25fd-80dd-8715-f5d9efc70135" class="" dir="auto">逐漸轉變成：</p><p id="3dfcca07-25fd-80fa-9b15-c24d41fb68bf" class="" dir="auto"><strong>「以烏龍茶為核心的茶飲品牌」</strong></p><hr id="3dfcca07-25fd-80d1-b8b0-fb29c3487300" dir="auto"/><h1 id="3dfcca07-25fd-8057-b8b8-e18e42c0249f" class="" dir="auto">13｜對話重點節錄</h1><h3 id="3dfcca07-25fd-8052-be2d-cdbcda4724c0" class="" dir="auto">Q1｜Logo 為什麼是「井／#」？</h3><blockquote id="3dfcca07-25fd-80c2-b076-e1f4593d779b" class="" dir="auto">「井」代表古代聚落、水源、秩序與人與人的連結；到了現代，同一個圖形又可以被理解為 Hashtag「#」，代表標籤、社群與年輕文化。</blockquote><p id="3dfcca07-25fd-8034-9616-c73662d4824d" class="" dir="auto"><strong>我的觀察：</strong></p><p id="3dfcca07-25fd-80c5-b886-ef5f79d08826" class="" dir="auto">井與 # 看似一古一今，但其實都具有「將人連結在一起」的功能。</p><hr id="3dfcca07-25fd-80e8-bc20-d1c4adc701ce" dir="auto"/><h3 id="3dfcca07-25fd-8082-a1f1-ccee2b9492ea" class="" dir="auto">Q2｜為什麼每一家叫「計劃」，不是「店」？</h3><blockquote id="3dfcca07-25fd-8028-959e-eb38dddf100b" class="" dir="auto">因為品牌本身就是 OOLONG TEA PROJECT。每一個據點都可以被理解為這項「烏龍茶計劃」在不同地方的一次落地。</blockquote><p id="3dfcca07-25fd-80a7-9573-d6b9af4301b5" class="" dir="auto"><strong>我的觀察：</strong></p><p id="3dfcca07-25fd-8087-ab1a-e9c1eb82f423" class="" dir="auto">「計劃」比「分店」具有更大的延伸空間，因此未來不論門市、海外、聯名或其他商品，都可以納入 Project 的品牌語言。</p><hr id="3dfcca07-25fd-800f-8373-d61ee2fbd03a" dir="auto"/><h3 id="3dfcca07-25fd-80d3-b095-f396a425905d" class="" dir="auto">Q3｜「得正＝得證」也是 Logo 的意義嗎？</h3><blockquote id="3dfcca07-25fd-8036-842f-c80b06f7a60a" class="" dir="auto">目前沒有證據證明「得證」是品牌官方設定的寓意，因此不能直接當成官方解釋。</blockquote><p id="3dfcca07-25fd-8029-8d97-e27ad1993767" class="" dir="auto">但這個民間解讀讓我注意到：</p><blockquote id="3dfcca07-25fd-8077-b280-cd4972c031bd" class="" dir="auto"><strong>品牌意義不一定完全由設計者單方面決定，也可能由消費者共同建構。</strong></blockquote><hr id="3dfcca07-25fd-8064-87dd-fcf888e3f871" dir="auto"/><h3 id="3dfcca07-25fd-80df-acb3-d04a9615c3ea" class="" dir="auto">Q4｜芝士奶蓋是得正的核心嗎？</h3><blockquote id="3dfcca07-25fd-80e2-9a2b-f1bd934e7298" class="" dir="auto">芝士奶蓋是重要的產品延伸，但得正真正的品牌核心仍然是「烏龍茶」。</blockquote><p id="3dfcca07-25fd-80e6-a377-d4b4cba67eb8" class="" dir="auto">因此可以理解成：</p><p id="3dfcca07-25fd-80c1-86ca-ff16038e9b63" class="" dir="auto"><strong>烏龍茶＝核心</strong></p><p id="3dfcca07-25fd-80f0-b05b-ed01bd746634" class="" dir="auto"><strong>奶茶／鮮奶／水果／芝士奶蓋＝核心向外延伸的不同喝法</strong></p><hr id="3dfcca07-25fd-80da-bcfc-e14a82f1c631" dir="auto"/><h3 id="3dfcca07-25fd-80eb-a81f-f34377f290a9" class="" dir="auto">Q5｜得正的主要客群是女性嗎？</h3><blockquote id="3dfcca07-25fd-8035-a163-d8a0b60a5f54" class="" dir="auto">目前沒有足夠公開資料證明得正的核心消費者以女性為主。</blockquote><p id="3dfcca07-25fd-8043-91e1-c6fe27163b38" class="" dir="auto">fwee 聯名比較能證明：</p><p id="3dfcca07-25fd-807e-bd06-d7fdb8b1fda5" class="" dir="auto"><strong>「這次活動希望特別接觸美妝／年輕女性消費者」</strong></p><p id="3dfcca07-25fd-8076-9c3a-ca52b8d82396" class="" dir="auto">而不能反過來證明：</p><p id="3dfcca07-25fd-80e4-930b-c6ed0455b2d7" class="" dir="auto"><strong>「得正原本的主要客群就是女性。」</strong></p><p id="3dfcca07-25fd-8003-802d-d43e83c87090" class="" dir="auto">這也提醒我，不能從一次行銷活動直接推論整個品牌的客群。</p><hr id="3dfcca07-25fd-80e3-8313-fca052a99b3d" dir="auto"/><h3 id="3dfcca07-25fd-808b-8b8c-fa0e44008ded" class="" dir="auto">Q6｜周邊商品為什麼看起來都有「得正感」？</h3><blockquote id="3dfcca07-25fd-800c-a942-daff03497356" class="" dir="auto">因為品牌識別並不只有 Logo。</blockquote><p id="3dfcca07-25fd-8085-a2f5-e3346f2e9aea" class="" dir="auto">得正反覆使用：</p><p id="3dfcca07-25fd-800b-8ad4-d9092b06bb46" class="" dir="auto"><strong>井／# + 品牌藍 + OOLONG TEA PROJECT + 留白 + 秩序感排版 + 茶杯／茶湯</strong></p><p id="3dfcca07-25fd-803f-a502-f823a54609ad" class="" dir="auto">因此即使沒有每次都放巨大的 Logo，仍然可以讓人辨認出得正。</p><hr id="3dfcca07-25fd-806d-aed0-fc359c106395" dir="auto"/><h1 id="3dfcca07-25fd-8033-84d2-f67d32d3be2a" class="" dir="auto">14｜AI 對話分享連結</h1><blockquote id="3dfcca07-25fd-8033-ad9e-cb626452ed3d" class="" dir="auto">🔗 <strong><a href="https://chatgpt.com/share/6aac9229-36fc-83ee-bf20-e9d2b1860426">AI 對話分享連結</a></strong></blockquote><p id="3dfcca07-25fd-80a1-b396-da24b8fb9d7c" class="" dir="auto"><a href="https://chatgpt.com/share/6aac9229-36fc-83ee-bf20-e9d2b1860426">https://chatgpt.com/share/6aac9229-36fc-83ee-bf20-e9d2b1860426</a></p><hr id="3dfcca07-25fd-8096-a537-c8b1a8c04ee3" dir="auto"/><p id="3dfcca07-25fd-804a-a01a-ddc7e9814c4e" class="" dir="auto">
+</p><p id="3dfcca07-25fd-8058-bd9b-fe9e252e6424" class="" dir="auto">
+</p><p id="3dfcca07-25fd-809d-ada6-e356851beb82" class="" dir="auto">
+</p><p id="3dfcca07-25fd-802a-a2ec-fdb927b6feb2" class="" dir="auto">
+</p><p id="3dfcca07-25fd-802d-bd6b-f0df64014e33" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80db-8ba7-c21ee3ea5d6d" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80a2-af18-c07707e2ffd1" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80cd-824b-d95e9131350f" class="" dir="auto">
+</p><p id="3dfcca07-25fd-805c-9f50-e6d656915d90" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80d4-9640-e0a2fb85d6cc" class="" dir="auto">
+</p><p id="3dfcca07-25fd-8020-8ac2-d2f917829704" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80c2-aa2d-c7d9522facf5" class="" dir="auto">
+</p><p id="3dfcca07-25fd-803c-a8fe-c1f499ddebca" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80f2-acd4-e0cf18a0faf3" class="" dir="auto">
+</p><p id="3dfcca07-25fd-803b-8fca-f0323ac67b89" class="" dir="auto">
+</p><h1 id="3dfcca07-25fd-8002-a56b-ef469c22cf7a" class="" dir="auto">15｜生成圖卡</h1><blockquote id="3dfcca07-25fd-80d6-9ca2-ee493548a5cf" class="" dir="auto">🖼️ <figure id="3dfcca07-25fd-8021-834d-f844ad3d1e6f" class="image" data-notion-image="images/dejeng-infographic.png" dir="ltr"><a href="images/dejeng-infographic.png"><img style="width:432px" src="images/dejeng-infographic.png"/></a></figure></blockquote><p id="3dfcca07-25fd-8064-bdde-d5754e969c7f" class="" dir="auto">
+</p><hr id="3dfcca07-25fd-80af-860c-d68acea2b93f" dir="auto"/><p id="3dfcca07-25fd-8080-9e4b-e141484c8165" class="" dir="auto">
+</p><p id="3dfcca07-25fd-807f-90aa-ef86cda20a27" class="" dir="auto">
+</p><p id="3dfcca07-25fd-80a8-97d3-cd5e7730d028" class="" dir="auto">
+</p><h1 id="3dfcca07-25fd-8038-afa8-c176ca664e35" class="" dir="auto">16｜心得</h1><blockquote id="3dfcca07-25fd-80a8-9016-e34f559af020" class="" dir="auto">✏️ <p id="3dfcca07-25fd-80bf-b1f0-d9b3a0f68a63" class="" dir="auto">我會選得正來做這次的品牌觀察，其實最直接的原因是我超級喜歡喝他們的「芝士奶蓋烘吉茶」。我以前去得正，注意力幾乎都放在自己喜歡喝什麼，完全沒有發現得正真正強調的核心其實是「烏龍茶」，甚至連它的英文名稱 <strong>OOLONG TEA PROJECT</strong> 都沒有特別看過。直到這次開始查資料，我才發現，原來我喝了這麼多次得正，卻一直沒有真正注意它想傳達的是什麼。</p><p id="3dfcca07-25fd-8007-8c2c-c0616ab07f82" class="" dir="auto">其實我以前有發現得正的門市不叫「○○店」，而是「○○計劃」。只是我原本很單純地以為，這只是品牌為了和其他飲料店做出區別、提高辨識度的一種特殊命名方式。這次整理之後，我才發現「計劃」並不只是好聽或特別而已，而是直接從 <strong>OOLONG TEA PROJECT</strong> 延伸出來的品牌語言。每一間門市、不同城市、海外市場，甚至聯名與其他商品，都可以被理解成這個「烏龍茶計劃」的一部分。這讓我第一次感受到，一個看似只是命名的小細節，其實可以一路貫穿整個品牌理念。</p><p id="3dfcca07-25fd-805e-9c43-ead32b589afa" class="" dir="auto">Logo 也是我原本沒有想得這麼深的地方。我以前看到得正的「井／#」，只覺得它簡單、很好認，卻沒有特別思考為什麼要使用這個符號。了解之後才發現，「井」可以連結到過去的水源、聚落與日常生活，而現代的「#」又可以讓人聯想到社群、標籤和人與人的連結。兩個看起來屬於完全不同時代的符號，卻都具有「把人聚集在一起」的意思。這也讓我覺得，Logo 不一定要很直接地畫出茶葉或茶杯，反而可以透過比較抽象的符號，讓品牌有更多延伸和解讀的空間。</p><p id="3dfcca07-25fd-8092-87e4-de939677e910" class="" dir="auto">另外，這次最顛覆我原本印象的地方，就是我一直都把芝士奶蓋烘吉茶當成自己對得正最強烈的印象，卻沒有發現得正真正的產品核心其實是烏龍茶。從春烏龍、輕烏龍、焙烏龍到緋烏龍，品牌是先建立不同烏龍茶風味，再往鮮奶、奶蓋、水果茶與其他茶類延伸。烘吉茶反而比較像是在原本烏龍茶核心之外，繼續探索不同焙火茶香的一種延伸。這也讓我開始理解，消費者最喜歡的產品，不一定就是品牌真正的核心。</p><p id="3dfcca07-25fd-80e0-aa02-c8a37c82998b" class="" dir="auto">看完得正的包裝和周邊商品之後，我也更能理解什麼叫做「品牌感」。以前我可能會覺得，只要把 Logo 印在不同商品上，就算是品牌識別；但得正其實還反覆使用品牌藍、井／#、OOLONG TEA PROJECT、留白、茶杯和有秩序感的排版。甚至韓國限定商品加入比較可愛的愛心和手寫元素之後，還是可以看得出來是得正。這讓我覺得，品牌一致性並不是所有東西都要做得一模一樣，而是要建立一套可以變化、但又不會失去自己特色的規則。</p><p id="3dfcca07-25fd-80c1-81a4-ed535d3010a5" class="" dir="auto">這次做得正的案例，也讓我重新理解 Logo 和品牌識別之間的關係。以前我比較容易把 Logo 當成一個品牌最重要的圖案，但現在我覺得 Logo 其實只是起點。真正讓人形成品牌印象的，是 Logo、名稱、產品、門市、包裝、周邊甚至聯名，一起構成的一整套品牌語言。以前我走進得正，只會想著今天要不要再點芝士奶蓋烘吉茶；但現在再看到「得正政大計劃」或 OOLONG TEA PROJECT，我會開始意識到，原來這些以前沒有特別注意的小地方，其實早就一直在傳達同一個品牌概念。</p></blockquote><hr id="3dfcca07-25fd-8080-b288-e47f56e9093c" dir="auto"/><h2 id="3dfcca07-25fd-80a0-b911-dbe9128a068d" class="" dir="auto">最後的觀察</h2><blockquote id="3dfcca07-25fd-807b-9d09-eb3799f9e106" class="" dir="auto"><strong>Logo 並不是品牌識別的終點，而是品牌世界觀的起點。</strong></blockquote><p id="3dfcca07-25fd-80ed-893e-e15cd7a9b8e8" class="" dir="auto">得正從「井／#」開始，將品牌理念延伸至 OOLONG TEA PROJECT、門市「計劃」命名、不同烏龍茶款、包裝、周邊、聯名、超商與海外市場。</p><p id="3dfcca07-25fd-8043-b470-c41605954bb2" class="" dir="auto">因此真正讓人辨認出「得正」的，並不只是那一個 Logo，而是這些元素共同形成的一套品牌語言。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

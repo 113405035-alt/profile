@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業9-桌曆製作</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="431cca07-25fd-80fd-b159-e0ef337657c2" class="page sans"><header><h1 class="page-title" dir="auto">作業9-桌曆製作</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>核取方塊</th><td><input type="checkbox" class="checkbox checkbox-off" disabled=""/></td></tr></tbody></table></header><div class="page-body"><h1 id="431cca07-25fd-80c5-b93f-e3d3ad039545" class="" dir="auto">從日常小確幸到科學探索：《小確幸研究所》2027 年桌曆視覺傳達</h1><h2 id="431cca07-25fd-8029-b109-df699d2bd219" class="" dir="auto">01｜學習主題與設計動機</h2><h3 id="431cca07-25fd-8020-8d33-e757c16bc7df" class="" dir="auto">學習主題</h3><p id="431cca07-25fd-80a6-a5fe-f13eb0e2ffb4" class="" dir="auto"><strong>桌曆設計 × 視覺傳達設計 × 資訊視覺化 × 科學知識傳播 × 公共互動設計 × AI 共學</strong></p><p id="431cca07-25fd-80d2-b94a-e72fc7ec338b" class="" dir="auto">本次以設計一套具有知識傳播功能的年度桌曆為起點，透過與 AI 共同討論主題、品牌定位、視覺風格、科學知識、資訊編排及互動方式，探索如何將抽象的科學知識轉化為容易理解、具有趣味性且貼近日常生活的視覺設計作品。</p><h3 id="431cca07-25fd-8074-a09a-e08d21371bd2" class="" dir="auto">設計動機</h3><p id="431cca07-25fd-80ff-81e0-e9bea6f34322" class="" dir="auto">一般桌曆除了提供日期資訊，也經常透過插畫、文字或攝影作品，為使用者帶來情緒上的陪伴。然而，我希望設計的桌曆不只是具有實用性與美觀性，也能讓使用者在日常使用的過程中獲得新的知識。</p><p id="431cca07-25fd-80af-ba4f-fdb8f568f3aa" class="" dir="auto">因此，我開始思考，能否以生活中經常出現、卻很少有人特別探究的小確幸作為主題，讓使用者在產生情感共鳴的同時，進一步認識這些現象背後的科學原理。</p><p id="431cca07-25fd-80fd-b39d-eb51aca3afd5" class="" dir="auto">例如，剛好趕上公車、轉蛋一次就轉到想要的款式、撕開優格封膜卻完全沒有沾黏，這些看似偶然的小幸運，其實都能從不同的科學角度加以解釋。</p><p id="431cca07-25fd-8092-9f74-c5850c554f98" class="" dir="auto">希望透過這次設計，將桌曆從單純的時間管理工具，轉化為陪伴使用者探索日常生活的知識媒介。</p><hr id="431cca07-25fd-8093-87e4-f2c75f5bb893" dir="auto"/><h2 id="431cca07-25fd-80b2-8001-fac72d682d11" class="" dir="auto">02｜初期主題發想與設計方向</h2><h3 id="431cca07-25fd-80b6-8976-d873ab46d5d8" class="" dir="auto">2.1 主題的選擇</h3><p id="431cca07-25fd-80e8-a049-e28ab87d0683" class="" dir="auto">在最初的討論中，我希望桌曆除了具有視覺上的吸引力，也需要具備一個能夠貫穿十二個月份的核心概念。</p><p id="431cca07-25fd-80a3-9346-ca0bef5ba3ca" class="" dir="auto">由於桌曆本身就是一件與日常生活高度連結的物品，因此最終將主題聚焦於「小確幸」，並結合科學知識，形成「小確幸背後的科學」這個設計方向。</p><p id="431cca07-25fd-80f7-ae29-fa48d4d910a9" class="" dir="auto">這裡所指的小確幸，不只是生活中令人感到幸福的事物，而是那些「生活偶爾比預期好一點」的瞬間。</p><p id="431cca07-25fd-803c-aee2-d17d1dce3ce1" class="" dir="auto">透過這樣的主題設定，可以讓使用者先對生活情境產生共鳴，再進一步對背後的科學原理產生好奇。</p><h3 id="431cca07-25fd-80ae-8875-d5bcec7d91ac" class="" dir="auto">2.2 主題選擇的原因</h3><ul id="431cca07-25fd-8064-9e62-d03174968f24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小確幸具有普遍性，不需要特定生活背景就能理解。</li></ul><ul id="431cca07-25fd-80ab-87f4-c600c8e4c480" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日常生活情境能夠降低科學知識的理解門檻。</li></ul><ul id="431cca07-25fd-8062-86b3-f2287d9679ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">十二個月份可以發展不同主題，同時維持整體一致性。</li></ul><ul id="431cca07-25fd-80e8-8cb1-e1af7aa15508" class="bulleted-list" dir="auto"><li style="list-style-type:disc">科學知識可以透過插畫、圖解與數據進行資訊視覺化。</li></ul><ul id="431cca07-25fd-8037-9a7c-fbf8ef49859c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桌曆具有長期陪伴的特性，能讓知識探索延續一整年。</li></ul><h3 id="431cca07-25fd-8076-b99c-f23b0a6155e1" class="" dir="auto">2.3 核心設計問題</h3><p id="431cca07-25fd-80bc-af85-dfaa7e9a8500" class="" dir="auto"><strong>HMW（How Might We）</strong></p><p id="431cca07-25fd-800e-92ce-dc04a1316ec5" class="" dir="auto">我們可以如何透過日常生活中的小確幸，讓使用者在使用桌曆的過程中，自然地接觸科學知識，並產生進一步探索的意願？</p><h3 id="431cca07-25fd-80da-aec3-e1a17e970e97" class="" dir="auto">2.4 三層使用者體驗</h3><table id="431cca07-25fd-80a7-8fc3-cf5c70e22d38" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-80ea-94b0-c262071050d8" dir="ltr"><th id="I{=}" class="simple-table-header-color simple-table-header">體驗層次</th><th id="ik_E" class="simple-table-header-color simple-table-header">設計方式</th><th id="MZjD" class="simple-table-header-color simple-table-header">設計目的</th></tr></thead><tbody><tr id="431cca07-25fd-8015-a2dd-caf03d48431c" dir="ltr"><td id="I{=}" class="">第一層：情感共鳴</td><td id="ik_E" class="">小確幸情境、療癒插畫</td><td id="MZjD" class="">引起注意與共鳴</td></tr><tr id="431cca07-25fd-80f9-9162-c10094e12139" dir="ltr"><td id="I{=}" class="">第二層：知識理解</td><td id="ik_E" class="">科學原理解說、資訊圖解</td><td id="MZjD" class="">降低知識理解門檻</td></tr><tr id="431cca07-25fd-80c5-873e-f9e1bcb1c54d" dir="ltr"><td id="I{=}" class="">第三層：主動探索</td><td id="ik_E" class="">QR Code、延伸閱讀、互動網站</td><td id="MZjD" class="">鼓勵使用者主動學習</td></tr></tbody></table><p id="431cca07-25fd-80a3-a95e-e3b97ee470f9" class="" dir="auto">希望使用者不需要刻意安排學習時間，也能在每天看日期的過程中，自然接觸不同領域的科學知識。</p><hr id="431cca07-25fd-80b5-9b4a-e0a80a8101b9" dir="auto"/><h2 id="431cca07-25fd-8092-ac8f-de892cece18d" class="" dir="auto">03｜品牌命名與核心理念</h2><h3 id="431cca07-25fd-806d-aa7d-c50273b6b7c8" class="" dir="auto">3.1 品牌基本資料</h3><table id="431cca07-25fd-8072-abc2-f710ad3234a4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-80b0-8333-d9b4b39cce17" dir="ltr"><th id="OyDV" class="simple-table-header-color simple-table-header">項目</th><th id=":LPe" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="431cca07-25fd-80e3-b189-ffee62165e09" dir="ltr"><td id="OyDV" class="">作品名稱</td><td id=":LPe" class="">小確幸研究所</td></tr><tr id="431cca07-25fd-8082-8d29-f6c7274d4aae" dir="ltr"><td id="OyDV" class="">英文名稱</td><td id=":LPe" class="">LITTLE LUCK LAB</td></tr><tr id="431cca07-25fd-80ec-9a0a-d337213960f3" dir="ltr"><td id="OyDV" class="">副標題</td><td id=":LPe" class="">小確幸背後的科學</td></tr><tr id="431cca07-25fd-8053-aeb9-c2642bec9981" dir="ltr"><td id="OyDV" class="">年度</td><td id=":LPe" class="">2027</td></tr><tr id="431cca07-25fd-8091-96a9-c07bb23d7869" dir="ltr"><td id="OyDV" class="">作品形式</td><td id=":LPe" class="">年度知識型桌曆</td></tr><tr id="431cca07-25fd-80cc-8bb0-c7c7197ffa7d" dir="ltr"><td id="OyDV" class="">設計風格</td><td id=":LPe" class="">日系手繪、溫暖、療癒、趣味科普</td></tr><tr id="431cca07-25fd-80bd-99a0-ff28e582ae46" dir="ltr"><td id="OyDV" class="">品牌標語</td><td id=":LPe" class="">這一年，我們一起研究幸福。</td></tr><tr id="431cca07-25fd-8043-87bd-d7e0a2c0a530" dir="ltr"><td id="OyDV" class="">核心概念</td><td id=":LPe" class="">用科學的好奇心重新觀察日常生活</td></tr></tbody></table><h3 id="431cca07-25fd-8010-a8c5-ecfa338082f0" class="" dir="auto">3.2 品牌命名理念</h3><p id="431cca07-25fd-8005-b677-e5ae8acde37a" class="" dir="auto">「小確幸研究所」將具有情感意涵的「小確幸」，與帶有理性、探索及知識意涵的「研究所」結合。</p><p id="431cca07-25fd-80ea-a441-c3cb3f90df79" class="" dir="auto">兩者看似具有不同的特質，一個偏向情緒感受，另一個偏向理性分析，但正因為這樣的反差，能夠形成具有記憶點的品牌名稱。</p><p id="431cca07-25fd-80cc-8dab-ef91bda15245" class="" dir="auto">英文名稱 LITTLE LUCK LAB 則延續相同概念，以簡短的英文呈現日常小幸運與實驗研究的結合。</p><h3 id="431cca07-25fd-808c-bd29-f620f437bc79" class="" dir="auto">3.3 品牌標語</h3><p id="431cca07-25fd-80d6-96f6-c80166b30ba5" class="" dir="auto"><strong>這一年，我們一起研究幸福。</strong></p><p id="431cca07-25fd-80d9-b238-f4b048715cc7" class="" dir="auto">在討論封面標語時，AI 曾提出「每一份小確幸，都值得研究」、「幸福很小，好奇心很大」等不同方向。</p><p id="431cca07-25fd-80f2-9908-da3c94016118" class="" dir="auto">最後選擇「這一年，我們一起研究幸福。」作為品牌標語，因為桌曆本身具有年度陪伴的特性，而「我們一起」也能讓使用者感受到自己不只是知識的接收者，更像是小確幸研究所的一員。</p><hr id="431cca07-25fd-8053-ba2b-f5039f4ee314" dir="auto"/><h2 id="431cca07-25fd-8042-b0af-f024f7060836" class="" dir="auto">04｜十二個月份的主題與科學知識規劃</h2><h3 id="431cca07-25fd-8003-9f54-d1b27b1a09b1" class="" dir="auto">4.1 主題選擇原則</h3><p id="431cca07-25fd-80a7-a680-c1060af516d8" class="" dir="auto">在規劃每個月份的主題時，不希望只是隨機選擇有趣的科學知識，而是需要先有一個能夠引起共鳴的生活情境，再從情境中延伸出相對應的科學原理。</p><p id="431cca07-25fd-8096-a137-e9c787322694" class="" dir="auto">因此，每個月份的主題需要符合以下條件：</p><ul id="431cca07-25fd-8027-83cb-f1551dae1542" class="bulleted-list" dir="auto"><li style="list-style-type:disc">屬於日常生活中可能遇到的小確幸。</li></ul><ul id="431cca07-25fd-8087-b907-c72218c9faa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能夠找到相對應的科學知識。</li></ul><ul id="431cca07-25fd-80c5-b518-c8da9b7a2456" class="bulleted-list" dir="auto"><li style="list-style-type:disc">科學原理可以透過簡短文字說明。</li></ul><ul id="431cca07-25fd-80e4-a5c3-ce0178e1a6e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有插畫或資訊視覺化的發展空間。</li></ul><ul id="431cca07-25fd-80da-9aa0-f405427f1b08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能夠找到進一步探索的知識內容。</li></ul><ul id="431cca07-25fd-80bd-952d-c6c2f119bf0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">十二個月份之間具有一定的變化性。</li></ul><h3 id="431cca07-25fd-8008-a8da-e713560721f8" class="" dir="auto">4.2 十二個月份主題總覽</h3><table id="431cca07-25fd-8000-8ac2-cd4ee8920c9a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-8041-a3c1-c6d859459960" dir="ltr"><th id="K_^[" class="simple-table-header-color simple-table-header">月份</th><th id="S@Jv" class="simple-table-header-color simple-table-header">研究編號</th><th id="Eryn" class="simple-table-header-color simple-table-header">小確幸主題</th><th id="ZN^_" class="simple-table-header-color simple-table-header">核心科學知識</th><th id="ftNl" class="simple-table-header-color simple-table-header">知識分類</th></tr></thead><tbody><tr id="431cca07-25fd-8086-8284-c759eba8bfbe" dir="ltr"><td id="K_^[" class="">1 月</td><td id="S@Jv" class="">No.001</td><td id="Eryn" class="">水煮蛋剝得特別完整</td><td id="ZN^_" class="">蛋白酸鹼值與蛋膜附著</td><td id="ftNl" class="">生物食品</td></tr><tr id="431cca07-25fd-8055-97cf-ffbc6272630a" dir="ltr"><td id="K_^[" class="">2 月</td><td id="S@Jv" class="">No.002</td><td id="Eryn" class="">一次就轉到想要的扭蛋</td><td id="ZN^_" class="">獨立事件與抽取機率</td><td id="ftNl" class="">機率統計</td></tr><tr id="431cca07-25fd-80ce-baa8-d34804128446" dir="ltr"><td id="K_^[" class="">3 月</td><td id="S@Jv" class="">No.003</td><td id="Eryn" class="">到公車站時公車剛好來了</td><td id="ZN^_" class="">等候悖論</td><td id="ftNl" class="">機率統計</td></tr><tr id="431cca07-25fd-80e5-a00d-dc48bdf0bdc7" dir="ltr"><td id="K_^[" class="">4 月</td><td id="S@Jv" class="">No.004</td><td id="Eryn" class="">結帳時才發現有折扣</td><td id="ZN^_" class="">交易效用與參考價格</td><td id="ftNl" class="">心理經濟</td></tr><tr id="431cca07-25fd-8084-b3af-e6a5f47b8c21" dir="ltr"><td id="K_^[" class="">5 月</td><td id="S@Jv" class="">No.005</td><td id="Eryn" class="">發票竟然中獎了</td><td id="ZN^_" class="">統一發票中獎機率</td><td id="ftNl" class="">機率統計</td></tr><tr id="431cca07-25fd-8011-a7fa-e0f99e956a18" dir="ltr"><td id="K_^[" class="">6 月</td><td id="S@Jv" class="">No.006</td><td id="Eryn" class="">優格封膜完全沒有沾黏</td><td id="ZN^_" class="">蓮葉效應與仿生材料</td><td id="ftNl" class="">材料科學</td></tr><tr id="431cca07-25fd-8020-8181-ef06ec1eaed7" dir="ltr"><td id="K_^[" class="">7 月</td><td id="S@Jv" class="">No.007</td><td id="Eryn" class="">原本以為會下雨，出門卻沒下雨</td><td id="ZN^_" class="">降雨機率</td><td id="ftNl" class="">氣象學</td></tr><tr id="431cca07-25fd-802a-a038-fa05b52f791e" dir="ltr"><td id="K_^[" class="">8 月</td><td id="S@Jv" class="">No.008</td><td id="Eryn" class="">打開雞蛋竟然是雙蛋黃</td><td id="ZN^_" class="">母雞排卵與雞蛋形成</td><td id="ftNl" class="">生物食品</td></tr><tr id="431cca07-25fd-80a5-98b6-e0a48bc5afd1" dir="ltr"><td id="K_^[" class="">9 月</td><td id="S@Jv" class="">No.009</td><td id="Eryn" class="">隨手一丟，紙團竟然投進垃圾桶</td><td id="ZN^_" class="">拋體運動</td><td id="ftNl" class="">物理學</td></tr><tr id="431cca07-25fd-8002-a1d0-c7446ca4b5a4" dir="ltr"><td id="K_^[" class="">10 月</td><td id="S@Jv" class="">No.010</td><td id="Eryn" class="">撕掉貼紙卻完全沒有殘膠</td><td id="ZN^_" class="">壓敏膠、黏附力與內聚力</td><td id="ftNl" class="">材料科學</td></tr><tr id="431cca07-25fd-80a0-a88b-e62757a64092" dir="ltr"><td id="K_^[" class="">11 月</td><td id="S@Jv" class="">No.011</td><td id="Eryn" class="">從外套口袋裡發現一百元</td><td id="ZN^_" class="">心理帳戶</td><td id="ftNl" class="">心理經濟</td></tr><tr id="431cca07-25fd-8064-9e80-ed9c496ec38b" dir="ltr"><td id="K_^[" class="">12 月</td><td id="S@Jv" class="">No.012</td><td id="Eryn" class="">隨手拍的照片構圖意外地好看</td><td id="ZN^_" class="">三分法構圖與視覺平衡</td><td id="ftNl" class="">視覺知覺</td></tr></tbody></table><h3 id="431cca07-25fd-80c7-a35e-d9393bde9c4d" class="" dir="auto">4.3 各月份科學知識整理</h3><h4 id="431cca07-25fd-809b-916f-fa7c07c71255" class="" dir="auto">一月｜水煮蛋與蛋膜</h4><p id="431cca07-25fd-8002-9489-c321fbf51108" class="" dir="auto">雞蛋的存放時間可能影響蛋白的酸鹼值，進而改變蛋白與蛋膜之間的附著情形。烹煮方式也可能影響剝殼的難易程度。</p><p id="431cca07-25fd-80e2-9f61-e1c9b3a198b8" class="" dir="auto">透過完整剝殼與剝殼失敗的雞蛋進行比較，讓使用者理解食品化學如何影響日常料理。</p><h4 id="431cca07-25fd-80d0-a4f6-e84bf93d04d1" class="" dir="auto">二月｜扭蛋與機率</h4><p id="431cca07-25fd-80b9-9da2-efb4f3b6f465" class="" dir="auto">假設扭蛋共有六種款式，每種款式出現的機率相同，單次抽中特定款式的機率為六分之一，約為 16.7%。</p><p id="431cca07-25fd-80be-aca2-ddf267ebf46d" class="" dir="auto">如果每次抽取相互獨立，先前沒有抽中並不代表下一次抽中的機率會增加。</p><p id="431cca07-25fd-8024-95bb-ee8040c060d5" class="" dir="auto">這個主題也能延伸到多次抽取的累積機率與常見機率迷思。</p><h4 id="431cca07-25fd-8056-b5f3-dd870c46a9e3" class="" dir="auto">三月｜公車與等候悖論</h4><p id="431cca07-25fd-80b0-b00f-c0b31f9b946a" class="" dir="auto">即使兩種公車班距的平均值相同，只要班距的分布不同，乘客的平均等待時間就可能不同。</p><p id="431cca07-25fd-809a-b980-d0375f4cf810" class="" dir="auto">當乘客隨機抵達公車站時，比較容易落在較長的班距區間，因此不規則的班距可能增加平均等待時間。</p><p id="431cca07-25fd-80a9-b3fd-fbfe4fe51deb" class="" dir="auto">設計中透過時間軸比較固定班距與不規則班距，使抽象的統計概念更容易理解。</p><h4 id="431cca07-25fd-8003-b3b5-e4946e7dddf1" class="" dir="auto">四月｜折扣與交易效用</h4><p id="431cca07-25fd-8017-b1d1-dec7951c82b3" class="" dir="auto">行為經濟學中的交易效用，是指消費者從一筆交易是否划算所獲得的心理滿足感。</p><p id="431cca07-25fd-8039-8773-e83b77bc3d6d" class="" dir="auto">例如原本預期支付 300 元，最後卻只需要支付 240 元，除了實際節省 60 元，也可能因為價格低於心理預期而產生額外的快樂。</p><h4 id="431cca07-25fd-80b9-a9e0-fc6ac158e4c9" class="" dir="auto">五月｜統一發票與中獎機率</h4><p id="431cca07-25fd-80dd-be9f-d0b81d157467" class="" dir="auto">以統一發票頭獎的末三碼為例，若三組頭獎的末三碼互不相同，在 000 至 999 共一千種可能組合中，有三種符合末三碼中獎條件的組合，因此機率為 0.3%。</p><p id="431cca07-25fd-80e6-94a9-cea6ac435ee6" class="" dir="auto">這個主題透過日常發票連結機率統計，讓使用者理解低機率事件發生時所產生的驚喜。</p><p id="431cca07-25fd-802e-9485-ce3ad6caa014" class="" dir="auto">需要注意的是，對中頭獎末三碼的機率與恰好領取六獎 200 元的機率並不完全相同，後者還需要排除中五獎以上的情況。</p><h4 id="431cca07-25fd-801c-9f15-e764b7e60978" class="" dir="auto">六月｜優格封膜與蓮葉效應</h4><p id="431cca07-25fd-8082-b1fb-d5539285bac5" class="" dir="auto">蓮葉表面具有特殊的微奈米結構及疏水特性，使水滴不容易附著於葉片表面。</p><p id="431cca07-25fd-80f3-a7f0-ed33e02cdf65" class="" dir="auto">部分優格封膜利用仿生材料技術，模仿類似的表面特性，降低優格與封膜之間的沾黏。</p><p id="431cca07-25fd-802f-89f1-e9178ab8cbc7" class="" dir="auto">透過這個主題，可以讓使用者認識人類如何從自然界獲得材料設計的靈感。</p><h4 id="431cca07-25fd-8027-8b71-c6a8132d48a9" class="" dir="auto">七月｜降雨機率</h4><p id="431cca07-25fd-807d-a29e-ef5f0a2befcd" class="" dir="auto">降雨機率 30%，代表指定地區及預報時段內發生符合定義之降雨的可能性，而不是代表有 30% 的時間一定會下雨，也不是代表雨量只有最大雨量的 30%。</p><p id="431cca07-25fd-8097-9b46-c430099ef013" class="" dir="auto">設計中以十個天氣圖示呈現機率比例，協助使用者建立對百分比的直覺理解。</p><h4 id="431cca07-25fd-8022-9dcf-c0413a406a72" class="" dir="auto">八月｜雙蛋黃與母雞排卵</h4><p id="431cca07-25fd-802f-827c-ee156ad02085" class="" dir="auto">當母雞在相近的時間內排出兩個卵黃，且兩個卵黃被共同包覆於同一個蛋殼中，就可能形成雙蛋黃雞蛋。</p><p id="431cca07-25fd-8075-a3be-cf0f799dd28c" class="" dir="auto">雙蛋黃的出現與母雞年齡、排卵週期及生理狀態等因素有關，是一種自然的生理現象。</p><h4 id="431cca07-25fd-8097-bc47-d9b29b8c40e8" class="" dir="auto">九月｜紙團與拋體運動</h4><p id="431cca07-25fd-8007-8fd6-fd696eba01f1" class="" dir="auto">紙團在被投出後，其飛行軌跡受到初速度、投擲角度與重力的影響。</p><p id="431cca07-25fd-8035-a509-d733d0cbbb72" class="" dir="auto">在忽略空氣阻力的理想情況下，拋體會沿著拋物線運動。</p><p id="431cca07-25fd-80f5-ae69-e9ce2d492c69" class="" dir="auto">透過紙團投進垃圾桶的情境，將原本較抽象的物理學知識轉化為生活經驗。</p><h4 id="431cca07-25fd-805b-83a6-ca87c2081103" class="" dir="auto">十月｜貼紙與黏著材料</h4><p id="431cca07-25fd-80c9-9ca9-ff19c3283441" class="" dir="auto">膠黏劑與物體表面之間的作用稱為黏附，而膠黏劑內部維持完整的能力則與內聚強度有關。</p><p id="431cca07-25fd-8010-9cfb-d0973a1d3ced" class="" dir="auto">當膠層具有足夠的內聚強度，且能從物體表面順利分離時，就比較不容易留下殘膠。</p><p id="431cca07-25fd-80e0-bbc6-d6ad2063432a" class="" dir="auto">透過殘膠與乾淨剝離的剖面比較，呈現肉眼難以直接觀察的材料科學原理。</p><h4 id="431cca07-25fd-80db-b516-d4ca071e47f2" class="" dir="auto">十一月｜意外之財與心理帳戶</h4><p id="431cca07-25fd-8075-b5fb-d87feae382cf" class="" dir="auto">心理帳戶是指人們會依照金錢的來源、用途與主觀感受，將金錢歸入不同的心理分類。</p><p id="431cca07-25fd-80d8-b6df-f2d5d177634f" class="" dir="auto">即使外套口袋裡的一百元原本就屬於自己，重新發現這筆錢時，仍可能將其視為額外獲得的收入，產生意外之財的快樂。</p><p id="431cca07-25fd-80bc-9e32-e470b1d69054" class="" dir="auto">這種驚喜也與實際結果優於心理預期有關。</p><h4 id="431cca07-25fd-80ab-aef6-f52d8c9d477d" class="" dir="auto">十二月｜攝影與三分法</h4><p id="431cca07-25fd-80f2-aac0-e6e53c244000" class="" dir="auto">三分法是將畫面橫向與縱向各分成三等份，並將主體安排在分隔線或交點附近的攝影構圖方式。</p><p id="431cca07-25fd-804a-8bd1-dc3207c5fe81" class="" dir="auto">透過主體位置與留白的調整，可以改變畫面的視覺焦點、平衡及層次感。</p><p id="431cca07-25fd-80c2-ae9c-c1457afa4606" class="" dir="auto">三分法是一種構圖經驗法則，而非所有照片都必須遵守的美學定律。</p><hr id="431cca07-25fd-80d6-856f-d12d32899948" dir="auto"/><h2 id="431cca07-25fd-80d5-ac72-fb0eddeb4608" class="" dir="auto">05｜視覺識別系統設計</h2><h3 id="431cca07-25fd-8081-8533-e724b30c2d81" class="" dir="auto">5.1 整體視覺風格</h3><p id="431cca07-25fd-8096-8461-d8f9728158e1" class="" dir="auto">整套桌曆採用日系手繪插畫與色鉛筆質感，搭配低飽和度的柔和配色，營造溫暖、親切且具有療癒感的視覺印象。</p><p id="431cca07-25fd-805e-8bad-f2479d843ecc" class="" dir="auto">由於科學知識有時容易讓人聯想到艱深的公式或教科書，因此希望透過較柔和的視覺語言，降低使用者對知識內容的距離感。</p><h3 id="431cca07-25fd-8080-89cc-d3cf5b4f02d1" class="" dir="auto">5.2 品牌角色設計</h3><p id="431cca07-25fd-8092-816d-c8b5a611a382" class="" dir="auto">設計一個白色、圓潤且表情豐富的角色，作為貫穿十二個月份的小確幸研究員。</p><p id="431cca07-25fd-802c-ac16-c349958c30f7" class="" dir="auto">角色會依照每個月份的主題做出不同的動作與表情，例如剝雞蛋、轉扭蛋、等待公車、對發票或拍照。</p><p id="431cca07-25fd-8093-83f4-cb31100bb156" class="" dir="auto">透過固定角色的重複出現，建立整套桌曆的一致性及辨識度。</p><p id="431cca07-25fd-80cd-88fb-f28cf14b09eb" class="" dir="auto">角色除了具有裝飾作用，也能作為使用者與科學知識之間的媒介，透過角色的驚喜表情，引導使用者理解每個月的小確幸情境。</p><h3 id="431cca07-25fd-80c9-96c6-d00cacab1cbd" class="" dir="auto">5.3 品牌共同視覺元素</h3><ul id="431cca07-25fd-8057-b788-d03335366c70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油白紙張背景。</li></ul><ul id="431cca07-25fd-8087-9b0d-c8895a4b9157" class="bulleted-list" dir="auto"><li style="list-style-type:disc">暖深棕色文字與插畫輪廓。</li></ul><ul id="431cca07-25fd-80d5-9c39-f10a7be9e9e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃色星星、光芒及驚喜線條。</li></ul><ul id="431cca07-25fd-8004-909a-f3bdbfb488ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">實驗燒瓶品牌圖案。</li></ul><ul id="431cca07-25fd-8017-9d4a-fb971625cce9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">牛皮紙色研究筆記。</li></ul><ul id="431cca07-25fd-8053-9a2e-e4ac9284fc8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手繪對話框。</li></ul><ul id="431cca07-25fd-802a-9b9e-c871d0322ea3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">固定格式的研究編號。</li></ul><ul id="431cca07-25fd-80a0-aa5a-c7fd9044d261" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白色圓潤的小確幸研究員。</li></ul><ul id="431cca07-25fd-805c-a191-cbde36c9b0b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和的學科分類配色。</li></ul><h3 id="431cca07-25fd-80ca-adb1-da665f23fd79" class="" dir="auto">5.4 知識分類與色彩系統</h3><p id="431cca07-25fd-8095-9b82-c609029a1c75" class="" dir="auto">為了讓十二個月份的主題具有一致的資訊架構，將科學知識分為七個領域，並分別設定專屬顏色。</p><table id="431cca07-25fd-8035-9c87-d5c9986150f6" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-80f5-8539-dcd082cd514a" dir="ltr"><th id="u~tN" class="simple-table-header-color simple-table-header">知識分類</th><th id="~fFk" class="simple-table-header-color simple-table-header">代表色</th><th id="BIbe" class="simple-table-header-color simple-table-header">色碼</th><th id="mBId" class="simple-table-header-color simple-table-header">對應月份</th></tr></thead><tbody><tr id="431cca07-25fd-808d-b15b-d0bf62733635" dir="ltr"><td id="u~tN" class="">生物食品</td><td id="~fFk" class="">柔和淺綠</td><td id="BIbe" class="">#B7D98C</td><td id="mBId" class="">1、8 月</td></tr><tr id="431cca07-25fd-8099-bb02-d7d5d2f5a28a" dir="ltr"><td id="u~tN" class="">機率統計</td><td id="~fFk" class="">淡紫色</td><td id="BIbe" class="">#CAA5D8</td><td id="mBId" class="">2、3、5 月</td></tr><tr id="431cca07-25fd-8090-b69e-ce1db7563f2d" dir="ltr"><td id="u~tN" class="">心理經濟</td><td id="~fFk" class="">珊瑚粉橘</td><td id="BIbe" class="">#F6BBA1</td><td id="mBId" class="">4、11 月</td></tr><tr id="431cca07-25fd-80b1-8670-e0507583f148" dir="ltr"><td id="u~tN" class="">材料科學</td><td id="~fFk" class="">暖橘色</td><td id="BIbe" class="">#F0C183</td><td id="mBId" class="">6、10 月</td></tr><tr id="431cca07-25fd-8069-9d0e-f5a051cba47b" dir="ltr"><td id="u~tN" class="">氣象學</td><td id="~fFk" class="">薄荷綠</td><td id="BIbe" class="">#8DD9C8</td><td id="mBId" class="">7 月</td></tr><tr id="431cca07-25fd-8046-86d0-f834fda370da" dir="ltr"><td id="u~tN" class="">物理學</td><td id="~fFk" class="">柔和淺藍</td><td id="BIbe" class="">#9CB6DB</td><td id="mBId" class="">9 月</td></tr><tr id="431cca07-25fd-80c1-b995-c887da6a65ac" dir="ltr"><td id="u~tN" class="">視覺知覺</td><td id="~fFk" class="">淡粉紅</td><td id="BIbe" class="">#F2B1C7</td><td id="mBId" class="">12 月</td></tr></tbody></table><p id="431cca07-25fd-80f2-910a-d6d412eed156" class="" dir="auto">每個月份的知識標籤使用相對應的分類色，並在桌曆底部呈現完整的七色研究索引。</p><p id="431cca07-25fd-80de-8107-cab187e7e18b" class="" dir="auto">當月份所屬的知識分類，以具有深棕色外框的色彩膠囊及黑色倒三角形進行標示，其餘分類則維持色條與名稱的基本形式。</p><p id="431cca07-25fd-8044-8229-f75b4e2daf2a" class="" dir="auto">透過固定順序、顏色與形狀，讓使用者能夠快速辨識當月的知識領域。</p><hr id="431cca07-25fd-8070-aa09-fa06d876b16f" dir="auto"/><h2 id="431cca07-25fd-80dc-ade2-f7ae283d6d96" class="" dir="auto">06｜桌曆版面與資訊架構</h2><h3 id="431cca07-25fd-80ac-b2db-d2e8f12f0c77" class="" dir="auto">6.1 基本規格</h3><table id="431cca07-25fd-8079-92d8-f67ffd5efc28" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-805e-b2f1-ddec6d8788b6" dir="ltr"><th id="n&lt;pq" class="simple-table-header-color simple-table-header">設計項目</th><th id="KmN@" class="simple-table-header-color simple-table-header">規格</th></tr></thead><tbody><tr id="431cca07-25fd-8000-83ca-e0d9b94b9d68" dir="ltr"><td id="n&lt;pq" class="">年度</td><td id="KmN@" class="">2027 年</td></tr><tr id="431cca07-25fd-8093-94b1-d2335d086c91" dir="ltr"><td id="n&lt;pq" class="">尺寸</td><td id="KmN@" class="">A5 橫式，210 × 148 mm</td></tr><tr id="431cca07-25fd-8093-8679-fad5eb6b6e5e" dir="ltr"><td id="n&lt;pq" class="">印刷形式</td><td id="KmN@" class="">單面桌曆</td></tr><tr id="431cca07-25fd-8038-938d-c32910cbda38" dir="ltr"><td id="n&lt;pq" class="">打孔區域</td><td id="KmN@" class="">上方預留 12 mm</td></tr><tr id="431cca07-25fd-8040-bfce-ea9f76edf2ae" dir="ltr"><td id="n&lt;pq" class="">打孔區背景</td><td id="KmN@" class="">延續奶油白底色，不繪製打孔線或孔洞</td></tr><tr id="431cca07-25fd-8025-ae0a-d4e5605b5897" dir="ltr"><td id="n&lt;pq" class="">版面配置</td><td id="KmN@" class="">左側知識內容、右側月曆</td></tr><tr id="431cca07-25fd-8048-a686-eac45ead3276" dir="ltr"><td id="n&lt;pq" class="">頁面規劃</td><td id="KmN@" class="">封面及十二個月份內頁</td></tr><tr id="431cca07-25fd-807d-a8f9-fe675a149eb4" dir="ltr"><td id="n&lt;pq" class="">延伸互動</td><td id="KmN@" class="">每月一個 QR Code</td></tr></tbody></table><h3 id="431cca07-25fd-8095-97a2-faecf7889c79" class="" dir="auto">6.2 左側知識區</h3><p id="431cca07-25fd-805e-b2f6-f7abc79966a3" class="" dir="auto">左側約占整體版面的 36% 至 40%，主要負責引起使用者的情感共鳴與傳遞科學知識。</p><p id="431cca07-25fd-806f-9ff7-e81ba4669895" class="" dir="auto">內容包含：</p><ol type="1" id="431cca07-25fd-80a3-b73b-fe2087374ae0" class="numbered-list" start="1" dir="auto"><li>品牌名稱及研究編號。</li></ol><ol type="1" id="431cca07-25fd-8009-9753-e958bbe8d0c5" class="numbered-list" start="2" dir="auto"><li>當月的小確幸主題。</li></ol><ol type="1" id="431cca07-25fd-8073-a7b0-ce6e6d21a1da" class="numbered-list" start="3" dir="auto"><li>小確幸研究員情境插畫。</li></ol><ol type="1" id="431cca07-25fd-807c-a3a1-e8d855bee943" class="numbered-list" start="4" dir="auto"><li>科學知識分類標籤。</li></ol><ol type="1" id="431cca07-25fd-80ac-8d38-d5592c2a6b94" class="numbered-list" start="5" dir="auto"><li>科學原理說明。</li></ol><ol type="1" id="431cca07-25fd-8088-843d-c0d47fb127a4" class="numbered-list" start="6" dir="auto"><li>資訊視覺化圖解。</li></ol><ol type="1" id="431cca07-25fd-8054-a8c8-e607e682a6be" class="numbered-list" start="7" dir="auto"><li>研究小筆記。</li></ol><ol type="1" id="431cca07-25fd-80f2-8f55-ccd8f005d7a1" class="numbered-list" start="8" dir="auto"><li>QR Code 及延伸探索提問。</li></ol><h3 id="431cca07-25fd-80cb-aace-f40436bfadf9" class="" dir="auto">6.3 右側月曆區</h3><p id="431cca07-25fd-80a5-b826-cd9a0a993e6d" class="" dir="auto">右側主要保留桌曆本身的實用功能，避免過多知識內容影響日期閱讀。</p><p id="431cca07-25fd-8094-b531-fe13720cf1b2" class="" dir="auto">設計包含月份數字、星期標示、日期格線、特殊節日、國定假日及發票開獎日等資訊。</p><p id="431cca07-25fd-807c-849f-e58749e99553" class="" dir="auto">日期格線依照每個月份實際需要的週數進行配置，不放入前一個月份或下一個月份的日期。</p><h3 id="431cca07-25fd-8025-ba0b-fc3670c7a1a4" class="" dir="auto">6.4 視覺層級規劃</h3><p id="431cca07-25fd-8078-b974-ecacb4aac3a8" class="" dir="auto">第一層視覺資訊為月份數字及小確幸主題，讓使用者能夠快速掌握當月內容。</p><p id="431cca07-25fd-8094-9908-fb24a04f08ed" class="" dir="auto">第二層為主插畫及日期資訊，透過圖像吸引注意力，同時維持桌曆的實用性。</p><p id="431cca07-25fd-80c9-b385-c4d32d18322c" class="" dir="auto">第三層為科學原理及資訊圖解。</p><p id="431cca07-25fd-8096-a027-d779280985fc" class="" dir="auto">第四層則為研究筆記、日期指南、知識分類及 QR Code 等輔助資訊。</p><p id="431cca07-25fd-8059-845e-ee2619d93aa3" class="" dir="auto">這樣的資訊層級能夠讓不同使用需求的人，在同一個版面中找到自己所需要的資訊。</p><hr id="431cca07-25fd-8002-b0bb-f2f8fa4bedb1" dir="auto"/><h2 id="431cca07-25fd-80a8-8241-d478bc76a472" class="" dir="auto">07｜日期資訊與特殊節日設計</h2><h3 id="431cca07-25fd-80bd-b765-ed1b85fe92d3" class="" dir="auto">7.1 日期顏色規則</h3><p id="431cca07-25fd-8082-a278-ceb7a3ee5559" class="" dir="auto">為了維持整套桌曆的一致性，將日期數字與日期格底色分開規劃。</p><table id="431cca07-25fd-8049-9e12-f1ffbe94a417" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-80d6-9000-cc06d5476f00" dir="ltr"><th id="=];i" class="simple-table-header-color simple-table-header">日期類型</th><th id="}{N&lt;" class="simple-table-header-color simple-table-header">視覺呈現方式</th></tr></thead><tbody><tr id="431cca07-25fd-805a-ac28-ec9604689807" dir="ltr"><td id="=];i" class="">平日</td><td id="}{N&lt;" class="">黑色日期數字</td></tr><tr id="431cca07-25fd-800b-9576-d0410bbc7117" dir="ltr"><td id="=];i" class="">星期六、星期日</td><td id="}{N&lt;" class="">紅色日期數字</td></tr><tr id="431cca07-25fd-8067-afe2-dbc338b7312f" dir="ltr"><td id="=];i" class="">一般週末</td><td id="}{N&lt;" class="">淺紫色底色</td></tr><tr id="431cca07-25fd-80e6-913d-e1844fefc684" dir="ltr"><td id="=];i" class="">國定假日及補假</td><td id="}{N&lt;" class="">深紫色底色</td></tr><tr id="431cca07-25fd-8078-a599-dba523dc867e" dir="ltr"><td id="=];i" class="">特別節日</td><td id="}{N&lt;" class="">黃色底色或局部黃色強調</td></tr><tr id="431cca07-25fd-8093-a898-fc2482156d49" dir="ltr"><td id="=];i" class="">一般發票開獎日</td><td id="}{N&lt;" class="">灰色底色</td></tr><tr id="431cca07-25fd-80b9-9cbb-df7b23159ec2" dir="ltr"><td id="=];i" class="">空白日期格</td><td id="}{N&lt;" class="">維持奶油白背景</td></tr></tbody></table><p id="431cca07-25fd-80b1-8a31-db1c8ef7f51d" class="" dir="auto">即使平日遇到國定假日或補假，日期數字仍維持黑色，透過深紫色底色標示假日性質。</p><p id="431cca07-25fd-8061-b7df-e2955601fe28" class="" dir="auto">如果特殊節日與週末重疊，原則上保留週末的紫色底色，再以局部黃色元素標示特殊節日。</p><p id="431cca07-25fd-8004-b9b8-e40d0ad8616f" class="" dir="auto">五月因為本身就是發票中獎主題，因此五月二十五日的發票開獎日特別使用黃色強調。</p><h3 id="431cca07-25fd-804c-82b6-c12ad13a4095" class="" dir="auto">7.2 特別節日選擇</h3><p id="431cca07-25fd-80d8-b830-d7b67d38783c" class="" dir="auto">希望桌曆除了國定假日，也能透過一些具有趣味性與情感意涵的既有節日，增加日常生活中的期待感。</p><p id="431cca07-25fd-80bc-802d-c3d9c46ab3b2" class="" dir="auto">在選擇過程中，不另外創造自訂節日，而是從既有節日中挑選適合品牌理念的日期。</p><table id="431cca07-25fd-8018-9bb3-f17bbc15e322" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-80aa-b167-c696eb6dc523" dir="ltr"><th id="Pusn" class="simple-table-header-color simple-table-header">日期</th><th id="eWIZ" class="simple-table-header-color simple-table-header">特別節日</th></tr></thead><tbody><tr id="431cca07-25fd-8095-bc8d-e50d90ad8492" dir="ltr"><td id="Pusn" class="">1/19</td><td id="eWIZ" class="">爆米花日</td></tr><tr id="431cca07-25fd-80a4-8d5d-ce4c32e57689" dir="ltr"><td id="Pusn" class="">2/14</td><td id="eWIZ" class="">西洋情人節</td></tr><tr id="431cca07-25fd-80db-a22a-d106d3e65742" dir="ltr"><td id="Pusn" class="">3/20</td><td id="eWIZ" class="">國際幸福日</td></tr><tr id="431cca07-25fd-80c0-a82a-d363fb0adaf9" dir="ltr"><td id="Pusn" class="">6/11</td><td id="eWIZ" class="">國際遊戲日</td></tr><tr id="431cca07-25fd-80cb-afe9-dc4124b6f183" dir="ltr"><td id="Pusn" class="">7/7</td><td id="eWIZ" class="">世界巧克力日</td></tr><tr id="431cca07-25fd-80aa-897f-dcf6ac54b002" dir="ltr"><td id="Pusn" class="">8/8</td><td id="eWIZ" class="">國際貓咪日</td></tr><tr id="431cca07-25fd-80e7-981c-c18516d8c5a7" dir="ltr"><td id="Pusn" class="">9/21</td><td id="eWIZ" class="">世界感恩日</td></tr><tr id="431cca07-25fd-809b-8f5d-cb95011385a6" dir="ltr"><td id="Pusn" class="">12/13</td><td id="eWIZ" class="">熱可可日</td></tr></tbody></table><p id="431cca07-25fd-80d0-b645-fc2561cffce8" class="" dir="auto">不強制每個月份都加入特殊節日，而是根據整體資訊量與主題適切性進行安排。</p><h3 id="431cca07-25fd-80f4-b106-ec5b9eaa5a1d" class="" dir="auto">7.3 資訊減法</h3><p id="431cca07-25fd-8028-bf3a-e27d20d5fea5" class="" dir="auto">在反覆修改的過程中，考量日期區域的閱讀性，決定不在每一天都加入農曆日期，只在二月農曆新年期間保留具有必要性的農曆節日資訊。</p><p id="431cca07-25fd-80f6-b848-c2eb7836acdc" class="" dir="auto">日期指南也只呈現當月份實際出現的日期類型，避免加入使用者不需要的資訊。</p><hr id="431cca07-25fd-8026-ae44-c95202440df4" dir="auto"/><h2 id="431cca07-25fd-8021-afd0-e60d1540f127" class="" dir="auto">08｜資訊視覺化設計</h2><h3 id="431cca07-25fd-802e-a8e7-cb2d4de716e8" class="" dir="auto">8.1 設計目的</h3><p id="431cca07-25fd-8020-9ec3-cc92d1a18a54" class="" dir="auto">科學知識如果只透過文字呈現，可能使桌曆看起來像是縮小版的教科書。因此，希望利用圖像、色彩、比較與數據等視覺元素，讓使用者更直覺地理解知識內容。</p><h3 id="431cca07-25fd-803d-996f-fda1184bf782" class="" dir="auto">8.2 各月份的資訊視覺化方式</h3><table id="431cca07-25fd-80f2-82a1-e4c2a054bb3e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-805f-9395-f90a6b1e696d" dir="ltr"><th id="H@]&gt;" class="simple-table-header-color simple-table-header">月份</th><th id="fsLl" class="simple-table-header-color simple-table-header">視覺化方式</th><th id="q@[E" class="simple-table-header-color simple-table-header">設計目的</th></tr></thead><tbody><tr id="431cca07-25fd-80db-a9c7-c0af6849aab9" dir="ltr"><td id="H@]&gt;" class="">1 月</td><td id="fsLl" class="">雞蛋與蛋膜的比較圖</td><td id="q@[E" class="">理解剝殼難易的差異</td></tr><tr id="431cca07-25fd-80c5-8498-f0ff555a9944" dir="ltr"><td id="H@]&gt;" class="">2 月</td><td id="fsLl" class="">六種扭蛋與 1/6 機率圖示</td><td id="q@[E" class="">建立機率的直覺理解</td></tr><tr id="431cca07-25fd-801a-813f-f6996433f215" dir="ltr"><td id="H@]&gt;" class="">3 月</td><td id="fsLl" class="">固定與不規則班距時間軸</td><td id="q@[E" class="">比較不同等待時間</td></tr><tr id="431cca07-25fd-80cc-950a-de9514072e14" dir="ltr"><td id="H@]&gt;" class="">4 月</td><td id="fsLl" class="">預期價格與實際價格比較</td><td id="q@[E" class="">理解交易效用</td></tr><tr id="431cca07-25fd-8076-90e9-e3ad6dd22fb6" dir="ltr"><td id="H@]&gt;" class="">5 月</td><td id="fsLl" class="">中獎末三碼與機率圖解</td><td id="q@[E" class="">理解低機率事件</td></tr><tr id="431cca07-25fd-8021-a5dd-cd35e33542cd" dir="ltr"><td id="H@]&gt;" class="">6 月</td><td id="fsLl" class="">蓮葉及優格封膜微觀結構</td><td id="q@[E" class="">將肉眼不可見的知識具體化</td></tr><tr id="431cca07-25fd-8033-9f88-f87d7fdb3564" dir="ltr"><td id="H@]&gt;" class="">7 月</td><td id="fsLl" class="">十個天氣圖示呈現機率</td><td id="q@[E" class="">避免誤解降雨機率</td></tr><tr id="431cca07-25fd-8004-bd0c-ef486aebd487" dir="ltr"><td id="H@]&gt;" class="">8 月</td><td id="fsLl" class="">單蛋黃與雙蛋黃形成比較</td><td id="q@[E" class="">理解生物形成過程</td></tr><tr id="431cca07-25fd-8003-a1f2-d78ced885d85" dir="ltr"><td id="H@]&gt;" class="">9 月</td><td id="fsLl" class="">紙團拋物線飛行軌跡</td><td id="q@[E" class="">呈現物理運動原理</td></tr><tr id="431cca07-25fd-8009-82fa-e62432ccce74" dir="ltr"><td id="H@]&gt;" class="">10 月</td><td id="fsLl" class="">殘膠與完整剝離剖面圖</td><td id="q@[E" class="">比較不同黏著結果</td></tr><tr id="431cca07-25fd-80df-94dc-ca1f82aaa760" dir="ltr"><td id="H@]&gt;" class="">11 月</td><td id="fsLl" class="">不同來源的一百元及心理分類</td><td id="q@[E" class="">區分客觀價值與主觀感受</td></tr><tr id="431cca07-25fd-8005-8046-f025c81a4130" dir="ltr"><td id="H@]&gt;" class="">12 月</td><td id="fsLl" class="">置中構圖與三分法構圖比較</td><td id="q@[E" class="">觀察主體位置與視覺平衡</td></tr></tbody></table><h3 id="431cca07-25fd-80c8-ab90-d80fc5d0bb4e" class="" dir="auto">8.3 三月等候悖論的修正</h3><p id="431cca07-25fd-8059-b30b-c7eabe761ef5" class="" dir="auto">三月的時間軸設計經過反覆調整，因為如果比較圖中的公車數量或平均班距不同，就無法單純呈現班距不規則所造成的影響。</p><p id="431cca07-25fd-802b-bcc8-cbeafea3db09" class="" dir="auto">最終規劃使用以下兩組時間點：</p><ul id="431cca07-25fd-8053-a330-c721c62853d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">固定班距：0、10、20、30 分鐘。</li></ul><ul id="431cca07-25fd-8022-be09-ed1331ae5a2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不規則班距：0、5、10、30 分鐘。</li></ul><p id="431cca07-25fd-80f9-bb91-e2c9c5eef0e2" class="" dir="auto">兩組都具有平均 10 分鐘的班距，但在乘客均勻隨機抵達的假設下，平均等待時間分別為 5 分鐘及 7.5 分鐘。</p><p id="431cca07-25fd-8016-a873-d7f6a3dd262c" class="" dir="auto">透過控制其他條件，使圖像比較真正具有科學上的意義。</p><h3 id="431cca07-25fd-8016-ae02-ef46a7ec18d8" class="" dir="auto">8.4 七月降雨機率的修正</h3><p id="431cca07-25fd-80c8-9e8b-c24f1f4c937e" class="" dir="auto">七月以十個天氣圖示呈現 30% 的降雨機率，透過三個降雨圖示與七個未降雨圖示呈現比例。</p><p id="431cca07-25fd-8061-bd2c-deb0a883c41c" class="" dir="auto">但在設計過程中也需要避免讓使用者誤以為十個圖示代表十個不同地區，或是每十次一定會下三次雨。</p><p id="431cca07-25fd-8096-8ec8-f848a7f3596d" class="" dir="auto">因此，圖像應被理解為對機率的直覺示意，而非必然發生的結果。</p><h3 id="431cca07-25fd-800e-8ee0-c36d93e2dd5e" class="" dir="auto">8.5 十二月攝影構圖的修正</h3><p id="431cca07-25fd-80ea-898f-fc7be3af0c71" class="" dir="auto">十二月原本具有較多的比較圖外框、分隔線、色塊及裝飾元素，使左側知識區顯得擁擠。</p><p id="431cca07-25fd-80ae-a1a8-eaa50ecef6a6" class="" dir="auto">因此討論後決定簡化構圖比較圖，只保留：</p><ul id="431cca07-25fd-8053-aaec-f7944fed6f1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">置中構圖與三分法構圖兩張圖像。</li></ul><ul id="431cca07-25fd-8056-88de-c0a6c9cb2a3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">必要的九宮格輔助線。</li></ul><ul id="431cca07-25fd-80f0-83f3-c12dc1341e7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡短的構圖名稱。</li></ul><ul id="431cca07-25fd-8049-8c19-d537d08551f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一句視覺感受說明。</li></ul><p id="431cca07-25fd-8009-a2c1-f6773432dd01" class="" dir="auto">這樣可以讓使用者將注意力集中於主體位置的差異，而不是被額外的裝飾所干擾。</p><hr id="431cca07-25fd-8016-b951-dfa31a55431e" dir="auto"/><h2 id="431cca07-25fd-8012-b101-f649db66bb65" class="" dir="auto">09｜AI 圖像生成與設計修正過程</h2><h3 id="431cca07-25fd-8056-bef6-d17a0154b7c7" class="" dir="auto">9.1 AI 作為設計協作工具</h3><p id="431cca07-25fd-8016-ae09-c55fa8cefa44" class="" dir="auto">本次設計並非只透過一次指令生成完整桌曆，而是先建立整體設計規範，再逐月討論科學知識、角色動作、畫面構圖及日期資訊。</p><p id="431cca07-25fd-805c-9def-d7ad034c674d" class="" dir="auto">完成初步圖像生成後，再針對各月份進行檢查與修改。</p><p id="431cca07-25fd-80ae-a87f-ccbb91e33941" class="" dir="auto">整體流程如下：</p><p id="431cca07-25fd-804a-92f4-fd04df7973fd" class="" dir="auto">主題發想 → 品牌定位 → 科學知識整理 → 視覺系統建立 → 單月圖像生成 → 內容檢查 → 版面修正 → 整體一致性檢查 → 封面設計 → QR Code 規劃</p><h3 id="431cca07-25fd-8010-9b1f-f23a21cb1726" class="" dir="auto">9.2 各月份修改重點</h3><table id="431cca07-25fd-80c4-b405-df41e35329eb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-80bd-b0ac-ca3446a7bbbd" dir="ltr"><th id="G^Ax" class="simple-table-header-color simple-table-header">月份</th><th id="?]Ne" class="simple-table-header-color simple-table-header">主要檢查與修改內容</th></tr></thead><tbody><tr id="431cca07-25fd-8070-ae17-e92528ad46bf" dir="ltr"><td id="G^Ax" class="">1 月</td><td id="?]Ne" class="">建立整套桌曆的基本風格、配色及日期規則</td></tr><tr id="431cca07-25fd-8062-b936-fb9267398c8d" dir="ltr"><td id="G^Ax" class="">2 月</td><td id="?]Ne" class="">確認農曆新年、情人節及元宵節的日期配置</td></tr><tr id="431cca07-25fd-80b6-9bda-d44ab21fe88a" dir="ltr"><td id="G^Ax" class="">3 月</td><td id="?]Ne" class="">修正公車時間軸與平均等待時間</td></tr><tr id="431cca07-25fd-80a8-856c-f295c4ed04a7" dir="ltr"><td id="G^Ax" class="">4 月</td><td id="?]Ne" class="">強化價格比較及心理經濟分類色</td></tr><tr id="431cca07-25fd-8000-bd7b-f48c9eb7fb24" dir="ltr"><td id="G^Ax" class="">5 月</td><td id="?]Ne" class="">修正發票中獎機率、獎金插畫及開獎日標示</td></tr><tr id="431cca07-25fd-80c4-a888-f3c64aca49d5" dir="ltr"><td id="G^Ax" class="">6 月</td><td id="?]Ne" class="">統一材料科學分類色及日期資訊</td></tr><tr id="431cca07-25fd-80e6-8d79-e413d91f70c3" dir="ltr"><td id="G^Ax" class="">7 月</td><td id="?]Ne" class="">修正降雨機率圖示與氣象學分類色</td></tr><tr id="431cca07-25fd-80df-a52d-e71cacac1fa8" dir="ltr"><td id="G^Ax" class="">8 月</td><td id="?]Ne" class="">維持雙蛋黃形成的科學正確性及日期格一致性</td></tr><tr id="431cca07-25fd-80f9-b469-d1a448d2fd5e" dir="ltr"><td id="G^Ax" class="">9 月</td><td id="?]Ne" class="">修正日期顏色、空白日期格與 A5 比例</td></tr><tr id="431cca07-25fd-8016-ae25-c542eec6cfa0" dir="ltr"><td id="G^Ax" class="">10 月</td><td id="?]Ne" class="">統一材料科學配色與日期標示</td></tr><tr id="431cca07-25fd-8091-acf3-de92183ae13a" dir="ltr"><td id="G^Ax" class="">11 月</td><td id="?]Ne" class="">區分金錢客觀價值與主觀心理感受</td></tr><tr id="431cca07-25fd-80d3-ad6b-c95a535ac84a" dir="ltr"><td id="G^Ax" class="">12 月</td><td id="?]Ne" class="">簡化資訊圖解、減少裝飾及改善左側留白</td></tr></tbody></table><h3 id="431cca07-25fd-8037-b68d-ef435958ca73" class="" dir="auto">9.3 AI 生成過程中遇到的問題</h3><p id="431cca07-25fd-8017-92c2-cfe7df41b4dd" class="" dir="auto">在使用 AI 生成桌曆時，發現即使已經提供明確的設計規範，生成結果仍可能出現以下問題：</p><ul id="431cca07-25fd-8035-8bb0-f071a4d8c98b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期數字顏色不符合原先設定。</li></ul><ul id="431cca07-25fd-80ec-a208-d87cb241b9a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個月份的底色存在細微差異。</li></ul><ul id="431cca07-25fd-800d-8060-c72fe12d2aed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期格線高度及比例不一致。</li></ul><ul id="431cca07-25fd-80ff-88dd-f4f3ca1c8481" class="bulleted-list" dir="auto"><li style="list-style-type:disc">修改單一元素時，其他原本不需要修改的元素也可能被改變。</li></ul><ul id="431cca07-25fd-805c-98cc-efb5bb1d0446" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文文字可能出現錯字或內容偏差。</li></ul><ul id="431cca07-25fd-8066-9fa3-c9cfab2f5c27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">科學圖解可能存在不符合原理的細節。</li></ul><ul id="431cca07-25fd-808d-971e-d7f60036cb90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像生成結果不一定具有精確的印刷尺寸。</li></ul><p id="431cca07-25fd-8082-9ef9-def6571f2e45" class="" dir="auto">這讓我理解，AI 雖然能夠快速將設計構想轉化成視覺作品，但仍需要設計者持續進行判斷、檢查與修正。</p><p id="431cca07-25fd-801a-ac9f-dbee09cbe4e6" class="" dir="auto">尤其桌曆同時具有日期資訊與科學知識，正確性不能因為插畫美觀而被忽略。</p><h3 id="431cca07-25fd-8082-9a4d-f8f0001ad614" class="" dir="auto">9.4 一致性的重要性</h3><p id="431cca07-25fd-8013-adfd-e5de04abe955" class="" dir="auto">由於十二個月份是同一套作品，因此不只需要個別頁面好看，也必須考量整套作品的視覺一致性。</p><p id="431cca07-25fd-8070-986b-f0d3eb8b70b7" class="" dir="auto">在修正過程中，逐步建立固定的研究筆記形式、日期顏色規則、知識分類配色、QR Code 對話框及底部研究索引。</p><p id="431cca07-25fd-809b-b150-c3d49e3aca5a" class="" dir="auto">這些固定元素可以建立使用者的閱讀習慣，同時減少每個月份都需要重新理解資訊位置的負擔。</p><hr id="431cca07-25fd-801d-aab6-d0f42100f4f0" dir="auto"/><h2 id="431cca07-25fd-80f9-b4f7-ead950576fcd" class="" dir="auto">10｜封面設計與修改</h2><h3 id="431cca07-25fd-80a6-baa9-cdcced31d59d" class="" dir="auto">10.1 封面的設計定位</h3><p id="431cca07-25fd-8042-a492-db136690fdc7" class="" dir="auto">十二個月份內頁完成初步規劃後，開始討論整套桌曆的封面。</p><p id="431cca07-25fd-808b-ae34-fb90dd703559" class="" dir="auto">封面除了需要辨識品牌與年份，也應該讓使用者在尚未翻閱內頁之前，就能感受到作品的核心理念。</p><p id="431cca07-25fd-80fa-8a65-db4d0d6d34fc" class="" dir="auto">最初討論了三種封面方向：</p><ol type="1" id="431cca07-25fd-8020-a868-dff091724f45" class="numbered-list" start="1" dir="auto"><li>研究手冊封面：以復古研究筆記與實驗室檔案為靈感。</li></ol><ol type="1" id="431cca07-25fd-8065-897d-de69c12102c5" class="numbered-list" start="2" dir="auto"><li>十二種小確幸收藏集：將十二個月份的代表物件排列於封面。</li></ol><ol type="1" id="431cca07-25fd-80fd-a67e-c1ce1057854a" class="numbered-list" start="3" dir="auto"><li>小確幸研究員：以固定的白色角色作為主要視覺。</li></ol><h3 id="431cca07-25fd-8048-a2e1-d629129f314c" class="" dir="auto">10.2 封面元素的取捨</h3><p id="431cca07-25fd-80cb-9585-d8c591511e67" class="" dir="auto">AI 最初建議將研究員角色與十二個月份的代表物件結合，但我認為這樣可能讓封面過於雜亂。</p><p id="431cca07-25fd-80db-93a3-df1a75d0391b" class="" dir="auto">因此決定不將每個月份的知識插畫放入封面，而是保留單一研究員角色、放大鏡、研究筆記與實驗燒瓶等具有品牌代表性的元素。</p><p id="431cca07-25fd-8066-9b01-df49ee66ede8" class="" dir="auto">這樣可以保留內頁的探索感，而不是在封面就將全年內容全部揭露。</p><h3 id="431cca07-25fd-8032-86c9-d96e74e7b941" class="" dir="auto">10.3 第一版封面的問題</h3><p id="431cca07-25fd-804f-bb79-fc52f40b8a1d" class="" dir="auto">第一版封面採用中央構圖，將品牌名稱、研究員插畫、年份及 Slogan 依序由上至下排列。</p><p id="431cca07-25fd-80dd-855c-ea7cc1d1e0cf" class="" dir="auto">生成後發現，雖然畫面具有溫暖的手繪風格，但存在以下問題：</p><ul id="431cca07-25fd-80ba-b09d-c3c628602cd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景色與原本十二個月份的奶油白底色不完全一致。</li></ul><ul id="431cca07-25fd-8031-a79e-f51349d1cae5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左右空間過於空曠。</li></ul><ul id="431cca07-25fd-8091-b77d-f58fd6375b28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上下資訊排列過於集中。</li></ul><ul id="431cca07-25fd-803c-baf9-d0ece75591d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體構圖沒有充分發揮 A5 橫式版面的優勢。</li></ul><h3 id="431cca07-25fd-80a4-b01f-c4a397b8a500" class="" dir="auto">10.4 第二版封面的設計調整</h3><p id="431cca07-25fd-802b-ba53-e16920e75617" class="" dir="auto">經過討論後，決定改採左側文字、右側插畫的非對稱橫式構圖。</p><p id="431cca07-25fd-809f-b116-d88a83404de7" class="" dir="auto">左側安排品牌名稱、英文名稱、副標題與 2027 年份；右側安排小確幸研究員及研究編號標籤；底部保留品牌 Slogan 與七色知識分類色條。</p><p id="431cca07-25fd-8065-a6e3-e31cca5c47aa" class="" dir="auto">透過重新分配既有元素，而不是增加更多裝飾，改善畫面的空間利用與視覺平衡。</p><h3 id="431cca07-25fd-806c-9fbb-c83f52cc8d89" class="" dir="auto">10.5 最終封面設計規劃</h3><table id="431cca07-25fd-8064-8972-dcbad21d3f6f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-805f-8308-c5650df62a83" dir="ltr"><th id="C&gt;ut" class="simple-table-header-color simple-table-header">設計項目</th><th id="ZKjq" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="431cca07-25fd-801e-a5e4-c5db360c5279" dir="ltr"><td id="C&gt;ut" class="">構圖</td><td id="ZKjq" class="">左側文字、右側插畫</td></tr><tr id="431cca07-25fd-80d9-be53-c76d108d1319" dir="ltr"><td id="C&gt;ut" class="">背景</td><td id="ZKjq" class="">與內頁一致的暖奶油白紙張質感</td></tr><tr id="431cca07-25fd-8002-9f8f-f959ef94d599" dir="ltr"><td id="C&gt;ut" class="">主標題</td><td id="ZKjq" class="">小確幸研究所</td></tr><tr id="431cca07-25fd-80a8-9e2e-c4b9c127106b" dir="ltr"><td id="C&gt;ut" class="">英文名稱</td><td id="ZKjq" class="">LITTLE LUCK LAB</td></tr><tr id="431cca07-25fd-80f8-b32a-fb4528731f4f" dir="ltr"><td id="C&gt;ut" class="">副標題</td><td id="ZKjq" class="">小確幸背後的科學</td></tr><tr id="431cca07-25fd-8043-b7c3-e358d633c410" dir="ltr"><td id="C&gt;ut" class="">年份</td><td id="ZKjq" class="">2027</td></tr><tr id="431cca07-25fd-80a1-887e-ecae700b7d88" dir="ltr"><td id="C&gt;ut" class="">Slogan</td><td id="ZKjq" class="">這一年，我們一起研究幸福。</td></tr><tr id="431cca07-25fd-8067-8c49-cc9e1b9715fa" dir="ltr"><td id="C&gt;ut" class="">主插畫</td><td id="ZKjq" class="">白色圓潤的小確幸研究員</td></tr><tr id="431cca07-25fd-8048-b447-eead8985a568" dir="ltr"><td id="C&gt;ut" class="">輔助元素</td><td id="ZKjq" class="">放大鏡、研究筆記、實驗燒瓶</td></tr><tr id="431cca07-25fd-804f-af06-c1207cfdd3d7" dir="ltr"><td id="C&gt;ut" class="">研究標籤</td><td id="ZKjq" class="">RESEARCH FILE No.001 — No.012</td></tr><tr id="431cca07-25fd-8028-b8b2-c1cfdd3f3a83" dir="ltr"><td id="C&gt;ut" class="">底部設計</td><td id="ZKjq" class="">七種知識分類色條，不加入分類文字</td></tr><tr id="431cca07-25fd-80ae-9afb-dc41edda08d3" dir="ltr"><td id="C&gt;ut" class="">整體風格</td><td id="ZKjq" class="">簡潔、溫暖、具有研究筆記的趣味性</td></tr></tbody></table><p id="431cca07-25fd-80ba-a001-e7b156e4b7c6" class="" dir="auto">封面不放置 QR Code、日期表或十二個月份的代表插畫，以維持清楚的視覺焦點。</p><hr id="431cca07-25fd-80d6-a1a8-d70397e0697d" dir="auto"/><h2 id="431cca07-25fd-80b7-adbd-efe701781682" class="" dir="auto">11｜QR Code 與公共互動設計</h2><h3 id="431cca07-25fd-8074-92a4-dccfaade4756" class="" dir="auto">11.1 加入 QR Code 的原因</h3><p id="431cca07-25fd-809a-bb94-fe699321e8e2" class="" dir="auto">受限於桌曆的版面大小，每個月份能夠呈現的科學知識有限。如果將過多文字放入桌曆，不僅會影響閱讀，也容易降低整體設計的美觀性。</p><p id="431cca07-25fd-8074-bc14-edcac0cb292c" class="" dir="auto">因此，希望透過 QR Code 將實體桌曆與數位科普資源連結。</p><p id="431cca07-25fd-80c8-ba6a-dcaec5214289" class="" dir="auto">桌曆提供基礎知識，而 QR Code 則提供更深入的探索入口，讓有興趣的使用者可以自行決定是否進一步學習。</p><h3 id="431cca07-25fd-8059-8128-f5ea332ab6b1" class="" dir="auto">11.2 QR Code 的互動流程</h3><p id="431cca07-25fd-805f-8b05-ef0c027f358e" class="" dir="auto">使用者看見小確幸情境 → 產生共鳴 → 閱讀科學原理 → 對延伸問題產生好奇 → 掃描 QR Code → 閱讀文章或操作互動網站 → 獲得新的知識</p><h3 id="431cca07-25fd-8016-9ced-d86ce238cc6f" class="" dir="auto">11.3 QR Code 的視覺設計</h3><p id="431cca07-25fd-804e-97f5-e1e41684b931" class="" dir="auto">為了增加使用者掃描的意願，不只放置 QR Code 本身，也在旁邊加入黃色對話框與具有好奇心的探索提問。</p><p id="431cca07-25fd-8098-805b-ee4806a3fc82" class="" dir="auto">例如：</p><ul id="431cca07-25fd-80c1-bb2d-cca416f75d2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼有些水煮蛋特別好剝？</li></ul><ul id="431cca07-25fd-8062-b7c8-e348d51b4cd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉幾次才有機會抽到想要的扭蛋？</li></ul><ul id="431cca07-25fd-8061-91e0-e7142ebfd8e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼公車總是比想像中難等？</li></ul><ul id="431cca07-25fd-80f1-82cb-f8c7f53d62fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">降雨機率 30% 到底代表什麼？</li></ul><ul id="431cca07-25fd-8064-a58f-f32e09dfdc35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼有些貼紙撕下來不會留下殘膠？</li></ul><p id="431cca07-25fd-80d1-b32a-f6e7de04cdfe" class="" dir="auto">透過提問引導使用者思考，使 QR Code 不只是外部連結，而是具有明確目的的互動入口。</p><h3 id="431cca07-25fd-8036-b682-e414fe12e638" class="" dir="auto">11.4 延伸閱讀網站的選擇原則</h3><ul id="431cca07-25fd-8028-8443-c33b45319e5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">優先選擇繁體中文網站。</li></ul><ul id="431cca07-25fd-8040-a597-e4ed5cded6ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">科學內容與當月份主題直接相關。</li></ul><ul id="431cca07-25fd-8004-940a-e83b808be747" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有可信的知識來源。</li></ul><ul id="431cca07-25fd-8029-80f4-f0c6eb01676b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文章容易閱讀，避免過於艱深。</li></ul><ul id="431cca07-25fd-802b-9aef-e125f8af84a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">優先考慮具有圖片、影片或互動功能的網站。</li></ul><ul id="431cca07-25fd-806e-831f-f2913c90adc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免需要付費或登入才能閱讀的內容。</li></ul><ul id="431cca07-25fd-80af-b8d2-e9517892c225" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正式印刷前確認網站可以正常開啟。</li></ul><ul id="431cca07-25fd-80e5-b0b4-dbb04e998bf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意手機瀏覽及互動操作的便利性。</li></ul><hr id="431cca07-25fd-80ca-880c-ea369cc7f8bb" dir="auto"/><h2 id="431cca07-25fd-80fe-9e72-d9d6291323e7" class="" dir="auto">12｜十二個月份的 QR Code 延伸閱讀規劃</h2><h3 id="431cca07-25fd-80c2-a30a-d6d70d3ea514" class="" dir="auto">一月｜食品化學與水煮蛋</h3><p id="431cca07-25fd-808d-af78-d8a683052df9" class="" dir="auto"><strong>主要推薦：臺灣化學教育｜飲食文化與化學：蛋的化學（下）</strong></p><p id="431cca07-25fd-80b2-bf44-ebf89e384f95" class="" dir="auto">連結：<a href="https://chemed.chemistry.org.tw/archives/15000">https://chemed.chemistry.org.tw/archives/15000</a></p><p id="431cca07-25fd-8020-ae33-d63a6c198135" class="" dir="auto">其他候選來源：南昆士蘭大學食品科學科普文章、元氣網、農業知識入口網。</p><p id="431cca07-25fd-8027-ba19-ebe9bd935c7d" class="" dir="auto">選擇原因：從食品化學角度說明雞蛋的構造、酸鹼值與烹煮原理。</p><h3 id="431cca07-25fd-804c-9de6-f7d51d720ceb" class="" dir="auto">二月｜扭蛋與抽取機率</h3><p id="431cca07-25fd-80cd-bf56-cc087f944a01" class="" dir="auto"><strong>主要推薦：圖解數學小鎮｜幾何分布</strong></p><p id="431cca07-25fd-809d-9b58-f04024d38a5c" class="" dir="auto">連結：<a href="https://math-visual-village.pages.dev/units/geometric-dist">https://math-visual-village.pages.dev/units/geometric-dist</a></p><p id="431cca07-25fd-8038-9b7e-d92666687dc5" class="" dir="auto">其他候選來源：Capsule Tools 機率計算器、泛科學。</p><p id="431cca07-25fd-8080-afea-d7bc016f59b4" class="" dir="auto">選擇原因：透過扭蛋情境與數學知識，延伸多次抽取的累積機率。</p><p id="431cca07-25fd-8052-b7dc-fba86451751a" class="" dir="auto">也可以選擇互動式機率計算器，讓使用者自行設定抽取次數。</p><h3 id="431cca07-25fd-80f7-a590-e6fbfc7a4264" class="" dir="auto">三月｜公車與等候悖論</h3><p id="431cca07-25fd-804a-af21-e3b8e55ef54f" class="" dir="auto"><strong>主要推薦：聯合學苑｜公車多久來？</strong></p><p id="431cca07-25fd-802f-aa26-d19ff3ff48ef" class="" dir="auto">連結：<a href="https://udncollege.udn.com/7336/">https://udncollege.udn.com/7336/</a></p><p id="431cca07-25fd-80fd-9276-c04df6189282" class="" dir="auto">選擇原因：具有公車等待時間的數學圖解及生活情境，能夠延伸桌曆中的固定與不規則班距比較。</p><h3 id="431cca07-25fd-80c2-b5c2-d6782c3bcb09" class="" dir="auto">四月｜交易效用</h3><p id="431cca07-25fd-8092-a894-dc94c9cdc250" class="" dir="auto"><strong>主要推薦：經理人｜售價怎麼訂，顧客才覺得「物超所值」？掌握兩個關鍵心理效用</strong></p><p id="431cca07-25fd-807d-962c-fc1087a58b30" class="" dir="auto">連結：<a href="https://www.managertoday.com.tw/articles/view/57677">https://www.managertoday.com.tw/articles/view/57677</a></p><p id="431cca07-25fd-804e-ae9f-c18ddf4dce60" class="" dir="auto">選擇原因：介紹獲得效用與交易效用的差異，並以消費情境說明折扣帶來的心理滿足感。</p><h3 id="431cca07-25fd-8076-afda-e911ba0278f8" class="" dir="auto">五月｜發票中獎機率</h3><p id="431cca07-25fd-808a-ad98-d8916ef5d9ee" class="" dir="auto"><strong>主要推薦：貓點頭｜統一發票中獎機率計算器</strong></p><p id="431cca07-25fd-80d2-b8a6-e1e1e942f352" class="" dir="auto">連結：<a href="https://nekonod.com/lottery-odds/invoice/">https://nekonod.com/lottery-odds/invoice/</a></p><p id="431cca07-25fd-803a-9ec9-fa1f344ec7de" class="" dir="auto"><strong>科普備選：泛科學｜每兩個月一次的小確幸，每張發票到底值多少呢？</strong></p><p id="431cca07-25fd-8065-a5a8-e886f299881b" class="" dir="auto">連結：<a href="https://pansci.asia/archives/166988">https://pansci.asia/archives/166988</a></p><p id="431cca07-25fd-804b-9703-c3d15816f107" class="" dir="auto">選擇原因：讓使用者進一步理解發票中獎機率、發票張數與獎金期望值之間的關係。</p><p id="431cca07-25fd-805b-8a09-e4d70ad52341" class="" dir="auto">由於部分文章使用過去的發票制度，正式使用前需要確認相關資料是否符合 2027 年的規定。</p><h3 id="431cca07-25fd-802d-8e90-cc030a4b6ef7" class="" dir="auto">六月｜蓮葉效應與仿生科技</h3><p id="431cca07-25fd-80a4-8fc4-e6fda8d00ee1" class="" dir="auto"><strong>主要推薦：日立先端科技｜我們身邊的模仿大師</strong></p><p id="431cca07-25fd-8084-823d-cd1bb3cbed5e" class="" dir="auto">連結：<a href="https://www.hitachi-hightech.com/tw/zhtw/science-edu/micro/content2/">https://www.hitachi-hightech.com/tw/zhtw/science-edu/micro/content2/</a></p><p id="431cca07-25fd-80ea-9818-c2394c3092bd" class="" dir="auto">選擇原因：直接介紹蓮葉與不沾黏優格封膜，並提供電子顯微鏡影像，讓使用者觀察肉眼無法直接看到的材料表面結構。</p><h3 id="431cca07-25fd-803b-925d-eb3fc9b1bf4b" class="" dir="auto">七月｜降雨機率</h3><p id="431cca07-25fd-8057-977a-cf5ec146c6af" class="" dir="auto"><strong>主要推薦：科學月刊｜降雨機率「算」什麼東西？</strong></p><p id="431cca07-25fd-8069-a6ca-ca6b2048ddfa" class="" dir="auto">連結：<a href="https://www.scimonth.com.tw/archives/5215">https://www.scimonth.com.tw/archives/5215</a></p><p id="431cca07-25fd-8010-bfcb-eee358658d28" class="" dir="auto">選擇原因：解釋降雨機率的定義、常見迷思與氣象預報背後的判斷方式。</p><h3 id="431cca07-25fd-80e4-aa6e-e3f587adf3ae" class="" dir="auto">八月｜雙蛋黃的形成</h3><p id="431cca07-25fd-8080-b7d3-fd44964e24d8" class="" dir="auto"><strong>主要推薦：農業部｜雞蛋有雙蛋黃是打生長激素造成的？</strong></p><p id="431cca07-25fd-803f-ad2e-f4be3d16873d" class="" dir="auto">連結：<a href="https://www.moa.gov.tw/faq_view.php?id=191">https://www.moa.gov.tw/faq_view.php?id=191</a></p><p id="431cca07-25fd-80d1-b224-e82540935cf1" class="" dir="auto"><strong>影片備選：任圃講科普｜為何有時會出現無黃蛋、雙黃蛋或蛋中蛋呢？</strong></p><p id="431cca07-25fd-8050-bf49-dd27b2a165d0" class="" dir="auto">連結：<a href="https://boom.jector.com.tw/media.php?mid=151">https://boom.jector.com.tw/media.php?mid=151</a></p><p id="431cca07-25fd-80f1-901b-c85b3013a446" class="" dir="auto">選擇原因：介紹母雞排卵與雙蛋黃形成的生物學原理，並釐清相關迷思。</p><h3 id="431cca07-25fd-804b-b1da-dffe80fa8643" class="" dir="auto">九月｜拋體運動</h3><p id="431cca07-25fd-802d-81a3-f23520f4041e" class="" dir="auto"><strong>主要推薦：PhET 互動式模擬教學｜拋射運動</strong></p><p id="431cca07-25fd-8058-8d2a-e33e96b6463a" class="" dir="auto">連結：<a href="https://phet.colorado.edu/zh_TW/simulations/projectile-motion">https://phet.colorado.edu/zh_TW/simulations/projectile-motion</a></p><p id="431cca07-25fd-8049-84c6-cd090fb536c8" class="" dir="auto">選擇原因：使用者可以自行調整投擲角度、速度及其他物理條件，直接觀察拋體運動的結果。</p><p id="431cca07-25fd-807a-b366-cb331003da9b" class="" dir="auto">相較於單純閱讀文章，互動模擬能讓使用者獲得更直接的操作體驗與即時回饋。</p><h3 id="431cca07-25fd-80c9-b1ad-f33e670914fc" class="" dir="auto">十月｜貼紙與壓敏膠</h3><p id="431cca07-25fd-80ff-9b86-ccf430744ab1" class="" dir="auto"><strong>主要推薦：香港科技大學・科言｜便利貼的原理是？</strong></p><p id="431cca07-25fd-8016-a259-d410b10c4c71" class="" dir="auto">連結：<a href="https://sciencefocus.hkust.edu.hk/zh-hant/node/124">https://sciencefocus.hkust.edu.hk/zh-hant/node/124</a></p><p id="431cca07-25fd-80e2-af2e-fcfce6c5d080" class="" dir="auto">選擇原因：以便利貼為生活案例，介紹特殊膠黏劑如何在維持黏性的同時，也能從物體表面輕易移除。</p><h3 id="431cca07-25fd-8082-96fc-d23550f6326b" class="" dir="auto">十一月｜心理帳戶</h3><p id="431cca07-25fd-801a-a361-e64e4e4156ff" class="" dir="auto"><strong>主要推薦：香港積金局｜你有被「心理帳戶」影響財務決策嗎？</strong></p><p id="431cca07-25fd-80d4-9fa3-c008a4f4d076" class="" dir="auto">連結：<a href="https://minisite.mpfa.org.hk/MPFIE/tc/tools-resources/topic2/">https://minisite.mpfa.org.hk/MPFIE/tc/tools-resources/topic2/</a></p><p id="431cca07-25fd-8059-ae9e-e6ef5d71f993" class="" dir="auto">選擇原因：透過遺失門票、遺失金錢及意外之財等生活案例，讓使用者理解人們如何對相同價值的金錢產生不同的心理評價。</p><h3 id="431cca07-25fd-8038-97a0-f933fa5199af" class="" dir="auto">十二月｜攝影三分法</h3><p id="431cca07-25fd-80a8-8fb6-fc266da8d492" class="" dir="auto"><strong>主要推薦：ImageJoy｜構圖技巧：三分法</strong></p><p id="431cca07-25fd-8013-adcc-df787a7a5b6e" class="" dir="auto">連結：<a href="https://www.imagejoy.com/article.php?id=419">https://www.imagejoy.com/article.php?id=419</a></p><p id="431cca07-25fd-80e7-84e7-ec55949a87ba" class="" dir="auto">選擇原因：透過實際攝影作品介紹九宮格、主體位置與畫面留白，讓使用者閱讀後可以直接運用手機相機進行練習。</p><h3 id="431cca07-25fd-8006-a1fa-ef0f640aad7f" class="" dir="auto">延伸閱讀形式總覽</h3><table id="431cca07-25fd-80a8-9aa9-c068b0d029cd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="431cca07-25fd-8065-8d04-f9492ccb49e3" dir="ltr"><th id="FP?v" class="simple-table-header-color simple-table-header">月份</th><th id="UlRr" class="simple-table-header-color simple-table-header">延伸知識</th><th id="wTzq" class="simple-table-header-color simple-table-header">預計互動形式</th></tr></thead><tbody><tr id="431cca07-25fd-801b-b7e4-d78b517a719f" dir="ltr"><td id="FP?v" class="">1 月</td><td id="UlRr" class="">食品化學</td><td id="wTzq" class="">科普文章</td></tr><tr id="431cca07-25fd-80ed-8515-d898b9ca22d0" dir="ltr"><td id="FP?v" class="">2 月</td><td id="UlRr" class="">抽取機率</td><td id="wTzq" class="">數學圖解或互動計算器</td></tr><tr id="431cca07-25fd-8074-a8a3-ca6150447a52" dir="ltr"><td id="FP?v" class="">3 月</td><td id="UlRr" class="">等候悖論</td><td id="wTzq" class="">數學圖解</td></tr><tr id="431cca07-25fd-80b5-88a3-ff02f8197ff7" dir="ltr"><td id="FP?v" class="">4 月</td><td id="UlRr" class="">交易效用</td><td id="wTzq" class="">生活案例文章</td></tr><tr id="431cca07-25fd-804e-9f71-c6bce0f9c1a9" dir="ltr"><td id="FP?v" class="">5 月</td><td id="UlRr" class="">發票機率</td><td id="wTzq" class="">互動計算器</td></tr><tr id="431cca07-25fd-8032-a57e-df92ae1e55af" dir="ltr"><td id="FP?v" class="">6 月</td><td id="UlRr" class="">蓮葉效應</td><td id="wTzq" class="">顯微影像與科普文章</td></tr><tr id="431cca07-25fd-8062-b8ae-f06abedaeb27" dir="ltr"><td id="FP?v" class="">7 月</td><td id="UlRr" class="">降雨機率</td><td id="wTzq" class="">科普文章</td></tr><tr id="431cca07-25fd-80c4-9741-e2ed38b1d7d6" dir="ltr"><td id="FP?v" class="">8 月</td><td id="UlRr" class="">雙蛋黃</td><td id="wTzq" class="">科普文章或影片</td></tr><tr id="431cca07-25fd-80e1-af4e-d120fdcaa210" dir="ltr"><td id="FP?v" class="">9 月</td><td id="UlRr" class="">拋體運動</td><td id="wTzq" class="">互動物理模擬</td></tr><tr id="431cca07-25fd-809c-b3bf-d285f0d39430" dir="ltr"><td id="FP?v" class="">10 月</td><td id="UlRr" class="">壓敏膠</td><td id="wTzq" class="">材料科普文章</td></tr><tr id="431cca07-25fd-805f-9d80-fdda2703dc29" dir="ltr"><td id="FP?v" class="">11 月</td><td id="UlRr" class="">心理帳戶</td><td id="wTzq" class="">情境案例與反思</td></tr><tr id="431cca07-25fd-8001-b5a1-e26de8f72cba" dir="ltr"><td id="FP?v" class="">12 月</td><td id="UlRr" class="">三分法</td><td id="wTzq" class="">攝影作品與實際練習</td></tr></tbody></table><p id="431cca07-25fd-8042-ad2f-edc5f1e8e84e" class="" dir="auto">目前以上連結為討論過程中整理出的候選資源，尚未全部完成最終確認及手機掃描測試。</p><hr id="431cca07-25fd-808e-bd5f-f44e2e6ed7d6" dir="auto"/><h2 id="431cca07-25fd-8073-8c36-c495741a9105" class="" dir="auto">13｜與視覺傳達設計理論的連結</h2><h3 id="431cca07-25fd-80f4-8dfd-e7f69678f408" class="" dir="auto">13.1 視覺層級（Visual Hierarchy）</h3><p id="431cca07-25fd-806f-a126-d17dc819d38d" class="" dir="auto">透過文字大小、粗細、位置、色彩與留白，區分主要資訊與輔助資訊的重要程度。</p><p id="431cca07-25fd-80aa-ad85-c99e9cabab40" class="" dir="auto">例如月份數字與小確幸主題使用較大的文字，研究筆記與分類索引則使用較小的文字，使使用者能夠依照自己的需求閱讀資訊。</p><h3 id="431cca07-25fd-8095-9195-d12175d70d56" class="" dir="auto">13.2 色彩編碼（Color Coding）</h3><p id="431cca07-25fd-80a3-b0a1-d68ce1f4f2ea" class="" dir="auto">透過七種知識分類色及日期顏色系統，讓色彩不只是裝飾，也具有資訊分類及引導閱讀的功能。</p><p id="431cca07-25fd-80f4-9a78-c081c2b52519" class="" dir="auto">例如紫色用於週末與國定假日標示，而不同的柔和色彩則代表七種科學知識領域。</p><h3 id="431cca07-25fd-8098-b0af-cf3077136a2b" class="" dir="auto">13.3 一致性（Consistency）</h3><p id="431cca07-25fd-80ed-bfed-ebe4da84c4a7" class="" dir="auto">十二個月份維持相同的品牌名稱、角色、研究編號格式、研究筆記樣式及分類索引。</p><p id="431cca07-25fd-80b9-aac3-e5abd3505438" class="" dir="auto">透過視覺一致性建立使用者的閱讀習慣，也讓每個月份即使具有不同主題，仍然能夠被辨識為同一套作品。</p><h3 id="431cca07-25fd-801e-ba66-e9814403fb56" class="" dir="auto">13.4 鄰近性（Proximity）</h3><p id="431cca07-25fd-80fa-bae5-e0787387ca82" class="" dir="auto">將具有關聯性的文字、插畫與圖解安排在相近的位置，讓使用者能夠自然理解資訊之間的關係。</p><p id="431cca07-25fd-8067-8389-f926b63f035c" class="" dir="auto">例如科學原理解說應與相對應的資訊圖解放在一起，而 QR Code 應與延伸探索提問相鄰。</p><h3 id="431cca07-25fd-8027-88f2-c0f7bcfe1f36" class="" dir="auto">13.5 留白（White Space）</h3><p id="431cca07-25fd-804f-8964-fb938b201689" class="" dir="auto">留白不只是未被使用的空間，也具有區隔資訊、建立視覺節奏與降低閱讀壓力的作用。</p><p id="431cca07-25fd-8054-b4ad-ef9e9ccff9f5" class="" dir="auto">十二月內頁及封面的修改過程，都反映出留白與資訊密度之間的平衡問題。</p><h3 id="431cca07-25fd-8014-bfea-f179afdf1fdc" class="" dir="auto">13.6 視覺平衡（Visual Balance）</h3><p id="431cca07-25fd-8087-83cd-f220f7eb7fb1" class="" dir="auto">畫面的平衡不一定需要完全對稱。</p><p id="431cca07-25fd-80f4-adb5-ebc17287080a" class="" dir="auto">封面從中央構圖改為非對稱橫式構圖，透過左側文字與右側插畫形成視覺重量的平衡，同時改善上下空間過於擁擠的問題。</p><h3 id="431cca07-25fd-80b5-914d-dbd60f49a5e2" class="" dir="auto">13.7 資訊視覺化（Information Visualization）</h3><p id="431cca07-25fd-80d0-a000-ceb36d5b88ec" class="" dir="auto">將抽象的科學知識透過圖像、比例、時間軸、比較及數據轉化成容易理解的視覺資訊。</p><p id="431cca07-25fd-80b2-b1f9-c9c8818ab249" class="" dir="auto">例如三月以時間軸呈現等候悖論，七月以圖示呈現降雨機率，十月以剖面圖呈現黏著材料的差異。</p><p id="431cca07-25fd-8029-ab41-f16e2743693d" class="" dir="auto">資訊視覺化除了需要美觀，也需要確保圖像與數據具有正確性。</p><hr id="431cca07-25fd-802d-b387-f3b6e7dadd8f" dir="auto"/><h2 id="431cca07-25fd-803b-8020-f458170bf1f9" class="" dir="auto">14｜與公共互動設計及 UI/UX 的連結</h2><h3 id="431cca07-25fd-8086-a724-fab3b2a06b84" class="" dir="auto">14.1 以使用者為中心的設計</h3><p id="431cca07-25fd-80b6-9644-f3e1ae3189e8" class="" dir="auto">在設計過程中，不只考量自己想傳達的知識，也需要思考使用者會在什麼情境下接觸桌曆，以及願意花多少時間閱讀。</p><p id="431cca07-25fd-8075-a98c-fdd73d7baf1c" class="" dir="auto">因此，將內容分為小確幸插畫、基礎科學知識與 QR Code 延伸探索三個層次，讓不同學習需求的使用者都能找到適合自己的閱讀方式。</p><h3 id="431cca07-25fd-8066-bddc-e81298b8b9ce" class="" dir="auto">14.2 降低互動門檻</h3><p id="431cca07-25fd-8064-905a-e00db718d2e3" class="" dir="auto">桌曆本身就是日常生活中經常接觸的物品，不需要使用者額外下載應用程式或安排學習時間。</p><p id="431cca07-25fd-802a-97cb-cb2c447671c9" class="" dir="auto">QR Code 則讓使用者可以透過手機直接進入相關網站，降低取得知識的成本。</p><h3 id="431cca07-25fd-80e6-8e09-f35f362b8137" class="" dir="auto">14.3 引導性（Signifier）</h3><p id="431cca07-25fd-8015-b8fd-e4a96d3994f6" class="" dir="auto">QR Code 旁的黃色對話框與探索問題，具有提示使用者下一步行動的功能。</p><p id="431cca07-25fd-80c2-968a-dfe0ad12f582" class="" dir="auto">相較於只有一個沒有說明的 QR Code，具體的探索提問能讓使用者在掃描之前就知道自己可能獲得什麼資訊。</p><h3 id="431cca07-25fd-80c3-bfc6-ca838b6a7ccb" class="" dir="auto">14.4 使用者自主性</h3><p id="431cca07-25fd-800e-adde-fc86ae6a64df" class="" dir="auto">使用者可以自行選擇只看日期、閱讀簡短科學知識，或是進一步掃描 QR Code。</p><p id="431cca07-25fd-8000-b6bb-e287352a1832" class="" dir="auto">這樣的設計不強迫所有使用者接受相同程度的知識內容，而是提供不同層次的參與方式。</p><h3 id="431cca07-25fd-8015-93f3-ec358acfcc7e" class="" dir="auto">14.5 回饋機制（Feedback）</h3><p id="431cca07-25fd-8025-b0f8-e098df006b95" class="" dir="auto">部分月份的延伸網站具有互動計算或模擬功能。</p><p id="431cca07-25fd-805a-b2c3-e39bb2a26508" class="" dir="auto">例如二月可以改變扭蛋抽取次數，五月可以輸入持有的發票張數，九月則可以調整投擲角度及速度。</p><p id="431cca07-25fd-80b6-9b88-dade25339065" class="" dir="auto">這類即時回饋能讓使用者觀察自己的操作如何影響結果，進一步理解科學原理。</p><p id="431cca07-25fd-8094-8419-eb333a378b07" class="" dir="auto">需要注意的是，單純掃描 QR Code 或閱讀文章並不一定構成完整的互動回饋，因此具有即時操作功能的網站更能體現互動設計的特色。</p><h3 id="431cca07-25fd-8011-8bf9-e655f8b5f4c3" class="" dir="auto">14.6 從實體媒介延伸至數位體驗</h3><p id="431cca07-25fd-80a1-80b2-fc4c0fba414b" class="" dir="auto">桌曆負責提供日常陪伴與基礎資訊，數位網站則負責提供更完整的科學內容與探索方式。</p><p id="431cca07-25fd-800c-8dc1-ce05e87ff4a7" class="" dir="auto">透過實體與數位媒介的整合，使桌曆不只是靜態視覺作品，也具有延伸學習與主動探索的可能性。</p><hr id="431cca07-25fd-80df-9271-f2e7321da35a" dir="auto"/><h2 id="431cca07-25fd-80b4-be17-e7e9a731f297" class="" dir="auto">15｜重要對話重點與節錄</h2><p id="431cca07-25fd-804f-981d-def32903a1db" class="" dir="auto">以下包含早期討論重點的整理，以及封面與 QR Code 討論中可確認的對話節錄。早期主題發想部分採摘要方式呈現，並非逐字引用。</p><h3 id="431cca07-25fd-808e-b773-cc53988e53ff" class="" dir="auto">對話一｜從日常小確幸延伸科學知識</h3><p id="431cca07-25fd-806e-bd47-e725e0cf4c0c" class="" dir="auto"><strong>討論重點：</strong></p><p id="431cca07-25fd-80b5-84b9-d1e17c55df4a" class="" dir="auto">桌曆不只提供日期資訊，也希望具有知識傳播功能。透過十二個生活中比預期更好一點的瞬間，建立使用者與科學知識之間的連結。</p><p id="431cca07-25fd-808e-8a89-da0c184603f4" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-807e-82ef-ec9912e145ee" class="" dir="auto">主題選擇應優先從使用者熟悉的生活經驗出發，而不是先選擇艱深的科學理論，再勉強尋找生活案例。</p><h3 id="431cca07-25fd-8014-a5b6-d16e83794548" class="" dir="auto">對話二｜建立知識分類與品牌識別</h3><p id="431cca07-25fd-80f9-82e0-d9987f26badc" class="" dir="auto"><strong>討論重點：</strong></p><p id="431cca07-25fd-80a4-a146-f18ea709b6af" class="" dir="auto">將十二個月份的科學知識分成七個領域，並建立固定的分類配色、研究編號與研究員角色。</p><p id="431cca07-25fd-803e-be3c-d6609092b373" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-80cd-9b61-e9d07e10de13" class="" dir="auto">視覺識別不只是 Logo 或品牌名稱，也包含使用者能夠持續辨認的色彩、角色、版面及資訊形式。</p><h3 id="431cca07-25fd-80b4-93e6-c5105c7984da" class="" dir="auto">對話三｜十二月的資訊密度</h3><p id="431cca07-25fd-809a-8369-c4d38e4b7b39" class="" dir="auto"><strong>我的提問：</strong></p><p id="431cca07-25fd-804a-805e-c28267190f23" class="" dir="auto">「其實我覺得12月整體有點擠的感覺。」</p><p id="431cca07-25fd-8020-8f4c-f712825bbb3d" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="431cca07-25fd-802a-a795-d81a2f031a44" class="" dir="auto">減少構圖比較圖的外框、額外色塊與裝飾元素，簡化科學說明，並調整主插畫與文字的比例。</p><p id="431cca07-25fd-8084-b822-c55ec12bbb03" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-8005-a66b-f47ebcb3ba0a" class="" dir="auto">資訊視覺化不代表加入越多圖像越好。當視覺元素過多時，反而可能妨礙使用者辨識真正重要的知識。</p><h3 id="431cca07-25fd-802e-8bf1-d004f0e03b60" class="" dir="auto">對話四｜封面設計方向</h3><p id="431cca07-25fd-80f4-9b99-f5be51b2d074" class="" dir="auto"><strong>我的提問：</strong></p><p id="431cca07-25fd-80d7-b986-d5feba210e11" class="" dir="auto">「假設要為小確幸研究所桌曆設計一個封面你會怎麼設計？先不用生成圖片。」</p><p id="431cca07-25fd-8050-8e52-dda05484b94a" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="431cca07-25fd-801c-b266-e7f5775d91ec" class="" dir="auto">將封面設計為記錄日常幸運的科學研究手冊，並提出研究手冊、十二種小確幸收藏集及小確幸研究員三種方向。</p><p id="431cca07-25fd-8027-b619-d15e341a69e6" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-800f-bf2f-d1a66c527899" class="" dir="auto">封面與內頁具有不同的資訊任務。封面應建立品牌印象與翻閱期待，而不一定需要完整呈現內頁的內容。</p><h3 id="431cca07-25fd-8058-8e82-ede120267e68" class="" dir="auto">對話五｜封面元素的減法設計</h3><p id="431cca07-25fd-80ec-94df-ea2175df89f3" class="" dir="auto"><strong>我的回應：</strong></p><p id="431cca07-25fd-8020-b80f-d9c30b37c940" class="" dir="auto">「我覺得不用把每個月的知識插畫放進來 有點太亂了。」</p><p id="431cca07-25fd-802e-90a7-e9ec4ce6987e" class="" dir="auto">「slogan這一年，我們一起研究幸福。」</p><p id="431cca07-25fd-80c5-b7cb-ec47082bc52e" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="431cca07-25fd-8009-be46-d54bb06e4021" class="" dir="auto">刪除十二個月份的代表物件，保留單一研究員角色、放大鏡、研究筆記及品牌元素，讓封面成為年度研究邀請。</p><p id="431cca07-25fd-80e4-aa45-fa8ed73919e3" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-8073-98ce-fbe0893ba7d3" class="" dir="auto">透過刪除不必要的元素，可以建立更明確的視覺焦點，也能避免封面與內頁具有相同的資訊密度。</p><h3 id="431cca07-25fd-8006-a01e-d105683c8e6b" class="" dir="auto">對話六｜封面構圖的修改</h3><p id="431cca07-25fd-8068-9e75-da66b1e47676" class="" dir="auto"><strong>我的回應：</strong></p><p id="431cca07-25fd-80e4-ae80-c333639fd085" class="" dir="auto">「底色顏色不對而且我覺得左右有點空上下有點擠？」</p><p id="431cca07-25fd-80f9-864e-e3a67f27e664" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="431cca07-25fd-80e3-8523-ef0f701070a1" class="" dir="auto">原本的中央構圖較像直式書籍封面放在橫式畫布上，建議重新分配文字與插畫的位置，而不是增加更多物件填滿空間。</p><p id="431cca07-25fd-808d-a49a-fc9d55faad49" class="" dir="auto">最後採用左側文字、右側插畫的非對稱橫式構圖。</p><p id="431cca07-25fd-8033-8f9c-fb09430aa710" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-8030-ac38-d316508955c4" class="" dir="auto">留白是否適當不能只看空白面積的多寡，也需要考量空間分布、視覺重量與閱讀動線。</p><h3 id="431cca07-25fd-8094-85aa-d84b9b5d5341" class="" dir="auto">對話七｜QR Code 延伸閱讀的規劃</h3><p id="431cca07-25fd-801b-b981-f4a34b0ab379" class="" dir="auto"><strong>我的提問：</strong></p><p id="431cca07-25fd-80b9-8447-fbfa8a0ed72e" class="" dir="auto">「接下來我們來查找每個月qrcode要放的網站有沒有直接相關可以用的 1月的部分你有什麼想法。」</p><p id="431cca07-25fd-80d3-9a3e-c5a10d3bf937" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="431cca07-25fd-802f-9dc5-cded72bc4036" class="" dir="auto">優先選擇繁體中文、具有科學根據、直接相關、容易閱讀且適合手機瀏覽的網站。</p><p id="431cca07-25fd-8050-8f92-d7e90557e924" class="" dir="auto">接著依照十二個月份的主題，逐月尋找並比較科普文章、互動計算器、科學影片及物理模擬網站。</p><p id="431cca07-25fd-802e-9773-ff6490b52c88" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-80e6-81a6-fe886962fca8" class="" dir="auto">QR Code 的價值不在於是否能連結外部網站，而在於連結後的內容是否能提供原本桌曆無法完整呈現的知識與體驗。</p><h3 id="431cca07-25fd-80c8-92b3-ca4357c19dfe" class="" dir="auto">對話八｜不同形式的延伸互動</h3><p id="431cca07-25fd-8070-a84b-c2099f21ed56" class="" dir="auto"><strong>討論重點：</strong></p><p id="431cca07-25fd-80a3-b25a-f511b2d43513" class="" dir="auto">六月可以透過電子顯微鏡影像觀察微觀材料結構，八月可以觀看生物科普影片，九月則可以透過 PhET 進行互動物理模擬。</p><p id="431cca07-25fd-8012-a05f-d8928664de44" class="" dir="auto"><strong>設計收穫：</strong></p><p id="431cca07-25fd-806d-8f1a-ff5898cb07d1" class="" dir="auto">不同知識適合不同的傳達媒介。文字、圖像、影片及互動模擬應根據知識特性及使用者需求進行選擇，而不是全部採用相同的形式。</p><hr id="431cca07-25fd-8033-be88-d1807ea12aad" dir="auto"/><hr id="431cca07-25fd-801b-b982-fbd019b39738" dir="auto"/><h2 id="431cca07-25fd-8041-a226-ec2f614d2825" class="" dir="auto">16｜AI 共學對話重點圖卡</h2><figure id="431cca07-25fd-8033-85e1-c8320f9247cd" class="image" data-notion-image="images/little-luck-lab-summary.png" dir="ltr"><a href="images/little-luck-lab-summary.png"><img style="width:1536px" src="images/little-luck-lab-summary.png"/></a></figure><hr id="431cca07-25fd-80f6-b13d-c35705e614a5" dir="auto"/><h2 id="431cca07-25fd-80e2-bfc3-f9a1ffef6c5d" class="" dir="auto">17｜未來優化方向</h2><p id="431cca07-25fd-8024-889f-cc3f0c65cd84" class="" dir="auto">目前已完成十二個月份及封面的初步視覺設計，也已經整理各月份的 QR Code 候選網站，但整套作品仍需要進一步確認與優化。</p><ul id="431cca07-25fd-8012-a791-eb431dfecf69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檢查 2027 年所有日期、國定假日及補假資訊。</li></ul><ul id="431cca07-25fd-805a-bff7-d1ba2270d040" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認各月份科學知識與數據的正確性。</li></ul><ul id="431cca07-25fd-809c-ab84-cf43f9d2d7ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一封面及內頁的背景色與紙張質感。</li></ul><ul id="431cca07-25fd-80df-b9db-f05dcafbfdb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檢查所有月份的文字大小、格線與分類色。</li></ul><ul id="431cca07-25fd-8063-b8ee-f96c156b533e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認 QR Code 延伸閱讀網站的最終選擇。</li></ul><ul id="431cca07-25fd-8091-8fc0-d767de9b9f64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用手機測試網站閱讀與互動操作體驗。</li></ul><ul id="431cca07-25fd-8094-9186-fe88d27ea5ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作實際 QR Code 並進行掃描測試。</li></ul><ul id="431cca07-25fd-8014-88e7-ff69e741f047" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認印刷解析度、出血範圍及打孔安全區域。</li></ul><ul id="431cca07-25fd-8028-8532-f7a79fdf0d16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">進行實體打樣，觀察文字大小及印刷色差。</li></ul><ul id="431cca07-25fd-802e-85d4-ebf35cccc861" class="bulleted-list" dir="auto"><li style="list-style-type:disc">邀請使用者試用並蒐集閱讀與互動回饋。</li></ul><p id="431cca07-25fd-8028-808d-f3a0b688c854" class="" dir="auto">未來也可以透過簡單的使用者測試，了解使用者是否能夠快速辨識日期、理解當月的科學知識，以及是否會因為探索提問而產生掃描 QR Code 的意願。</p><hr id="431cca07-25fd-80c1-91fc-cd1f92d8a69e" dir="auto"/><h2 id="431cca07-25fd-807e-8e05-fa20d3f18809" class="" dir="auto">18｜學習心得與反思</h2><p id="431cca07-25fd-8033-861d-f0cb6c380f77" class="" dir="auto"><strong>心得與反思</strong></p><p id="431cca07-25fd-808a-8b00-f02d051fa299" class="" dir="auto">這是我第一次和 AI 一起生成這麼多張圖片，也是第一次嘗試完成一套具有完整主題及系列性的設計作品。相較於前幾週的 AI 共學作業，這次的負擔明顯比較重，因為除了桌曆封面之外，還需要設計十二個月份的內頁。我希望透過將科學知識融入桌曆，讓原本可能較為生硬的知識變得更貼近日常生活，使使用者在查看日期的同時，也能學習一些有趣的小知識。</p><p id="431cca07-25fd-8065-8549-f0850fe7d7b5" class="" dir="auto">不過，在實際設計的過程中，我發現反覆請 AI 生成圖片其實相當耗費時間。每次修改都需要重新等待圖片生成，而且有時候即使我已經清楚描述修改需求，AI 仍然沒有按照我的指示執行，甚至會改動原本不需要修改的地方。我也曾經詢問 AI，為什麼它明明知道應該如何修改，卻沒有按照自己提出的建議生成圖片。透過討論，我才理解 AI 能夠理解文字指令、分析設計問題，並不代表它在生成圖片時能夠精準控制每一個細節。圖片生成不像一般設計軟體，可以直接針對特定元素進行修改，而是可能在重新生成的過程中改變其他部分。</p><p id="431cca07-25fd-8078-b29c-fa99885f5e18" class="" dir="auto">這也讓我開始反思，如果自己具備操作設計軟體的能力，或許能夠更快速且有效率地完成這次作品。例如調整文字大小、統一背景色、修改插畫位置或增加留白等，其實都是可以透過設計軟體直接完成的工作，不一定需要請 AI 重新生成整張圖片。原本以為使用 AI 可以節省許多設計的時間，但實際操作後才發現，過度依賴 AI 反而可能增加時間成本。</p><p id="431cca07-25fd-80ea-a952-f8a715383a1f" class="" dir="auto">不過，這次我也發現 AI 在設計分析方面有出乎我意料的表現。我曾經將已經生成的好幾個月份的桌曆圖片一起上傳，請 AI 幫我檢查整體設計是否有不一致的地方。它不僅能夠比較不同月份的版面配置、配色及視覺風格，甚至還發現了一些我自己沒有注意到的細節。我覺得這個功能相當實用，尤其是在長時間反覆修改作品的情況下，自己可能已經習慣了某些畫面，而不容易察覺其中的問題，此時 AI 就能提供不同的觀察角度，協助我檢視作品。</p><p id="431cca07-25fd-8094-985e-cb5cd62526b5" class="" dir="auto">此外，這次設計也讓我對留白、視覺層級及資訊減法有了更深刻的理解。由於桌曆同時具有查看日期及傳達科學知識的功能，因此需要在美觀性與實用性之間取得平衡。另外，依照老師的要求，我也在每個月份加入了 QR Code。雖然這並不是我最初的設計構想，但在尋找各月份相關網站的過程中，我發現 QR Code 除了能增加桌曆的互動性，也能解決實體版面空間有限的問題，讓有興趣的使用者進一步探索相關知識。如果未來真的要將桌曆印刷出來，也需要進一步確認文字的可讀性、裝訂位置、印刷色差、科學知識的正確性，以及 QR Code 是否能夠正常掃描。</p><p id="431cca07-25fd-807e-98f5-f04ef0e9a018" class="" dir="auto">整體而言，這次共學讓我重新思考 AI 在設計過程中所扮演的角色。我認為 AI 不一定適合執行所有設計工作，有些工作交給 AI 反而會降低效率，但在創意發想、設計分析及作品檢查方面，AI 確實能夠提供許多有價值的建議。比起單純學習如何撰寫更精準的指令，我覺得更重要的是培養判斷何時應該使用 AI、何時應該自己動手的能力。未來我也希望能進一步學習設計軟體，減少對 AI 圖片生成的依賴，讓 AI 成為輔助設計思考的工具，而不是限制我設計效率的因素。</p><hr id="431cca07-25fd-803c-8ba5-c901000c69b7" dir="auto"/><h2 id="431cca07-25fd-80e5-a627-de4a8ac93956" class="" dir="auto">19｜AI 共學對話連結</h2><p id="431cca07-25fd-806f-b890-c2c0854004c0" class="" dir="auto"><strong>對話主題：</strong>《小確幸研究所》2027 年桌曆主題發想、視覺傳達設計與公共互動設計</p><p id="431cca07-25fd-80a8-a345-fcfe1c45ee2f" class="" dir="auto"><strong>完整對話連結：</strong><a href="https://chatgpt.com/share/6b191cb5-d5ac-83ec-b43b-537ac427438c">https://chatgpt.com/share/6b191cb5-d5ac-83ec-b43b-537ac427438c</a></p><p id="431cca07-25fd-807c-a774-ce8741b4ae00" class="" dir="auto">【預留：ChatGPT 對話分享連結】</p><h2 id="431cca07-25fd-8030-9b35-fd9a0c99fd13" class="" dir="auto">20｜結語</h2><p id="431cca07-25fd-804e-be2f-ec01f7b961a4" class="" dir="auto">《小確幸研究所》以十二個日常生活中的小幸運為起點，將科學知識、插畫設計、資訊視覺化及公共互動設計整合於年度桌曆之中。</p><p id="431cca07-25fd-806f-9e19-d2492fee2806" class="" dir="auto">透過實體桌曆與 QR Code 的結合，希望使用者不只能夠感受到生活中的小確幸，也能進一步理解這些現象背後的科學原理。</p><p id="431cca07-25fd-8090-8948-dd4928449359" class="" dir="auto">整套作品的核心並不是讓使用者記住艱深的理論，而是透過熟悉的生活情境，重新建立對日常事物的觀察力與好奇心。</p><p id="431cca07-25fd-80ad-a80e-f2a8ad5f392f" class="" dir="auto"><strong>小確幸研究所 LITTLE LUCK LAB</strong></p><p id="431cca07-25fd-8051-9d10-f3effe0137fa" class="" dir="auto"><strong>這一年，我們一起研究幸福。</strong></p><h2 id="431cca07-25fd-80ad-8816-e9342dd61b71" class="" dir="auto">Quick links</h2><hr id="431cca07-25fd-80ba-9454-ef2353e0c2ae" dir="auto"/><p id="431cca07-25fd-8036-9036-d3ce390f4ea4" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

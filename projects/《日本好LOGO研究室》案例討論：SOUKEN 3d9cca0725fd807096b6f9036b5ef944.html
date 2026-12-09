@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>《日本好LOGO研究室》案例討論：SOUKEN</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d9cca07-25fd-8070-96b6-f9036b5ef944" class="page sans"><header><h1 class="page-title" dir="auto">《日本好LOGO研究室》案例討論：SOUKEN</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3d9cca07-25fd-8097-9471-cabf10ff7294" class="" dir="auto">一、案例介紹</h1><p id="3d9cca07-25fd-8093-a65d-e9cd7f2e8924" class="" dir="auto">SOUKEN（株式会社そうけん）是一家位於北海道網走市的地方建設公司，主要業務包含土木工程、道路工程、公共設施維護、除雪、設備及環境相關工作。由於公司的業務與地方公共建設高度相關，因此主要客戶並不是一般消費者，而是政府、地方自治體、公共機關及合作廠商。</p><p id="3d9cca07-25fd-804d-96f1-c9bcc0a38d51" class="" dir="auto">SOUKEN 在品牌改造時，並沒有選擇一般工程公司常見的安全帽、工程機具、建築物等圖像，而是將「街」作為 Logo 的核心概念。</p><p id="3d9cca07-25fd-80c5-af41-c0e2b7a8a444" class="" dir="auto">Logo 將「街」字拆解成許多幾何元素，包含屋頂、房屋、道路、街角與建築等視覺符號，近看像是許多城市元素的集合，遠看則形成一個「街」字。</p><p id="3d9cca07-25fd-8027-9c47-ce0856a6ddec" class="" dir="auto">品牌標語為：</p><blockquote id="3d9cca07-25fd-80b2-bf82-f118b7905015" class="" dir="auto"><strong>この街をつくる、この街をまもる</strong><p id="3d9cca07-25fd-804b-aef7-d51228ee23cc" class="" dir="auto">創造這座城市，守護這座城市。</p></blockquote><p id="3d9cca07-25fd-8027-9e13-fccc1d32fd2a" class="" dir="auto">這樣的設計不只是傳達「SOUKEN 是一家建設公司」，而是希望進一步表達「SOUKEN 是這座城市的一部分」。</p><p id="3d9cca07-25fd-80a8-93a5-d0f8555c9dfd" class="" dir="auto">相較於單純強調施工能力，SOUKEN 更希望透過 Logo、網站、工程車、制服、安全帽、文具與社會貢獻活動，建立一套完整的品牌世界觀。</p><hr id="3d9cca07-25fd-80d6-bf44-dcd6609f9d7a" dir="auto"/><h2 id="3d9cca07-25fd-8072-9452-d35d29c381cb" class="" dir="auto">二、AI 對話重點節錄</h2><h3 id="3d9cca07-25fd-801a-851e-c686ffcbcb6d" class="" dir="auto">1. 為什麼 SOUKEN 這麼強調「在地」？</h3><p id="3d9cca07-25fd-80ad-9bf1-c541170dfdea" class="" dir="auto">一開始我很好奇，既然企業通常都希望擴大規模，為什麼 SOUKEN 還要一直強調網走與地方性？</p><p id="3d9cca07-25fd-804f-bb24-d99b10f093b9" class="" dir="auto">討論後發現，SOUKEN 並不是不想擴張，而是選擇「以地方作為品牌核心，再向外發展」。</p><p id="3d9cca07-25fd-8076-8729-c4737cbffe96" class="" dir="auto">它的標語使用的不是「守護網走」，而是：</p><blockquote id="3d9cca07-25fd-80ef-9a5d-f07253c6c8ac" class="" dir="auto"><strong>守護「這座城市」</strong></blockquote><p id="3d9cca07-25fd-8039-a42e-ef14eec5fd1b" class="" dir="auto">因此「この街」其實具有一定的延展性。</p><p id="3d9cca07-25fd-809f-842d-fe80fc025b08" class="" dir="auto">在網走時，「這座城市」可以指網走；如果未來到其他地方，「這座城市」也可以指新的所在地。</p><p id="3d9cca07-25fd-809d-84b1-fa883e535ab1" class="" dir="auto">所以 SOUKEN 的策略比較像是：</p><blockquote id="3d9cca07-25fd-802e-afc6-d276bfec0cf0" class="" dir="auto"><strong>市場可以變大，但品牌仍然保留與地方建立關係的核心價值。</strong></blockquote><hr id="3d9cca07-25fd-80ec-891b-e43bcce4d8e4" dir="auto"/><h3 id="3d9cca07-25fd-80ad-aefd-d62e03c8642b" class="" dir="auto">2. 對建設公司來說，安全很重要，為什麼 Logo 不放安全帽？</h3><p id="3d9cca07-25fd-8015-85eb-d561aec1a66a" class="" dir="auto">原本我認為工程產業最重要的應該是「安全」，因此很直覺地想到：為什麼不直接把安全帽加入 Logo？</p><p id="3d9cca07-25fd-80d9-bb0a-d31020c93997" class="" dir="auto">後來發現，「安全很重要」和「安全必須成為 Logo 核心」其實是兩件不同的事。</p><p id="3d9cca07-25fd-8008-9343-c482c83d97eb" class="" dir="auto">安全、品質、專業屬於建設公司的基本條件，可以理解為：</p><blockquote id="3d9cca07-25fd-8028-a6b8-e0063474d1d5" class="" dir="auto"><strong>Point of Parity（必要共同點）</strong></blockquote><p id="3d9cca07-25fd-807b-8e05-e7c979bfdbfc" class="" dir="auto">也就是所有合格建設公司都必須做到的事情。</p><p id="3d9cca07-25fd-8040-8420-d55c9b6095eb" class="" dir="auto">但「扎根地方、創造城市、守護城市」才比較接近 SOUKEN 想創造的：</p><blockquote id="3d9cca07-25fd-80f5-9087-e0eb3c65ad17" class="" dir="auto"><strong>Point of Difference（品牌差異點）</strong></blockquote><p id="3d9cca07-25fd-807c-b7cf-d9d93d6c40e4" class="" dir="auto">如果使用安全帽，雖然能讓人第一眼知道是工程公司，但也很容易和其他工程品牌相似。</p><p id="3d9cca07-25fd-800b-bf8e-de413d111508" class="" dir="auto">相較之下，「街」能夠同時涵蓋道路、建築、維修、除雪、公共設施及環境等不同業務，也比較具有品牌延展性。</p><hr id="3d9cca07-25fd-806b-9f93-c05339da1208" dir="auto"/><h3 id="3d9cca07-25fd-802d-af64-cf3ca5b308ef" class="" dir="auto">3. SOUKEN 改 Logo 之後，有因此得到更多工程嗎？</h3><p id="3d9cca07-25fd-80fc-8128-e79fa2559055" class="" dir="auto">目前沒有足夠資料可以證明：</p><blockquote id="3d9cca07-25fd-80e1-831a-c8060435dcd5" class="" dir="auto">換 Logo → 政府增加工程承包</blockquote><p id="3d9cca07-25fd-8009-8e9c-eeb53771fe64" class="" dir="auto">兩者之間具有直接因果關係。</p><p id="3d9cca07-25fd-80bd-a0de-c411bff03416" class="" dir="auto">公共工程仍然需要考量公司資格、施工能力、投標價格、安全管理、工程實績等條件，因此 Logo 並不是政府決定是否發包的主要依據。</p><p id="3d9cca07-25fd-8073-a78c-f7bd7ac585d1" class="" dir="auto">SOUKEN 的品牌改造更可能產生的是間接效益，例如：</p><blockquote id="3d9cca07-25fd-80a7-bf2f-e98197283e45" class="" dir="auto">Logo 改造<p id="3d9cca07-25fd-80fe-acd3-e1c3f409b972" class="" dir="auto">↓</p><p id="3d9cca07-25fd-80a7-bcf5-f7d11ec00cbf" class="" dir="auto">企業形象改善</p><p id="3d9cca07-25fd-808d-a89d-fd92d5122e38" class="" dir="auto">↓</p><p id="3d9cca07-25fd-8045-9b71-e7f6fa59ab47" class="" dir="auto">地方認同與企業信任提升</p><p id="3d9cca07-25fd-80e9-92ee-fe09e8cceb90" class="" dir="auto">↓</p><p id="3d9cca07-25fd-8099-b5aa-fc335902b318" class="" dir="auto">員工向心力、人才招募、合作關係改善</p><p id="3d9cca07-25fd-801c-9eb1-c16fcc8ae833" class="" dir="auto">↓</p><p id="3d9cca07-25fd-80d0-8750-fc4747763059" class="" dir="auto">長期企業競爭力提升</p></blockquote><p id="3d9cca07-25fd-80f7-a061-e72f0901beb7" class="" dir="auto">因此，SOUKEN 的 Logo 並不是直接拿來「增加訂單」，而是用來累積長期品牌資產。</p><hr id="3d9cca07-25fd-80a4-a5b2-c7c40836ac2e" dir="auto"/><h3 id="3d9cca07-25fd-8075-9829-d2451232b9a2" class="" dir="auto">4. 一般居民不是客戶，為什麼還需要與居民建立關係？</h3><p id="3d9cca07-25fd-801f-9ca9-d49fd50aaa2f" class="" dir="auto">SOUKEN 的主要交易對象可能是政府或公共機關，但實際使用道路、公共設施與基礎建設的人，仍然是地方居民。</p><p id="3d9cca07-25fd-8097-8d17-d2d7e98a2736" class="" dir="auto">因此居民雖然不是直接付款的「Customer」，卻是非常重要的：</p><blockquote id="3d9cca07-25fd-80b0-b95a-f019b3e160a6" class="" dir="auto"><strong>Stakeholder（利害關係人）</strong></blockquote><p id="3d9cca07-25fd-8040-9f49-f49dcf04b790" class="" dir="auto">居民每天可能會：</p><ul id="3d9cca07-25fd-8095-8f77-f3c08451fc08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用 SOUKEN 維護的道路</li></ul><ul id="3d9cca07-25fd-8048-b037-ecf600408d1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經過施工現場</li></ul><ul id="3d9cca07-25fd-8086-ad04-cfd07acc3a73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">看到 SOUKEN 的工程車</li></ul><ul id="3d9cca07-25fd-806a-b2d9-c3ca5b90d657" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用公共設施</li></ul><ul id="3d9cca07-25fd-80dc-860a-f803dc3ec529" class="bulleted-list" dir="auto"><li style="list-style-type:disc">受到施工噪音或交通管制影響</li></ul><p id="3d9cca07-25fd-8057-ae05-e59313696269" class="" dir="auto">所以 SOUKEN 不能只與政府建立關係，也需要讓居民理解：</p><blockquote id="3d9cca07-25fd-80bb-a7f8-e3824d07637a" class="" dir="auto"><strong>「我們不只是來這裡施工，而是這座城市的一員。」</strong></blockquote><p id="3d9cca07-25fd-8045-834b-c77332fd276e" class="" dir="auto">這也解釋了為什麼 SOUKEN 的網站中會有「社會貢獻」相關內容，例如地方清掃、交通安全、道路與環境整理等活動。</p><p id="3d9cca07-25fd-80a2-a744-f42cf4fbbac8" class="" dir="auto">這些行動可以作為：</p><blockquote id="3d9cca07-25fd-8032-adb4-d337e4f8a1b6" class="" dir="auto"><strong>Brand Evidence（品牌證據）</strong></blockquote><p id="3d9cca07-25fd-80bb-bd21-fddb669b3de6" class="" dir="auto">去支持「創造這座城市、守護這座城市」這個品牌主張。</p><hr id="3d9cca07-25fd-8010-9016-f182af2ddac9" dir="auto"/><h3 id="3d9cca07-25fd-806a-8c64-c6de1bf8687b" class="" dir="auto">5. 既然居民不會主動搜尋建設公司，網站是做給誰看的？</h3><p id="3d9cca07-25fd-801d-9dce-ce7ad7f25c92" class="" dir="auto">這是我在討論中覺得很有意思的一個問題。</p><p id="3d9cca07-25fd-8057-a795-ef087a91f5a8" class="" dir="auto">一般居民的確不太可能沒事搜尋：</p><blockquote id="3d9cca07-25fd-8055-89ee-ed4b50e91096" class="" dir="auto">「網走有哪些建設公司？」</blockquote><p id="3d9cca07-25fd-80b7-b98d-ca5b33521917" class="" dir="auto">因此 SOUKEN 官網並不是典型的消費品牌網站，也不是以「吸引大量流量、促成購買」為主要目的。</p><p id="3d9cca07-25fd-800e-8d58-d7c58de96047" class="" dir="auto">網站實際上可能同時服務：</p><ul id="3d9cca07-25fd-8001-a7a4-de90f0c1b454" class="bulleted-list" dir="auto"><li style="list-style-type:disc">求職者與學生</li></ul><ul id="3d9cca07-25fd-80a1-8599-cc715a42eb73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">政府及發包單位</li></ul><ul id="3d9cca07-25fd-80aa-85c5-e62f94f7453c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">合作廠商</li></ul><ul id="3d9cca07-25fd-80be-94eb-ecf63e8765b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方居民</li></ul><ul id="3d9cca07-25fd-802d-b27c-d683f33e52cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">員工及員工家屬</li></ul><p id="3d9cca07-25fd-80b9-9e93-dc1a44ef83fd" class="" dir="auto">例如一個人可能先在路上看到 SOUKEN 的工程車，之後因為求職、施工、地方新聞或其他原因搜尋公司名稱。</p><p id="3d9cca07-25fd-8026-86ab-dc067350fe88" class="" dir="auto">這時候網站的功能就是回答：</p><blockquote id="3d9cca07-25fd-8089-a1b0-daf93e4949f0" class="" dir="auto"><strong>「SOUKEN 到底是一家什麼樣的公司？」</strong></blockquote><p id="3d9cca07-25fd-8004-b5d7-fde61ac215e1" class="" dir="auto">因此 SOUKEN 的網站更像是一個：</p><blockquote id="3d9cca07-25fd-8080-971e-cfbd94ce6794" class="" dir="auto"><strong>品牌證據庫</strong></blockquote><p id="3d9cca07-25fd-80ab-837e-e21358a52331" class="" dir="auto">它不只是提供公司資料，也透過視覺設計、工程實績、社會貢獻、安全管理、招募資訊等內容，建立企業形象。</p><hr id="3d9cca07-25fd-801a-b2cb-f8cb85e3912e" dir="auto"/><h3 id="3d9cca07-25fd-8031-9223-c2918a3e4c5f" class="" dir="auto">6. 為什麼工程車上的 Logo 要統一放在固定位置？</h3><p id="3d9cca07-25fd-807c-9bda-ff748bc63978" class="" dir="auto">書中特別提到，SOUKEN 將不同工程車與公務車上的 Logo 統一放置在相似位置。</p><p id="3d9cca07-25fd-8047-af99-d75df5b0a639" class="" dir="auto">這不只是為了讓車輛看起來整齊。</p><p id="3d9cca07-25fd-8004-89f1-c64a6e8cceb8" class="" dir="auto">統一位置可以：</p><ul id="3d9cca07-25fd-80e9-ad47-e1f77ff7dd5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立品牌辨識習慣</li></ul><ul id="3d9cca07-25fd-80c9-bcbc-d49bef3dd386" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓不同車種形成同一個品牌團隊</li></ul><ul id="3d9cca07-25fd-808a-a4ac-db3f2368556b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提高品牌在街道上的曝光</li></ul><ul id="3d9cca07-25fd-8070-bdb4-cec6136af92d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳達企業的秩序感與管理能力</li></ul><ul id="3d9cca07-25fd-805d-ba62-e48f5f2a21ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">方便未來增加新車輛時延續同一套視覺規範</li></ul><p id="3d9cca07-25fd-809a-affe-fceccba1206f" class="" dir="auto">更重要的是：</p><blockquote id="3d9cca07-25fd-805b-ab4c-d3c20be41934" class="" dir="auto"><strong>居民不一定會主動找 SOUKEN，但 SOUKEN 的工程車會主動出現在居民的生活裡。</strong></blockquote><p id="3d9cca07-25fd-80fd-aaa0-c4da037e4566" class="" dir="auto">因此工程車本身也變成了一種「移動式品牌媒介」。</p><hr id="3d9cca07-25fd-80c7-8d42-e54e09bb9ee7" dir="auto"/><h3 id="3d9cca07-25fd-8048-93fd-cf8813d8f436" class="" dir="auto">7. 品牌識別度提高，也可能帶來反效果</h3><p id="3d9cca07-25fd-8044-8d7c-e69a542aba4f" class="" dir="auto">品牌識別度越高，並不代表只會得到正面效果。</p><p id="3d9cca07-25fd-8025-92b7-c814d0c920f9" class="" dir="auto">例如以前看到道路施工時，居民可能只會想：</p><blockquote id="3d9cca07-25fd-8055-835b-f417bc28f624" class="" dir="auto">「政府又在修路。」</blockquote><p id="3d9cca07-25fd-80c7-91ab-db286ec6945e" class="" dir="auto">但當 SOUKEN 的 Logo 被大量運用在工程車、制服與施工現場後，居民可能會直接想到：</p><blockquote id="3d9cca07-25fd-80dd-a70d-eb4da326907c" class="" dir="auto">「怎麼又是 SOUKEN 在施工？」</blockquote><p id="3d9cca07-25fd-8028-b16f-d1bd36060178" class="" dir="auto">也就是說：</p><blockquote id="3d9cca07-25fd-8089-9321-ef6c93cc796c" class="" dir="auto"><strong>品牌越容易被認出來，好的事情越容易被歸功於品牌，壞的事情也越容易被歸責於品牌。</strong></blockquote><p id="3d9cca07-25fd-80b4-ad87-e9a2d8d1b2b5" class="" dir="auto">尤其工程產業具有一個特殊問題：</p><ul id="3d9cca07-25fd-8016-ac13-fe88bb398821" class="bulleted-list" dir="auto"><li style="list-style-type:disc">道路正常使用很多年，人們容易覺得理所當然</li></ul><ul id="3d9cca07-25fd-8019-a184-d8882399ffd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">施工幾個月產生噪音、塞車，卻會每天被注意</li></ul><p id="3d9cca07-25fd-80a9-9c87-f04717c0bddc" class="" dir="auto">因此工程品牌的負面體驗往往比正面成果更容易被看見。</p><p id="3d9cca07-25fd-80db-b2ab-e9a693e013fe" class="" dir="auto">這也代表 SOUKEN 在提高品牌識別度的同時，其實也承擔了更高的企業責任。</p><blockquote id="3d9cca07-25fd-8015-b7cf-ec644fd2c91f" class="" dir="auto"><strong>越容易被看見，也越容易被究責。</strong></blockquote><hr id="3d9cca07-25fd-802b-ae22-f6db1449abc6" dir="auto"/><h2 id="3d9cca07-25fd-8016-8b87-f8a641b03c69" class="" dir="auto">三、AI 對話分享連結</h2><p id="3d9cca07-25fd-8017-927d-fe0087da89eb" class="" dir="auto">[AI 對話分享連結]<a href="https://chatgpt.com/share/6aa4bb85-e094-83e9-a006-e435a487fd54?ogimg=plain">https://chatgpt.com/share/6aa4bb85-e094-83e9-a006-e435a487fd54?ogimg=plain</a></p><hr id="3d9cca07-25fd-8095-8086-e9a67dd4d0d5" dir="auto"/><h2 id="3d9cca07-25fd-802f-9285-f0f6dbe619a5" class="" dir="auto">四、生成圖卡</h2><p id="3d9cca07-25fd-8099-abc8-fe33241d41eb" class="" dir="auto">以下為根據討論內容整理的 SOUKEN 品牌分析圖卡：</p><figure id="3d9cca07-25fd-8030-9643-f656e118abc4" class="image" data-notion-image="%E3%80%8A%E6%97%A5%E6%9C%AC%E5%A5%BDLOGO%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8B%E6%A1%88%E4%BE%8B%E8%A8%8E%E8%AB%96%EF%BC%9ASOUKEN/07D73E45-CFE9-4491-8B13-756232C6FA5C.png" dir="ltr"><a href="%E3%80%8A%E6%97%A5%E6%9C%AC%E5%A5%BDLOGO%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8B%E6%A1%88%E4%BE%8B%E8%A8%8E%E8%AB%96%EF%BC%9ASOUKEN/07D73E45-CFE9-4491-8B13-756232C6FA5C.png"><img style="width:692px" src="%E3%80%8A%E6%97%A5%E6%9C%AC%E5%A5%BDLOGO%E7%A0%94%E7%A9%B6%E5%AE%A4%E3%80%8B%E6%A1%88%E4%BE%8B%E8%A8%8E%E8%AB%96%EF%BC%9ASOUKEN/07D73E45-CFE9-4491-8B13-756232C6FA5C.png"/></a></figure><hr id="3d9cca07-25fd-8073-82e2-f45f157e55c1" dir="auto"/><h2 id="3d9cca07-25fd-8062-8bc5-ee7c934ea09e" class="" dir="auto">五、心得</h2><p id="3d9cca07-25fd-8042-a636-d7eb46ea8e63" class="" dir="auto">在閱讀這個案例之前，我其實從來沒有主動點進建設公司的官方網站，也沒有想過一家建設公司的網站可以設計得這麼完整、精美。</p><p id="3d9cca07-25fd-800a-88cd-e9cd04a1ad00" class="" dir="auto">我原本對建設公司的理解比較單純，認為它們主要承接政府或公共工程，因此只要具備足夠的施工能力、安全管理與工程實績，並讓真正的客戶，也就是政府或發包單位滿意就足夠了。</p><p id="3d9cca07-25fd-800e-9c45-c3b2e73b395d" class="" dir="auto">但在研究 SOUKEN 之後，我才發現建設公司的品牌並不只是做給「付錢的人」看。</p><p id="3d9cca07-25fd-8023-87c9-d148d240daf0" class="" dir="auto">雖然一般居民不是直接購買工程服務的人，但居民才是真正每天使用道路、公共設施，也實際感受到施工影響的人。因此，地方居民雖然不是 SOUKEN 的直接客戶，卻是非常重要的品牌利害關係人。</p><p id="3d9cca07-25fd-800b-b9c5-f8ea224c5496" class="" dir="auto">這也讓我重新思考「Logo 到底是設計給誰看」這件事。</p><p id="3d9cca07-25fd-806f-b7ce-d6e1e9811805" class="" dir="auto">一開始我會認為，既然政府才是主要發包者，那品牌設計應該只要展現專業、安全與可靠即可。但 SOUKEN 並沒有把安全帽、工程機具等典型建設元素放進 Logo，而是選擇「街」作為核心，讓品牌從「我們會做工程」進一步變成「我們與這座城市一起生活」。</p><p id="3d9cca07-25fd-8087-a52a-d01d116de587" class="" dir="auto">我覺得這是這個案例最有意思的地方。</p><p id="3d9cca07-25fd-80dd-be60-c4e169b76aa7" class="" dir="auto">它讓我理解到，品牌不一定只是用來刺激消費或增加銷售，也可以用來建立企業與地方社會之間的關係。</p><p id="3d9cca07-25fd-805f-9b29-d8d775edffad" class="" dir="auto">SOUKEN 的網站、Logo、工程車、制服、社會貢獻活動，其實都在反覆傳達同一件事：</p><blockquote id="3d9cca07-25fd-80d5-a6e3-c0158639c353" class="" dir="auto"><strong>我們不只是承包這座城市的工程，而是這座城市的一部分。</strong></blockquote><p id="3d9cca07-25fd-8024-83b7-efee6ac5e1d1" class="" dir="auto">不過，品牌識別度提高也不是只有好處。</p><p id="3d9cca07-25fd-8051-85e7-f44d9e4b805d" class="" dir="auto">當居民越容易認出 SOUKEN，未來施工造成噪音、塞車或其他不便時，也可能更直接把負面情緒歸因到 SOUKEN。</p><p id="3d9cca07-25fd-80ec-bf2a-fcecc2798ecb" class="" dir="auto">因此我認為，品牌被看見其實也代表企業選擇承擔更多責任。</p><p id="3d9cca07-25fd-806c-9dde-f431f8ad3131" class="" dir="auto">這次案例讓我最大的改變，是開始理解：</p><blockquote id="3d9cca07-25fd-800c-a094-d5a49244c48b" class="" dir="auto"><strong>品牌設計的目的不一定是直接「討好客戶」，而是思考一家公司希望和所有與它相關的人建立什麼樣的關係。</strong></blockquote><p id="3d9cca07-25fd-80b0-bcaa-f7019fa907f9" class="" dir="auto">對 SOUKEN 而言，真正重要的可能不只是讓政府相信它「有能力完成工程」，而是讓員工、求職者、合作夥伴與地方居民相信：</p><blockquote id="3d9cca07-25fd-80db-a6c7-ffd2fcefa995" class="" dir="auto"><strong>它願意長期留在這裡，與這座城市一起成長。</strong></blockquote></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

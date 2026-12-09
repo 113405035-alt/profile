@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業6 台北設計獎案例分析</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40fcca07-25fd-8094-86e5-c6dac340917f" class="page sans"><header><h1 class="page-title" dir="auto">作業6 台北設計獎案例分析</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>核取方塊</th><td><input type="checkbox" class="checkbox checkbox-off" disabled=""/></td></tr></tbody></table></header><div class="page-body"><h2 id="40fcca07-25fd-8065-88ac-ddc06d766c38" class="" dir="auto">從抽象到具體：以台北設計獎作品為靈感的泰山純水視覺傳達設計</h2><h2 id="40fcca07-25fd-80ab-a2d6-d2c430f787f7" class="" dir="auto">01｜參考案例介紹</h2><h3 id="40fcca07-25fd-8020-9be3-c972c9b265fc" class="" dir="auto">基本資料</h3><ul id="40fcca07-25fd-80b6-96e3-da2f52c95e8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>競賽名稱：</strong> 2026 台北設計獎（Taipei Design Award）</li></ul><ul id="40fcca07-25fd-80f0-93c5-f42cb4c30450" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>得獎類別：</strong> 視覺傳達設計類</li></ul><ul id="40fcca07-25fd-8098-a076-cd878b8a5236" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>獎項：</strong> ICoD 特別獎（ICoD Excellence Award）</li></ul><ul id="40fcca07-25fd-80b2-b32c-d9b6879dc09b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> 三菱重工空調「空氣美學事務所」2026 夏季系列視覺</li></ul><ul id="40fcca07-25fd-8082-9f93-c0b644bab3b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>英文名稱：</strong> Mitsubishi Heavy Industries Air Conditioner “Air Craft Maison” | 2026 Summer Visual Campaign</li></ul><ul id="40fcca07-25fd-8025-b0b2-c90b4d595a95" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計團隊：</strong> 永真急制（Aaron Nieh Workshop）</li></ul><ul id="40fcca07-25fd-80da-adec-c46ce9d04f52" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>國家／地區：</strong> 台灣</li></ul><h3 id="40fcca07-25fd-80a5-bf49-c8e54b8076ea" class="" dir="auto">案例簡介</h3><p id="40fcca07-25fd-8024-930d-fd0382c5d461" class="" dir="auto">「空氣美學事務所」是三菱重工空調的品牌視覺設計作品。不同於一般空調廣告直接呈現產品外觀、冷房效果或技術規格，這件作品透過簡約的線條、柔和的色彩與大量留白，營造舒適、純淨且具有流動感的視覺體驗。</p><p id="40fcca07-25fd-809a-bcd5-f7c1a1c7ee93" class="" dir="auto">作品將風扇、室外機及空調外觀等產品構造拆解，轉化為抽象的線條與幾何元素，讓原本看不見的空氣流動成為可以感知的視覺形式。</p><p id="40fcca07-25fd-808f-911d-e85f88f36946" class="" dir="auto">這件作品值得關注的地方，不只是美感，而是它如何從產品本身提取設計元素，再將產品功能延伸成更深層的品牌價值。m</p><h3 id="40fcca07-25fd-8085-b937-f5265ebecbf3" class="" dir="auto">案例圖片</h3><figure id="40fcca07-25fd-8077-8e5f-ebb42ebf278e" class="image" data-notion-image="images/taisun-reference-air-craft-maison.png" dir="ltr"><a href="images/taisun-reference-air-craft-maison.png"><img style="width:703.9921875px" src="images/taisun-reference-air-craft-maison.png"/></a></figure><hr id="40fcca07-25fd-80f1-80f8-e9a0663251d7" dir="auto"/><h2 id="40fcca07-25fd-8084-b75f-ce5493d46aec" class="" dir="auto">02｜最初的觀察：為什麼這件作品能得獎？</h2><p id="40fcca07-25fd-8077-bb90-f010f7a996e7" class="" dir="auto">一開始觀察作品時，我注意到它大量使用白色、淺藍色與低飽和度的配色，整體呈現簡約、乾淨、舒適的感覺。</p><p id="40fcca07-25fd-8069-a7ea-d7585920e0ee" class="" dir="auto">此外，畫面中的線條並非完全筆直，而是透過彎曲、起伏與排列方式，模擬空氣流動的樣子。</p><p id="40fcca07-25fd-8079-9ba5-e082e47a7b2d" class="" dir="auto">進一步了解後，我發現作品並不是單純使用抽象線條，而是將空調的風扇、室外機與機體結構拆解，再重新組合成視覺元素。</p><p id="40fcca07-25fd-808a-9ac7-fa932acdec2f" class="" dir="auto">這讓我開始思考：<strong>設計師為什麼要從產品本身提取元素，而不是直接使用漂亮的抽象圖形？</strong></p><h3 id="40fcca07-25fd-801e-b84e-cfe3911d56a2" class="" dir="auto">討論後的理解</h3><p id="40fcca07-25fd-80f1-981e-f98ba27e68bd" class="" dir="auto">我們認為，這樣的設計可能具有三個目的：</p><ol type="1" id="40fcca07-25fd-8095-b017-d292f0fd02fb" class="numbered-list" start="1" dir="auto"><li><strong>建立產品與視覺之間的連結：</strong> 讓抽象圖形具有實際的產品依據，而不只是裝飾。</li></ol><ol type="1" id="40fcca07-25fd-80a6-894a-d83114b61bfb" class="numbered-list" start="2" dir="auto"><li><strong>將產品功能轉化成感受：</strong> 從機械構造延伸到舒適、柔和、安靜的空氣體驗。</li></ol><ol type="1" id="40fcca07-25fd-80e9-88bd-edf23018f929" class="numbered-list" start="3" dir="auto"><li><strong>建立品牌獨特性：</strong> 避免使用所有空調品牌都能套用的通用視覺元素。</li></ol><p id="40fcca07-25fd-80ba-9456-f276356aac34" class="" dir="auto">其中，我認為最值得學習的是：<strong>設計不只是把產品畫得漂亮，而是從產品特性發展出具有邏輯的視覺語言。</strong></p><hr id="40fcca07-25fd-80af-be34-f0bc42376912" dir="auto"/><h2 id="40fcca07-25fd-8054-b91c-c72dd240ec2c" class="" dir="auto">03｜深入思考：如何將抽象概念轉化為具體視覺？</h2><h3 id="40fcca07-25fd-80d8-a170-f15da1630f1e" class="" dir="auto">3-1. 抽象概念如何具體化？</h3><p id="40fcca07-25fd-800f-ad3c-dc4d44294380" class="" dir="auto">我們將抽象轉譯的過程整理成四個步驟：</p><p id="40fcca07-25fd-80c8-bb03-f1e00d7831f1" class="" dir="auto"><strong>抽象概念 → 拆解特徵 → 尋找視覺元素 → 組合成作品</strong></p><p id="40fcca07-25fd-8003-8a29-d62aabef9420" class="" dir="auto">以「空氣美學事務所」為例：</p><table id="40fcca07-25fd-80e1-9220-d9e875c2e740" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fcca07-25fd-80fa-a3a6-cbe7327e7421" dir="ltr"><th id="w^rz" class="simple-table-header-color simple-table-header">階段</th><th id="hNRG" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="40fcca07-25fd-80c7-9c18-d42763e93bf8" dir="ltr"><td id="w^rz" class="">抽象概念</td><td id="hNRG" class="">舒適、柔和、純淨的空氣</td></tr><tr id="40fcca07-25fd-8006-aaeb-f3ef757b90cc" dir="ltr"><td id="w^rz" class="">特徵拆解</td><td id="hNRG" class="">流動、安靜、穩定、輕盈</td></tr><tr id="40fcca07-25fd-8087-bcfd-f50b7dbeaa52" dir="ltr"><td id="w^rz" class="">視覺轉譯</td><td id="hNRG" class="">曲線、波紋、留白、低飽和色彩</td></tr><tr id="40fcca07-25fd-80af-8f98-c46facbdd701" dir="ltr"><td id="w^rz" class="">產品連結</td><td id="hNRG" class="">風扇、室外機、空調構造</td></tr><tr id="40fcca07-25fd-80f6-95d5-c4b40b97a85d" dir="ltr"><td id="w^rz" class="">最終呈現</td><td id="hNRG" class="">具有空氣流動感的品牌視覺</td></tr></tbody></table><p id="40fcca07-25fd-809b-a6ac-fed771b424ce" class="" dir="auto">這讓我理解到，抽象轉具體並不是任意為圖形賦予意義，而是需要尋找概念與視覺元素之間合理的連結。</p><h3 id="40fcca07-25fd-801b-9264-c65aaf2604e0" class="" dir="auto">3-2. 設計師如何確認觀眾理解作品？</h3><p id="40fcca07-25fd-8070-83d4-dda1cec9875a" class="" dir="auto">討論過程中，我提出一個疑問：</p><blockquote id="40fcca07-25fd-808b-9141-f85f0b864fd3" class="" dir="auto">當設計師把抽象概念轉化成具體圖形後，要怎麼確認每個觀眾感受到的意思都一樣？又該怎麼確認自己想傳達的訊息確實被觀眾接收？</blockquote><p id="40fcca07-25fd-80e6-af86-d9d1258e1a83" class="" dir="auto">經過討論，我們認為設計不一定需要讓所有觀眾產生完全相同的聯想，而是應該確認觀眾的理解是否落在預期的核心概念範圍內。</p><p id="40fcca07-25fd-8067-b934-ca03d54b345b" class="" dir="auto">例如，看到空氣美學事務所的線條，有些人可能想到空氣，有些人想到水波或布料，但如果多數人都能感受到柔和、舒適、流動等特質，仍可能達到品牌形象傳達的目的。</p><p id="40fcca07-25fd-80d5-abb1-ffe4e55fa1d6" class="" dir="auto">然而，如果作品的目標是傳遞明確資訊，就需要更重視理解的準確性。</p><p id="40fcca07-25fd-801d-80dc-c13b20a26ce9" class="" dir="auto">因此，設計師除了建立自己的設計邏輯，也應該透過觀眾測試，確認視覺是否真的達成傳達目的。</p><hr id="40fcca07-25fd-80a6-ad6d-dc44bc4fd9e7" dir="auto"/><h2 id="40fcca07-25fd-80e2-8902-de4a9e1978ce" class="" dir="auto">04｜從產品功能到品牌價值</h2><p id="40fcca07-25fd-80e1-8abb-efd2998b03f9" class="" dir="auto">我們進一步討論了「空氣美學事務所」這個名稱的意義。</p><p id="40fcca07-25fd-80c7-b60d-ed21b762e231" class="" dir="auto">它可能不只是希望消費者認識空調產品，而是將品牌從「空調製造商」重新定位為「舒適生活環境的創造者」。</p><p id="40fcca07-25fd-80bf-90c1-ce6eac858b03" class="" dir="auto">也就是說，品牌不只強調產品能做什麼，更強調產品能為使用者的生活帶來什麼價值。</p><p id="40fcca07-25fd-806d-968d-e63a76ad07ee" class="" dir="auto">這讓我聯想到之前討論過的日本建設公司品牌案例。兩者都試圖將企業的商業功能，轉化成更容易讓人產生認同的生活或社會價值。</p><p id="40fcca07-25fd-801f-93a5-f748e662624b" class="" dir="auto">但我們也討論到，品牌傳達關懷、信賴或改善生活的理念，不代表企業就一定實踐了這些價值。品牌形象仍需要實際產品與服務支持。</p><h3 id="40fcca07-25fd-80d3-a8d7-df5e30b4d94f" class="" dir="auto">這個階段得到的啟發</h3><p id="40fcca07-25fd-80a8-bc18-d4ae5c0549bb" class="" dir="auto"><strong>視覺設計應該先思考品牌希望與消費者建立什麼關係，再決定要使用哪些圖形、顏色與構圖。</strong></p><hr id="40fcca07-25fd-8053-a92f-eaf86097f656" dir="auto"/><h2 id="40fcca07-25fd-8063-9c43-c8c80c62cae0" class="" dir="auto">05｜設計實作：泰山純水品牌海報</h2><h3 id="40fcca07-25fd-80ff-8ac8-cc2d93740c3f" class="" dir="auto">5-1. 設計目標</h3><p id="40fcca07-25fd-809c-9750-c46864d1b5d0" class="" dir="auto">受到「空氣美學事務所」的啟發，我決定嘗試為泰山純水製作一張品牌視覺傳達海報。</p><p id="40fcca07-25fd-800a-92c2-fa863b96fd8e" class="" dir="auto">這次設計不以直接展示產品或介紹規格為主，而是希望透過抽象視覺，建立消費者對品牌的感受。</p><p id="40fcca07-25fd-80b1-a69b-c819ab52b685" class="" dir="auto"><strong>品牌核心：日常生活中值得信賴的陪伴。</strong></p><p id="40fcca07-25fd-80ee-908e-c22d58bb51ed" class="" dir="auto">我認為水是生活中不可或缺的存在，卻很少成為生活中的主角。它不需要刻意引起注意，仍然自然地出現在我們的日常之中。</p><p id="40fcca07-25fd-8054-bb53-c9511c1be7a4" class="" dir="auto">因此，希望透過海報傳達純水低調、純粹且持續融入生活的感受。</p><h3 id="40fcca07-25fd-8075-849d-f6ecb6d52690" class="" dir="auto">5-2. 初期發想與方案比較</h3><p id="40fcca07-25fd-8004-a4f5-ea01df91a072" class="" dir="auto">一開始，我們討論了多種可以從水本身提取的視覺元素。</p><table id="40fcca07-25fd-802d-b3da-fd9bebcc59eb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fcca07-25fd-8068-851d-de125c45b634" dir="ltr"><th id="gU{t" class="simple-table-header-color simple-table-header">元素</th><th id="I|&lt;U" class="simple-table-header-color simple-table-header">可傳達的感受</th><th id="EVpT" class="simple-table-header-color simple-table-header">討論結果</th></tr></thead><tbody><tr id="40fcca07-25fd-80fb-a4d4-f214d8daa5c5" dir="ltr"><td id="gU{t" class="">水的漣漪</td><td id="I|&lt;U" class="">流動、循環、日常節奏</td><td id="EVpT" class="">容易辨認水，但陪伴感較弱</td></tr><tr id="40fcca07-25fd-8087-b2b6-cb28756c523b" dir="ltr"><td id="gU{t" class="">RO 逆滲透濾膜</td><td id="I|&lt;U" class="">品質、穩定、精密</td><td id="EVpT" class="">適合強調製程，但情感連結較弱</td></tr><tr id="40fcca07-25fd-80e3-8677-e28781477272" dir="ltr"><td id="gU{t" class="">水的氣泡</td><td id="I|&lt;U" class="">輕盈、清爽</td><td id="EVpT" class="">容易讓人聯想到氣泡水</td></tr><tr id="40fcca07-25fd-80ab-b088-e2dd0bd387c0" dir="ltr"><td id="gU{t" class="">水的表面張力</td><td id="I|&lt;U" class="">柔和、連結</td><td id="EVpT" class="">具有造型潛力，但概念較間接</td></tr><tr id="40fcca07-25fd-8074-9ffc-d634e706bcf1" dir="ltr"><td id="gU{t" class="">瓶蓋與瓶身結構</td><td id="I|&lt;U" class="">產品識別、規律</td><td id="EVpT" class="">與產品連結強，但可能太具體</td></tr><tr id="40fcca07-25fd-8071-8bf5-faf435e2a450" dir="ltr"><td id="gU{t" class="">光的折射</td><td id="I|&lt;U" class="">透明、純粹、光影變化</td><td id="EVpT" class="">最適合發展抽象視覺</td></tr></tbody></table><p id="40fcca07-25fd-80c0-9923-d7445915b85c" class="" dir="auto">最後，我們選擇以「光的折射」作為主要視覺元素。</p><p id="40fcca07-25fd-8032-a2a0-d7f385f1c448" class="" dir="auto">但在討論過程中，我發現一個問題：</p><p id="40fcca07-25fd-80f2-8c8b-c92ccd3560f6" class="" dir="auto"><strong>觀眾看到水的折射，為什麼會聯想到陪伴？</strong></p><p id="40fcca07-25fd-805d-aaf3-c99ee2fb4bde" class="" dir="auto">這個問題讓我們重新調整設計方向。</p><h3 id="40fcca07-25fd-8044-b51b-e6da0cfaf3a9" class="" dir="auto">5-3. 設計概念的修正</h3><p id="40fcca07-25fd-8006-bd80-dd89900353f6" class="" dir="auto">原本的想法是：</p><p id="40fcca07-25fd-80aa-9572-fbdb9deecc75" class="" dir="auto">水的折射 → 純淨、柔和 → 陪伴</p><p id="40fcca07-25fd-80d7-ae47-d423610a2028" class="" dir="auto">但「純淨」與「陪伴」之間並沒有直接的關聯。如果需要大量文字解釋，才能讓觀眾理解這層意義，就代表視覺轉譯可能不夠完整。</p><p id="40fcca07-25fd-8074-a038-f6035afbc6c2" class="" dir="auto">因此，我提出新的想法：</p><p id="40fcca07-25fd-80e5-8259-c005d9ae3188" class="" dir="auto"><strong>如果讓水的折射呈現出日常生活物件的形狀呢？</strong></p><p id="40fcca07-25fd-80c4-a0b3-ff226ae1926e" class="" dir="auto">這樣就不再是單純讓折射象徵陪伴，而是讓水與生活物件實際產生視覺上的關係。</p><p id="40fcca07-25fd-80f4-91d8-f66acf752a5a" class="" dir="auto">例如，利用水的折射使窗框、書本或時鐘的輪廓產生變化，呈現水融入日常生活的概念。</p><p id="40fcca07-25fd-8061-acd2-f7abeb62521a" class="" dir="auto">經過比較後，我們選擇以「窗框」作為主要生活元素，因為窗框具有清楚的幾何輪廓，也能自然連結日光與生活空間。</p><h3 id="40fcca07-25fd-8023-ac36-fdbe9ba976d2" class="" dir="auto">5-4. 最終設計概念</h3><p id="40fcca07-25fd-80e2-8d36-cc3d002c2dce" class="" dir="auto"><strong>作品名稱：《透過純粹，看見日常》</strong></p><p id="40fcca07-25fd-80c7-a8fa-f6de99d0e1b9" class="" dir="auto"><strong>核心概念：水沒有固定的形狀，卻能透過光的折射，呈現生活中的各種樣貌。</strong></p><p id="40fcca07-25fd-80b2-b6b2-e187cdc3ccde" class="" dir="auto">透過水的透明性與折射現象，讓原本規律的窗框線條產生變化，象徵純水自然融入日常生活。</p><p id="40fcca07-25fd-808c-93f0-d51aaa87f51b" class="" dir="auto">畫面不直接呈現完整水瓶，而是讓水的物理特性成為主要視覺語言。</p><p id="40fcca07-25fd-8075-b873-eac85f645725" class="" dir="auto">搭配柔和的光影、低飽和色彩與簡約構圖，呈現純淨、自然且具有生活溫度的品牌感受。</p><hr id="40fcca07-25fd-80c7-b9b6-c1b96d75c767" dir="auto"/><h2 id="40fcca07-25fd-807d-bc85-eca21ce0c2a4" class="" dir="auto">06｜視覺設計細節</h2><h3 id="40fcca07-25fd-80ea-b15f-f97d21f2268e" class="" dir="auto">6-1. 主要視覺元素</h3><table id="40fcca07-25fd-80af-befe-ca19818b3a82" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fcca07-25fd-8017-8975-c941fe4283ce" dir="ltr"><th id="F]Sk" class="simple-table-header-color simple-table-header">元素</th><th id="}]cG" class="simple-table-header-color simple-table-header">設計方式</th><th id="{ZO?" class="simple-table-header-color simple-table-header">目的</th></tr></thead><tbody><tr id="40fcca07-25fd-807c-a5d4-e552f5aac74c" dir="ltr"><td id="F]Sk" class="">水的折射</td><td id="}]cG" class="">透明、扭曲、流動的光影</td><td id="{ZO?" class="">呈現水的物理特性</td></tr><tr id="40fcca07-25fd-80a9-aef3-dac168af87d2" dir="ltr"><td id="F]Sk" class="">窗框</td><td id="}]cG" class="">幾何直線、光影輪廓</td><td id="{ZO?" class="">建立日常生活情境</td></tr><tr id="40fcca07-25fd-8037-9ed5-c5302c6122a2" dir="ltr"><td id="F]Sk" class="">折射與窗框重疊</td><td id="}]cG" class="">部分清晰、部分變形</td><td id="{ZO?" class="">表現水與生活的關係</td></tr><tr id="40fcca07-25fd-80f2-a941-fffd9b92f2a9" dir="ltr"><td id="F]Sk" class="">留白</td><td id="}]cG" class="">大面積乾淨背景</td><td id="{ZO?" class="">傳達純粹、簡約</td></tr><tr id="40fcca07-25fd-8080-af28-e2dd1f524501" dir="ltr"><td id="F]Sk" class="">泰山純水 Logo</td><td id="}]cG" class="">保留品牌識別</td><td id="{ZO?" class="">建立作品與品牌的連結</td></tr></tbody></table><h3 id="40fcca07-25fd-80b9-8a6a-d9a6f36a3cab" class="" dir="auto">6-2. 配色規劃</h3><p id="40fcca07-25fd-805a-9711-d4903060bd3a" class="" dir="auto">整體選擇「日常光影」作為配色方向。</p><table id="40fcca07-25fd-800f-881a-e7e2f55a5c82" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fcca07-25fd-806f-a962-fb59e8373de3" dir="ltr"><th id="}hxm" class="simple-table-header-color simple-table-header">顏色</th><th id="K&lt;sc" class="simple-table-header-color simple-table-header">色號</th><th id="lgIG" class="simple-table-header-color simple-table-header">用途</th></tr></thead><tbody><tr id="40fcca07-25fd-80c2-a617-d698c425923e" dir="ltr"><td id="}hxm" class="">暖白色</td><td id="K&lt;sc" class=""><code>#F8F7F2</code></td><td id="lgIG" class="">主要背景</td></tr><tr id="40fcca07-25fd-802e-8a56-c975d03c57e6" dir="ltr"><td id="}hxm" class="">水光藍</td><td id="K&lt;sc" class=""><code>#B9DCE5</code></td><td id="lgIG" class="">水的折射</td></tr><tr id="40fcca07-25fd-808a-aced-fa77f2a8a555" dir="ltr"><td id="}hxm" class="">霧青色</td><td id="K&lt;sc" class=""><code>#8EB9C1</code></td><td id="lgIG" class="">光影層次</td></tr><tr id="40fcca07-25fd-80e1-8080-c10bf9b73e04" dir="ltr"><td id="}hxm" class="">日光米色</td><td id="K&lt;sc" class=""><code>#EADCC4</code></td><td id="lgIG" class="">日常生活的溫度</td></tr><tr id="40fcca07-25fd-8011-8f7a-e9134b13960d" dir="ltr"><td id="}hxm" class="">深灰藍</td><td id="K&lt;sc" class=""><code>#435B65</code></td><td id="lgIG" class="">文字與標題</td></tr></tbody></table><p id="40fcca07-25fd-80fe-88e0-ede3bb3cc689" class="" dir="auto">配色上不使用過於鮮豔的藍色，避免畫面只傳達冰涼或科技感。</p><p id="40fcca07-25fd-8085-b857-cdcab90ef8fd" class="" dir="auto">透過暖白與米色增加生活中的溫暖感，再以淡藍色呈現水的清澈與透明。</p><h3 id="40fcca07-25fd-80a7-a227-ddf7f2cd1f50" class="" dir="auto">6-3. 文案設計</h3><p id="40fcca07-25fd-80bf-abff-d33f01fc7efc" class="" dir="auto"><strong>主標題：透過純粹，看見日常。</strong></p><p id="40fcca07-25fd-800f-87d7-e1ecd0db1085" class="" dir="auto"><strong>輔助文案：讓純粹，自然融入每一天。</strong></p><p id="40fcca07-25fd-802e-8c53-e5ea92edbccf" class="" dir="auto">英文輔助文字：Pure in Everyday Life</p><p id="40fcca07-25fd-8036-bd28-e7d941014682" class="" dir="auto">文案的目的不是完整解釋設計，而是補足抽象視覺較難直接傳達的品牌意義，讓觀眾更容易理解水與日常生活之間的關係。</p><hr id="40fcca07-25fd-807c-aca6-dbb5f10dc707" dir="auto"/><h2 id="40fcca07-25fd-8054-883f-ecbea9b60deb" class="" dir="auto">07｜與原得獎作品的參照關係</h2><p id="40fcca07-25fd-80f8-af83-f28a3995e872" class="" dir="auto">這次設計並不是直接模仿「空氣美學事務所」的畫面，而是參考其將產品特性轉化成視覺語言的方法。</p><table id="40fcca07-25fd-80e4-9565-c2b7f1abf796" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fcca07-25fd-80a0-8c1f-dafac75632c6" dir="ltr"><th id="zjEX" class="simple-table-header-color simple-table-header">比較面向</th><th id="Mnpf" class="simple-table-header-color simple-table-header">空氣美學事務所</th><th id="oCcG" class="simple-table-header-color simple-table-header">泰山純水海報</th></tr></thead><tbody><tr id="40fcca07-25fd-8048-8e71-db2247374eee" dir="ltr"><td id="zjEX" class="">產品</td><td id="Mnpf" class="">空調</td><td id="oCcG" class="">純水</td></tr><tr id="40fcca07-25fd-80d8-8632-e6eb2a75a22d" dir="ltr"><td id="zjEX" class="">品牌價值</td><td id="Mnpf" class="">舒適、空氣美學</td><td id="oCcG" class="">純粹、日常陪伴</td></tr><tr id="40fcca07-25fd-803a-9a4b-cd1f344e779d" dir="ltr"><td id="zjEX" class="">抽象概念</td><td id="Mnpf" class="">看不見的空氣流動</td><td id="oCcG" class="">水自然融入生活</td></tr><tr id="40fcca07-25fd-802a-a4d6-e9839ba76a9b" dir="ltr"><td id="zjEX" class="">具體依據</td><td id="Mnpf" class="">空調零件與氣流特徵</td><td id="oCcG" class="">水的折射與窗框輪廓</td></tr><tr id="40fcca07-25fd-804d-aaf6-c70c9f3d475e" dir="ltr"><td id="zjEX" class="">視覺表現</td><td id="Mnpf" class="">規律、流動的線條</td><td id="oCcG" class="">透明折射、光影變化</td></tr><tr id="40fcca07-25fd-8026-b35c-c7e158d3d3f1" dir="ltr"><td id="zjEX" class="">色彩</td><td id="Mnpf" class="">白色、低飽和色彩</td><td id="oCcG" class="">暖白、水光藍、日光米</td></tr><tr id="40fcca07-25fd-802a-b05b-e239db5ecce0" dir="ltr"><td id="zjEX" class="">設計目的</td><td id="Mnpf" class="">將產品功能轉化為空氣美學</td><td id="oCcG" class="">將水的物理特性轉化為生活感受</td></tr></tbody></table><h3 id="40fcca07-25fd-80f1-b1cf-c687101c7fad" class="" dir="auto">參考原作品的三個重點</h3><p id="40fcca07-25fd-8092-944b-e8b6e22af695" class="" dir="auto"><strong>一、從產品本身尋找視覺元素</strong></p><p id="40fcca07-25fd-8010-814a-d84c09ae5f54" class="" dir="auto">原作品從空調構造發展圖形；我的作品則從水的折射現象發展視覺。</p><p id="40fcca07-25fd-80b7-9147-c0caef96246a" class="" dir="auto"><strong>二、抽象與具體相互結合</strong></p><p id="40fcca07-25fd-800f-bf87-ef9593dc6676" class="" dir="auto">原作品透過產品構造讓抽象線條具有依據；我的作品則利用窗框輪廓，讓抽象的水光與生活情境產生連結。</p><p id="40fcca07-25fd-805f-8363-c94b5816fd19" class="" dir="auto"><strong>三、從產品功能延伸到品牌價值</strong></p><p id="40fcca07-25fd-8004-9e48-c918af303da0" class="" dir="auto">原作品不只強調空調降溫，而是傳達舒適生活；我的作品也不只呈現水的清澈，而是希望表現純水自然融入日常的感受。</p><h3 id="40fcca07-25fd-8058-99b8-c91b61d20182" class="" dir="auto">自己的設計差異</h3><p id="40fcca07-25fd-80b7-8d39-e9aa259bc0ad" class="" dir="auto">原作品主要將產品構造抽象化，我的作品則進一步利用產品的物理特性，讓水與另一個具體的生活物件產生互動。</p><p id="40fcca07-25fd-8048-90f2-d5ccdd94659d" class="" dir="auto">因此，這次的設計重點不是單純呈現「水的樣子」，而是呈現「水與生活的關係」。</p><hr id="40fcca07-25fd-80d7-a1df-db7511b3cc07" dir="auto"/><h2 id="40fcca07-25fd-8081-a1b7-f81f9048c31f" class="" dir="auto">08｜重要 AI 對話節錄</h2><h3 id="40fcca07-25fd-8063-9668-fb6dc0bf011d" class="" dir="auto">對話一：設計師如何確認觀眾理解？</h3><p id="40fcca07-25fd-80c5-a271-d657cd00d931" class="" dir="auto"><strong>我：</strong></p><blockquote id="40fcca07-25fd-8022-8898-c1cca1746bdf" class="" dir="auto">把抽象轉化為具體之後，怎麼確認每個人感受到的一樣呢？怎麼確認自己想傳達的意思有轉化給觀眾？</blockquote><p id="40fcca07-25fd-8024-8d1f-d3b7f1843fcd" class="" dir="auto"><strong>AI：</strong></p><blockquote id="40fcca07-25fd-808f-b458-e89738bf5d40" class="" dir="auto">設計師想表達的意思，不一定等於觀眾實際接收到的意思。不需要追求每個人都感受到完全相同的東西，而是要確認觀眾的理解是否落在設計師預期的範圍內。</blockquote><p id="40fcca07-25fd-8016-bfc3-ef8c5fb9336b" class="" dir="auto"><strong>討論重點：</strong></p><p id="40fcca07-25fd-8040-9e85-ddd3cc2050a1" class="" dir="auto">視覺傳達不能只依靠設計師自己的解釋，還需要考慮觀眾能否理解。</p><h3 id="40fcca07-25fd-8060-8f98-e65fb925f498" class="" dir="auto">對話二：為什麼要拆解產品零件？</h3><p id="40fcca07-25fd-80a6-b370-fd4eba44ae57" class="" dir="auto"><strong>我：</strong></p><blockquote id="40fcca07-25fd-80af-9323-d7d5efa55123" class="" dir="auto">但他為什麼要把空調零件拆解再放入作品呢？</blockquote><p id="40fcca07-25fd-80ad-8bc6-f4169de8370f" class="" dir="auto"><strong>AI：</strong></p><blockquote id="40fcca07-25fd-807e-8cc3-feef4752e94e" class="" dir="auto">讓作品的視覺語言不只是來自設計師對空氣的想像，而是有實際產品作為設計依據。</blockquote><p id="40fcca07-25fd-80d3-bf06-e88bb53d0eca" class="" dir="auto"><strong>討論重點：</strong></p><p id="40fcca07-25fd-8004-bf05-d13d17f19d5f" class="" dir="auto">視覺元素應該與產品特性具有合理關聯，而不只是裝飾。</p><h3 id="40fcca07-25fd-807d-81e5-e840d7829292" class="" dir="auto">對話三：重新思考品牌的角色</h3><p id="40fcca07-25fd-80c9-98ed-ed2e6e8718ed" class="" dir="auto"><strong>我：</strong></p><blockquote id="40fcca07-25fd-80c3-b5e2-e1e522529ecd" class="" dir="auto">所以品牌在建立時的最終目標通常是讓民眾覺得我很為你考慮，不單純是個商人？跟之前我們討論的那個日本建設公司有點像。</blockquote><p id="40fcca07-25fd-8035-acf6-e25f5580e173" class="" dir="auto"><strong>AI：</strong></p><blockquote id="40fcca07-25fd-80d0-a2f2-e4f7939aa578" class="" dir="auto">品牌建立的最終目標，不一定是讓民眾覺得企業不只是商人，而是讓消費者相信這個品牌具有某種值得認同、信任或選擇的價值。</blockquote><p id="40fcca07-25fd-80a7-a7ab-f28d60271d5d" class="" dir="auto"><strong>討論重點：</strong></p><p id="40fcca07-25fd-8025-b74a-eccd00284ee2" class="" dir="auto">品牌視覺設計除了呈現產品，也能建立品牌與消費者之間的情感關係。</p><h3 id="40fcca07-25fd-8079-83fb-e5ca566ba737" class="" dir="auto">對話四：質疑初步設計概念</h3><p id="40fcca07-25fd-8085-9394-c1302b1b95e4" class="" dir="auto"><strong>我：</strong></p><blockquote id="40fcca07-25fd-8040-8630-d9ea82d59b35" class="" dir="auto">但若看到水的折射如何會聯想到陪伴呢？</blockquote><p id="40fcca07-25fd-801c-a0c8-d58bf4fd2760" class="" dir="auto"><strong>AI：</strong></p><blockquote id="40fcca07-25fd-8041-989e-e5104a46374d" class="" dir="auto">水的折射與陪伴之間，並沒有足夠直接的連結。觀眾可能聯想到透明、純淨或清涼，但不一定會自然聯想到陪伴。</blockquote><p id="40fcca07-25fd-80af-a256-e672ccbf727a" class="" dir="auto"><strong>討論重點：</strong></p><p id="40fcca07-25fd-8039-88f9-edcaf531da17" class="" dir="auto">這是設計修正的重要轉折。原本的視覺元素雖然美觀，但無法充分支持品牌概念，因此需要重新尋找兩者之間的連結。</p><h3 id="40fcca07-25fd-80a9-a343-da18cfbe6126" class="" dir="auto">對話五：提出新的設計方向</h3><p id="40fcca07-25fd-8057-b384-eb3c4a398ef5" class="" dir="auto"><strong>我：</strong></p><blockquote id="40fcca07-25fd-8023-b941-cc65e4dc4778" class="" dir="auto">假設以水的折射出生活的形狀呢？</blockquote><p id="40fcca07-25fd-8099-ae40-d5d5071f48a7" class="" dir="auto"><strong>AI：</strong></p><blockquote id="40fcca07-25fd-8018-b45e-e26c7a1ad2f7" class="" dir="auto">這次不是直接賦予折射「陪伴」的意義，而是讓水與生活產生實際的視覺關係。</blockquote><p id="40fcca07-25fd-80e3-b1f2-e32508fa4f23" class="" dir="auto"><strong>討論重點：</strong></p><p id="40fcca07-25fd-80c4-bbce-c146590e3876" class="" dir="auto">這個想法成為最終設計的核心。透過水的折射與生活物件的結合，讓抽象概念具有更清楚的視覺依據。</p><hr id="40fcca07-25fd-80bd-a37d-cbd7139c5e68" dir="auto"/><h2 id="40fcca07-25fd-8062-af13-c58e0fb1b2ad" class="" dir="auto">09｜AI 共學與設計過程整理</h2><h3 id="40fcca07-25fd-80c3-8859-f2af95e05367" class="" dir="auto">思考</h3><p id="40fcca07-25fd-8022-bfe1-d1f8629d8000" class="" dir="auto">從台北設計獎得獎作品出發，觀察抽象視覺如何表現產品特性，並思考品牌設計如何從產品功能延伸到生活價值。</p><h3 id="40fcca07-25fd-801d-99dc-cb47fe466301" class="" dir="auto">討論</h3><p id="40fcca07-25fd-8001-bc6d-ecd144dc13a1" class="" dir="auto">與 AI 討論抽象轉譯、產品元素拆解、品牌定位，以及設計師意圖與觀眾理解之間的差異。</p><h3 id="40fcca07-25fd-8025-93e1-f953f359f0f0" class="" dir="auto">實作</h3><p id="40fcca07-25fd-80b4-8bf5-fccf67405e8c" class="" dir="auto">選擇泰山純水作為設計對象，確立「日常生活中值得信賴的陪伴」作為品牌核心，並從水的折射現象發展海報視覺。</p><h3 id="40fcca07-25fd-807a-a382-e8ad0942d750" class="" dir="auto">修正</h3><p id="40fcca07-25fd-80e1-b688-ca34597fbb5e" class="" dir="auto">發現水的折射雖然能表現純淨，卻無法直接傳達陪伴，因此提出「利用水的折射呈現生活物件」的新方向，將窗框作為主要視覺線索。</p><h3 id="40fcca07-25fd-8087-8760-d5445903cbaa" class="" dir="auto">驗證與再思考</h3><p id="40fcca07-25fd-8093-8f91-fcbf49ac00f5" class="" dir="auto">目前已完成初步概念與 AI 生成海報，但尚未進行正式的觀眾理解測試。</p><p id="40fcca07-25fd-8079-95c6-ff59870398ca" class="" dir="auto">後續可以透過無提示觀察、訪談與文案辨識測試，確認觀眾是否能理解水、日常生活與品牌之間的關係。</p><hr id="40fcca07-25fd-80a0-b818-caac7c552435" dir="auto"/><h2 id="40fcca07-25fd-80f5-8863-d874ba4742b4" class="" dir="auto">10｜設計作品展示</h2><h3 id="40fcca07-25fd-8017-ad63-db5422a6fc37" class="" dir="auto"></h3><figure id="40fcca07-25fd-8029-a1d2-c5b0f532ad19" class="image" data-notion-image="images/taisun-pure-water-poster.png" dir="ltr"><a href="images/taisun-pure-water-poster.png"><img style="width:703.9921875px" src="images/taisun-pure-water-poster.png"/></a></figure><hr id="40fcca07-25fd-8065-918a-c57ec123f0fa" dir="auto"/><h2 id="40fcca07-25fd-80f6-867b-efdacf7b9333" class="" dir="auto">11｜AI 對話連結與圖卡</h2><p id="40fcca07-25fd-80d0-9081-e0b0c0dac322" class="" dir="auto"><a href="https://chatgpt.com/share/6aec4ef7-1228-83ee-8c85-510a78416e4a">https://chatgpt.com/share/6aec4ef7-1228-83ee-8c85-510a78416e4a</a></p><figure id="40fcca07-25fd-802f-96ab-e26f1faee790" class="image" data-notion-image="images/taisun-design-summary.png" dir="ltr"><a href="images/taisun-design-summary.png"><img style="width:691.9921875px" src="images/taisun-design-summary.png"/></a></figure><hr id="40fcca07-25fd-8033-8eca-d5bc2da8585a" dir="auto"/><h2 id="40fcca07-25fd-808a-9e8c-f07a2ca10c10" class="" dir="auto">12｜心得與反思</h2><p id="40fcca07-25fd-8029-a4b5-d1e32ccb5a49" class="" dir="auto">這次透過分析台北設計獎的得獎作品「空氣美學事務所」，讓我對視覺傳達設計有了更深入的理解。過去看到抽象的設計作品時，我通常會先注意它的配色、構圖與整體美感，卻比較少思考設計師為什麼選擇這些元素，以及這些元素與品牌之間有什麼關係。經過這次分析，我才發現，好的視覺設計不只是讓畫面好看，更重要的是如何將抽象的品牌理念轉化成具有依據、又能讓觀眾感受到的視覺語言。</p><p id="40fcca07-25fd-80af-a5b7-d5e7a43ee8e4" class="" dir="auto">其中，最讓我印象深刻的是「空氣美學事務所」將空調零件拆解，再轉化成抽象線條的設計方式。一開始我不太理解，既然作品想傳達的是空氣的舒適與流動，為什麼還需要從產品構造中提取元素？經過與 AI 討論後，我才理解這樣的做法能讓抽象圖形不只是單純的裝飾，而是與產品本身建立連結。這也讓我意識到，<strong>設計的抽象不代表可以隨意發揮想像，而是需要有合理的轉譯過程。</strong></p><p id="40fcca07-25fd-804d-b2cb-dfed495d6321" class="" dir="auto">在討論這種設計方法還能運用在哪些產品時，我看到 AI 提出礦泉水也是適合的設計對象，因為水本身具有透明、流動、折射等特性，很適合轉化成抽象的視覺元素。這讓我產生興趣，因為礦泉水是生活中非常常見的商品，平常我們可能只會注意它的包裝或品牌，卻很少思考如何透過視覺設計呈現水與生活的關係。因此，我決定以常見的瓶裝水品牌「泰山純水」作為實作對象，嘗試運用從得獎作品中學到的設計方法，讓一個看似平凡的日常商品也能呈現不同的品牌感受。</p><p id="40fcca07-25fd-80d7-9ebe-d722cc27496e" class="" dir="auto">在實際設計泰山純水海報時，我也遇到了類似的問題。原本希望透過水的折射來表現「日常生活中值得信賴的陪伴」，但在討論過程中，我開始質疑：為什麼觀眾看到水的折射，就會聯想到陪伴？仔細思考後，我發現這兩者其實沒有那麼直接的關係。水的折射或許能讓人感受到透明、純淨，卻不一定能傳達我真正想表現的品牌價值。</p><p id="40fcca07-25fd-8099-bdd6-e1ef3b7c3e28" class="" dir="auto">我認為這是整次 AI 共學過程中最重要的轉折。因為 AI 雖然能夠提供許多設計方向，也能替不同的視覺元素建立象徵意義，但這些解釋不代表觀眾真的能從畫面中理解相同的概念。如果只是接受 AI 提出的說法，很容易讓設計停留在「設計師自己覺得合理」的階段。因此，我開始嘗試反過來檢視設計概念，思考每個元素是否真的能支持想傳達的訊息。</p><p id="40fcca07-25fd-80bf-971b-c5a434675479" class="" dir="auto">後來，我提出讓水的折射呈現生活物件形狀的想法，並選擇窗框作為主要視覺元素。相較於直接將折射解釋成陪伴，這樣的設計至少能讓水與日常生活產生更具體的視覺關係。我也從這次修改中體會到，<strong>設計不一定是持續增加新的元素，有時候反而需要重新檢視原本的概念，找出其中不夠合理的地方。</strong></p><p id="40fcca07-25fd-804b-b267-cbe0a7d8fcb1" class="" dir="auto">此外，這次討論也讓我重新思考品牌設計的目的。品牌不只是向消費者介紹產品的功能，更可以透過視覺傳達某種生活態度或價值。不過，我也認為品牌所宣稱的價值仍然需要實際產品與服務支持，不能只依靠設計建立美好的形象。</p><p id="40fcca07-25fd-808e-b52d-f1ecd6081ac0" class="" dir="auto">整體而言，我覺得這次與 AI 共學最大的收穫，不是 AI 幫我產出了一張海報，而是它讓我有機會不斷提出問題、比較不同方案，並在討論中修正自己的想法。尤其當我開始質疑 AI 的建議時，反而更能釐清自己真正想表達的內容。</p><p id="40fcca07-25fd-8067-99bb-f88186caa4d2" class="" dir="auto">這次經驗讓我對視覺傳達設計有了不同的認識：<strong>設計不只是將抽象概念變成具體畫面，更是讓設計師想表達的意義，透過視覺被觀眾理解的過程。</strong> 而 AI 在其中最有價值的角色，也不只是提供答案或生成作品，而是成為協助我思考、質疑與修正設計的工具。</p><hr id="40fcca07-25fd-8052-a050-f9db8b184102" dir="auto"/><h2 id="40fcca07-25fd-801e-b15c-d6ca4516cf78" class="" dir="auto">13｜結論</h2><p id="40fcca07-25fd-80fe-8665-d7c520467edf" class="" dir="auto">這次設計從「空氣美學事務所」的案例分析開始，逐步延伸到抽象概念的視覺轉譯、品牌價值的建立，以及觀眾理解的問題。</p><p id="40fcca07-25fd-803d-976e-e449389fdb21" class="" dir="auto">在泰山純水的實作過程中，我們從水的漣漪、濾膜、氣泡等不同元素出發，最後選擇水的折射，並透過與日常窗框的結合，發展出《透過純粹，看見日常》的海報概念。</p><p id="40fcca07-25fd-80d6-95d6-e3f2e22a1d60" class="" dir="auto">這次設計最重要的學習，不是如何製作漂亮的抽象圖形，而是<strong>如何讓每個視覺元素都有合理的設計依據，並且能夠支持作品想傳達的核心概念。</strong></p><p id="40fcca07-25fd-8042-b1a5-edd1d74fa738" class="" dir="auto">同時也理解到，設計師認為合理的象徵，不代表觀眾一定能理解。因此，視覺傳達設計除了創意與美感，也需要持續檢視訊息是否被有效接收。</p><hr id="40fcca07-25fd-8088-9b1a-e8dc900b8325" dir="auto"/><p id="40fcca07-25fd-8059-84f1-c00ac5fa631c" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

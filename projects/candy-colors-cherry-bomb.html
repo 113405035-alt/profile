@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業3-糖果色 × Cherry Bomb One｜配色與字體設計研究</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e6cca07-25fd-80e6-9051-c296f7e182b7" class="page sans"><header><h1 class="page-title" dir="auto">作業3-糖果色 × Cherry Bomb One｜配色與字體設計研究</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Tags</th><td></td></tr></tbody></table></header><div class="page-body"><h1 id="3e6cca07-25fd-803d-8ef5-f211dc5d0995" class="" dir="auto"></h1><blockquote id="3e6cca07-25fd-8055-901d-f91a325d0f6b" class="" dir="auto"><strong>從糖果色的視覺感受出發，進一步探索圓潤字體、果凍材質與圖像之間的搭配方式。</strong></blockquote><hr id="3e6cca07-25fd-8039-94d4-e257b006c00c" dir="auto"/><h2 id="3e6cca07-25fd-8096-b6a3-fab532b5f534" class="" dir="auto">01｜配色介紹：糖果色 Candy Colors</h2><h3 id="3e6cca07-25fd-80c5-9a4c-cf6d60b4a5d3" class="" dir="auto">什麼是糖果色？</h3><p id="3e6cca07-25fd-801a-add6-f53ff8617b1f" class="" dir="auto">糖果色（Candy Colors）並不是一套具有固定色票或數值規範的配色系統，而是一種從「糖果」產生的視覺聯想。</p><p id="3e6cca07-25fd-80e0-8760-f92dbd71e256" class="" dir="auto">糖果本身具有多種顏色，從棉花糖、糖衣等偏柔和的粉彩色，到軟糖、硬糖等高彩度且鮮豔的顏色都可能出現，因此糖果色的範圍其實相當廣泛。</p><p id="3e6cca07-25fd-8052-bee3-d3e9d3ee8c9e" class="" dir="auto">常見的糖果色包括：</p><ul id="3e6cca07-25fd-8061-a224-d69edafaa78d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">草莓粉紅</li></ul><ul id="3e6cca07-25fd-802b-add5-c3451bf7fadd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蜜桃橘</li></ul><ul id="3e6cca07-25fd-801a-b649-f394b7dcf505" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檸檬黃</li></ul><ul id="3e6cca07-25fd-807d-bb8f-db8c239d0b3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">薄荷綠</li></ul><ul id="3e6cca07-25fd-809d-89ae-ebdaeddb698b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蘇打藍</li></ul><ul id="3e6cca07-25fd-806a-9b67-d14aad8b1931" class="bulleted-list" dir="auto"><li style="list-style-type:disc">葡萄紫</li></ul><h3 id="3e6cca07-25fd-8018-b420-e1dd96e74f0e" class="" dir="auto">糖果色的主要特色</h3><p id="3e6cca07-25fd-80a2-9cde-fbd8af955e4d" class="" dir="auto">糖果色不像莫蘭迪色或馬卡龍色，可以單純透過「降低彩度」或「提高明度」來定義。</p><p id="3e6cca07-25fd-8053-9689-dd0cb1b6b7c7" class="" dir="auto">它更接近一種<strong>意象型配色</strong>。</p><p id="3e6cca07-25fd-804d-a4be-e5a00871262e" class="" dir="auto">其常見特徵包括：</p><ul id="3e6cca07-25fd-8092-98ec-e539bd312792" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色相種類較多</li></ul><ul id="3e6cca07-25fd-8046-99d5-e72aaddbb659" class="bulleted-list" dir="auto"><li style="list-style-type:disc">顏色明亮、乾淨</li></ul><ul id="3e6cca07-25fd-804a-a514-e31a5061e17a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">通常具有中高明度</li></ul><ul id="3e6cca07-25fd-80c3-9925-feb9d3428294" class="bulleted-list" dir="auto"><li style="list-style-type:disc">彩度可以從柔和到鮮豔</li></ul><ul id="3e6cca07-25fd-80dc-836f-d1a3d50032f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免過度灰濁、沉重的顏色</li></ul><ul id="3e6cca07-25fd-8027-89de-d619ceb864ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">容易產生甜美、活潑、快樂、年輕的聯想</li></ul><p id="3e6cca07-25fd-80e0-bc0e-edbbdcd808b2" class="" dir="auto">因此，判斷一組顏色是否具有「糖果感」，除了觀察色彩數值，也與整體搭配帶來的感受有關。</p><h3 id="3e6cca07-25fd-8088-93a2-c6da8c17df98" class="" dir="auto">糖果色與馬卡龍色的差異</h3><p id="3e6cca07-25fd-8047-8f6d-fc17d4032bb1" class="" dir="auto"><strong>馬卡龍色</strong>通常具有較高明度、較低至中等彩度，並帶有明顯的加白感，因此整體較柔和。</p><p id="3e6cca07-25fd-80c5-b0ce-cc6255a2acd2" class="" dir="auto"><strong>糖果色</strong>的範圍則更廣，可以包含粉嫩的色彩，也可以使用高彩度的粉紅、黃色、綠色、藍色與紫色。</p><p id="3e6cca07-25fd-8087-8845-d22393a3638b" class="" dir="auto">因此：</p><blockquote id="3e6cca07-25fd-801d-8bb6-dd80fc899b88" class="" dir="auto">馬卡龍色可以具有糖果感，但糖果色不一定都是馬卡龍色。</blockquote><hr id="3e6cca07-25fd-80a7-b319-e435ba526ced" dir="auto"/><h2 id="3e6cca07-25fd-8034-8035-ffdc9730352a" class="" dir="auto">02｜糖果感不只來自顏色</h2><p id="3e6cca07-25fd-80dc-80b9-d6af387c80b9" class="" dir="auto">在討論過程中發現，「糖果感」並不一定只能透過配色呈現。</p><p id="3e6cca07-25fd-80df-a7e0-f9d6f8b6cb55" class="" dir="auto">糖果本身還具有許多不同的材質，例如：</p><ul id="3e6cca07-25fd-80d0-afce-e5cd81ddc3a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透明</li></ul><ul id="3e6cca07-25fd-802d-ac0d-cff8f7812f14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">半透明</li></ul><ul id="3e6cca07-25fd-8050-9708-d40be6e7ae27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高光</li></ul><ul id="3e6cca07-25fd-801d-8b8b-e5c24783a068" class="bulleted-list" dir="auto"><li style="list-style-type:disc">光澤</li></ul><ul id="3e6cca07-25fd-8060-952b-f1bc90f7c1a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">糖衣</li></ul><ul id="3e6cca07-25fd-8045-a0f1-fb250cc351da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">果凍</li></ul><ul id="3e6cca07-25fd-805c-92ca-c70687d3f095" class="bulleted-list" dir="auto"><li style="list-style-type:disc">軟糖</li></ul><ul id="3e6cca07-25fd-80a2-af62-ece02f6a54f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">玻璃糖</li></ul><ul id="3e6cca07-25fd-8020-b4a1-c8114f43e2ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓潤、膨脹的形狀</li></ul><p id="3e6cca07-25fd-8035-a580-cb071211c9b9" class="" dir="auto">因此，可以將糖果的視覺語言拆成：</p><blockquote id="3e6cca07-25fd-8038-b69f-cbbafbfb5cc7" class="" dir="auto"><strong>色彩 × 形狀 × 材質</strong></blockquote><p id="3e6cca07-25fd-80d2-8633-e8ff2f4b8594" class="" dir="auto">例如：</p><p id="3e6cca07-25fd-80bc-8d96-e425942da0d8" class="" dir="auto"><strong>糖果色</strong></p><p id="3e6cca07-25fd-8027-8bff-c35d4f52b29f" class="" dir="auto">→ 建立甜美、明亮、多彩的色彩印象</p><p id="3e6cca07-25fd-808a-a2cb-d96c62279a4a" class="" dir="auto"><strong>圓潤字體</strong></p><p id="3e6cca07-25fd-8076-b353-f141deed9fe5" class="" dir="auto">→ 建立柔軟、Q 彈、親切的形狀</p><p id="3e6cca07-25fd-809c-8913-de693dfcb5e7" class="" dir="auto"><strong>透明／高光／果凍材質</strong></p><p id="3e6cca07-25fd-8047-82f7-f7803a675584" class="" dir="auto">→ 建立軟糖、硬糖或果凍的質感</p><p id="3e6cca07-25fd-8045-8a61-c97b8fbd614d" class="" dir="auto">三者結合後，比單純使用粉紅、黃色、藍色等顏色更容易形成完整的「糖果」視覺。</p><hr id="3e6cca07-25fd-8002-8403-ec19f839e000" dir="auto"/><h1 id="3e6cca07-25fd-802d-b9f6-ceb2438551c4" class="" dir="auto">03｜字體介紹：Cherry Bomb One</h1><h2 id="3e6cca07-25fd-805f-adb6-fa295fee5221" class="" dir="auto">Cherry Bomb One 是什麼？</h2><p id="3e6cca07-25fd-805b-965b-d1cbe7e0864c" class="" dir="auto">Cherry Bomb One 是一款具有強烈個性的 Display Typeface（展示字體）。</p><p id="3e6cca07-25fd-8045-a8a0-f40c95871b8a" class="" dir="auto">它同時具有日文字形與拉丁字母，因此雖然具有明顯的日系視覺語言，也可以直接使用在英文標題設計中。</p><h3 id="3e6cca07-25fd-8046-aa73-e202e1f2d49d" class="" dir="auto">字體特色</h3><p id="3e6cca07-25fd-804d-ae8a-f7ca9f859ee3" class="" dir="auto">Cherry Bomb One 最明顯的特色包括：</p><ul id="3e6cca07-25fd-8095-9a0a-dbd3ec265c21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粗厚的筆畫</li></ul><ul id="3e6cca07-25fd-80b3-9425-c0d920f7a5b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高度圓潤的輪廓</li></ul><ul id="3e6cca07-25fd-80a0-914f-d8bc5545db72" class="bulleted-list" dir="auto"><li style="list-style-type:disc">膨脹、柔軟的字形</li></ul><ul id="3e6cca07-25fd-80ec-8ac5-e0490372963d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">略帶不規則的曲線</li></ul><ul id="3e6cca07-25fd-801e-8c73-e8ce4e3c5261" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手繪感</li></ul><ul id="3e6cca07-25fd-80e1-89a3-ed4bbff03948" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字母之間具有活潑的節奏</li></ul><ul id="3e6cca07-25fd-80d0-8b75-d47529b84917" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺存在感強</li></ul><p id="3e6cca07-25fd-80d3-bd4f-d2c58d78c33b" class="" dir="auto">與一般 Rounded Sans 相比，它並不只是單純將字體「圓角化」，而是整個字形都有類似被吹胖、膨脹的感覺。</p><p id="3e6cca07-25fd-8094-b523-c668a563cf65" class="" dir="auto">因此容易讓人聯想到：</p><blockquote id="3e6cca07-25fd-8059-b4a5-c46ccc7a95ac" class="" dir="auto">泡泡、軟糖、果凍、氣球等柔軟而具有彈性的物體。</blockquote><hr id="3e6cca07-25fd-8016-987a-c3ff632732f4" dir="auto"/><h2 id="3e6cca07-25fd-8033-b952-cb7312b85795" class="" dir="auto">Cherry Bomb One 的設計理念</h2><p id="3e6cca07-25fd-80e7-9b18-ceeac2550538" class="" dir="auto">Cherry Bomb 最初的設計概念為：</p><blockquote id="3e6cca07-25fd-80cc-88ab-e027f1a02395" class="" dir="auto"><strong>Cute with a kick.</strong></blockquote><p id="3e6cca07-25fd-80c7-a9c0-c786b6b4cd05" class="" dir="auto">可以理解為：</p><blockquote id="3e6cca07-25fd-80d5-906e-e8b88e08a369" class="" dir="auto"><strong>可愛，但同時具有視覺衝擊力。</strong></blockquote><p id="3e6cca07-25fd-80f3-ab50-ce60849d6c56" class="" dir="auto">它並不是安靜、柔弱的可愛，而是利用粗厚、圓潤、充滿份量的字形，讓「可愛」本身也具有很強的存在感。</p><p id="3e6cca07-25fd-806f-8dad-dcb8f5958af1" class="" dir="auto">可以將它拆解成：</p><p id="3e6cca07-25fd-80a1-880e-c9d6369add4b" class="" dir="auto"><strong>圓潤、柔軟、不規則</strong></p><p id="3e6cca07-25fd-8057-80d3-f472d87239c5" class="" dir="auto">→ Cute</p><p id="3e6cca07-25fd-8043-b5eb-dfafd7d045e1" class="" dir="auto"><strong>粗厚、膨脹、強烈存在感</strong></p><p id="3e6cca07-25fd-80de-95f1-f74239a35e7f" class="" dir="auto">→ Kick</p><p id="3e6cca07-25fd-8078-9e0d-d971482be39a" class="" dir="auto">這也是 Cherry Bomb One 與糖果色相當契合的原因。</p><p id="3e6cca07-25fd-80c4-a424-dc86c389f876" class="" dir="auto">兩者共同具有：</p><blockquote id="3e6cca07-25fd-804e-9cd0-c1cf50137f67" class="" dir="auto"><strong>甜美 × 活潑 × 強烈視覺刺激</strong></blockquote><hr id="3e6cca07-25fd-8049-98ca-ce2b3526cc3b" dir="auto"/><h2 id="3e6cca07-25fd-8061-857c-c861679b3a1d" class="" dir="auto">Cherry Bomb One 與「Cherry Bomb」名稱</h2><p id="3e6cca07-25fd-805f-ad0c-c877e8e56d96" class="" dir="auto">目前沒有找到設計師明確說明「Cherry Bomb」名稱由來的資料，因此不能直接將名稱解釋當成官方設計理念。</p><p id="3e6cca07-25fd-80e3-aede-ef1548e93174" class="" dir="auto">不過從視覺上可以將名稱理解為：</p><p id="3e6cca07-25fd-80ef-9e06-c8361e433034" class="" dir="auto"><strong>Cherry</strong></p><p id="3e6cca07-25fd-8070-95ef-d48d790c0601" class="" dir="auto">→ 甜美、小巧、可愛、鮮豔</p><p id="3e6cca07-25fd-803d-bfd0-fe8f2a7ea6c4" class="" dir="auto"><strong>Bomb</strong></p><p id="3e6cca07-25fd-8040-969d-e85a904de9a7" class="" dir="auto">→ 爆發、力量、衝擊</p><p id="3e6cca07-25fd-80f0-a898-f87b3fb32f59" class="" dir="auto">因此「Cherry Bomb」與「Cute with a kick」之間具有相當有趣的呼應。</p><blockquote id="3e6cca07-25fd-80ef-bc1d-e460a8cae26f" class="" dir="auto">此部分屬於視覺與語意上的設計分析，而非官方公布的命名由來。</blockquote><hr id="3e6cca07-25fd-807e-99c0-d271759ffe6b" dir="auto"/><h1 id="3e6cca07-25fd-8073-92ef-c07dcbf0e0fa" class="" dir="auto">04｜Cherry Bomb One × 果凍效果</h1><p id="3e6cca07-25fd-800a-ae5b-c8036e7bc6c0" class="" dir="auto">Cherry Bomb One 本身並不是「果凍字體」。</p><p id="3e6cca07-25fd-80b8-a359-ebb873cb2554" class="" dir="auto">字體主要負責的是<strong>文字的形狀</strong>，例如：</p><blockquote id="3e6cca07-25fd-80fb-b209-e4358c012b2f" class="" dir="auto">粗、胖、圓、柔軟、膨脹。</blockquote><p id="3e6cca07-25fd-80f5-b7b6-e1da88475f70" class="" dir="auto">真正的果凍感則需要透過後製加入：</p><ul id="3e6cca07-25fd-8064-8127-f466207fa7a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漸層</li></ul><ul id="3e6cca07-25fd-80bb-bfcb-d6c9a48a7af9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高光</li></ul><ul id="3e6cca07-25fd-8076-bba2-dfa326bbebe4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">陰影</li></ul><ul id="3e6cca07-25fd-800a-97b4-f03546983bd6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">半透明</li></ul><ul id="3e6cca07-25fd-80bc-b2de-d7fb081dc05b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">折射</li></ul><ul id="3e6cca07-25fd-809a-b54d-cb3502c02c8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">立體厚度</li></ul><p id="3e6cca07-25fd-80e4-af0b-efcf0e00a07d" class="" dir="auto">因此可以理解成：</p><blockquote id="3e6cca07-25fd-8041-a469-dfb533b11095" class="" dir="auto"><strong>Cherry Bomb One → 軟糖／果凍的形狀</strong><p id="3e6cca07-25fd-80e8-9e11-d5b20a3b3942" class="" dir="auto"><strong>後製材質 → 軟糖／果凍的質感</strong></p></blockquote><p id="3e6cca07-25fd-8095-9f37-cc010536a552" class="" dir="auto">如果希望文字真的能夠透明，並隨著底下背景改變顏色甚至產生折射，就不是單純下載字體可以完成，而需要進一步進行材質與視覺效果處理。</p><hr id="3e6cca07-25fd-8086-ad16-c0262652a01c" dir="auto"/><h1 id="3e6cca07-25fd-80a3-b85f-f9af680132c1" class="" dir="auto">05｜糖果色 × Cherry Bomb One 的搭配</h1><p id="3e6cca07-25fd-8004-a40a-fe9cc23bdf95" class="" dir="auto">Cherry Bomb One 本身的視覺份量已經非常大，因此搭配糖果色時，需要避免讓所有元素同時成為主角。</p><p id="3e6cca07-25fd-8030-88ca-cf4c77a8036c" class="" dir="auto">設計上可以建立：</p><blockquote id="3e6cca07-25fd-80e9-a31a-d776a67f0aba" class="" dir="auto"><strong>主角＋輔助元素＋留白</strong></blockquote><p id="3e6cca07-25fd-8057-9828-feb14a5a20a6" class="" dir="auto">例如：</p><p id="3e6cca07-25fd-80a3-aa9f-c0594fac9a07" class="" dir="auto"><strong>主標題</strong></p><p id="3e6cca07-25fd-80cf-aea2-ebc605a17672" class="" dir="auto">→ Cherry Bomb One＋糖果色＋少量高光</p><p id="3e6cca07-25fd-8075-9d34-f3e2b9ea8700" class="" dir="auto"><strong>圖像</strong></p><p id="3e6cca07-25fd-8050-90c4-f4bcfa4d4b6f" class="" dir="auto">→ 使用較穩定、單純的顏色</p><p id="3e6cca07-25fd-8035-bd12-cf3eab8aed2f" class="" dir="auto"><strong>背景</strong></p><p id="3e6cca07-25fd-80fa-867d-cd2934aef70f" class="" dir="auto">→ 米白色／奶油白</p><p id="3e6cca07-25fd-8076-a6b8-ee5a61fa4551" class="" dir="auto"><strong>其他資訊文字</strong></p><p id="3e6cca07-25fd-8061-b7f6-c0bc8d2f8162" class="" dir="auto">→ 使用較簡單的 Sans Serif</p><p id="3e6cca07-25fd-8076-a09f-c9020a485684" class="" dir="auto">這樣糖果色會成為視覺焦點，而不是讓整個畫面充滿大量互相競爭的顏色。</p><hr id="3e6cca07-25fd-809a-acad-cd71b1a34c74" dir="auto"/><h1 id="3e6cca07-25fd-806e-8407-d97a8307ac8e" class="" dir="auto">06｜圖像與文字會不會互相搶焦點？</h1><p id="3e6cca07-25fd-8027-95ed-d309e698c7c9" class="" dir="auto">在討論設計時，發現 Cherry Bomb One 本身已經具有非常強的「圖像性」。</p><p id="3e6cca07-25fd-807d-adaa-d662e93902b0" class="" dir="auto">因此，如果同時加入：</p><ul id="3e6cca07-25fd-803b-bcc6-e001297a54ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大型 Cherry Bomb One</li></ul><ul id="3e6cca07-25fd-8060-9427-fe345ce13577" class="bulleted-list" dir="auto"><li style="list-style-type:disc">糖果色</li></ul><ul id="3e6cca07-25fd-8097-9bb3-c3a49babbeb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">果凍效果</li></ul><ul id="3e6cca07-25fd-80d2-85a9-c282417aadf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">複雜插圖</li></ul><ul id="3e6cca07-25fd-807f-be53-e618dbd9ddef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量裝飾</li></ul><p id="3e6cca07-25fd-800e-9d39-d40e19c3e801" class="" dir="auto">畫面容易失去視覺層級。</p><p id="3e6cca07-25fd-807b-b785-db3dd526a753" class="" dir="auto">因此設計的重點不是「所有元素都要有糖果感」，而是：</p><blockquote id="3e6cca07-25fd-8034-97e6-de70885f4a9d" class="" dir="auto"><strong>讓其中一個元素負責建立糖果色印象。</strong></blockquote><p id="3e6cca07-25fd-8052-a89c-f5f5209288b3" class="" dir="auto">例如使用臘腸狗作為圖像時，可以讓：</p><p id="3e6cca07-25fd-809f-8f31-ece79a18709a" class="" dir="auto"><strong>臘腸狗</strong></p><p id="3e6cca07-25fd-8080-b72a-f5b711fb4907" class="" dir="auto">→ 黑色／深咖啡色＋紅色領巾</p><p id="3e6cca07-25fd-8074-b183-ce1eb63c2991" class="" dir="auto"><strong>DOOOOOOG</strong></p><p id="3e6cca07-25fd-804b-96ad-d7a42699d0a9" class="" dir="auto">→ 糖果色 Cherry Bomb One</p><p id="3e6cca07-25fd-8037-994c-e627e5bf1ca4" class="" dir="auto"><strong>背景</strong></p><p id="3e6cca07-25fd-808e-acbe-cd6e4c8e2556" class="" dir="auto">→ 米白色</p><p id="3e6cca07-25fd-8070-b09b-f5472406935c" class="" dir="auto">這樣即使只有文字使用糖果色，因為 Cherry Bomb One 字體粗厚、面積大，仍然可以讓整張作品具有明顯的糖果色印象。</p><hr id="3e6cca07-25fd-8097-a241-e6520836dd58" dir="auto"/><h1 id="3e6cca07-25fd-8077-83ac-c3ce0a88fde9" class="" dir="auto">07｜設計概念：DOOOOOOG</h1><p id="3e6cca07-25fd-80e6-9708-fb5ed1f2859d" class="" dir="auto">在實際設計討論中，以臘腸狗作為主要圖像，並使用：</p><blockquote id="3e6cca07-25fd-808b-ac9d-f343ecabf58a" class="" dir="auto"><strong>DOOOOOOG</strong></blockquote><p id="3e6cca07-25fd-806f-953d-dd6ac7c41cb7" class="" dir="auto">作為主要文字。</p><p id="3e6cca07-25fd-8053-b074-c72b93807255" class="" dir="auto">這個組合的關係來自兩者共同具有的「長」。</p><p id="3e6cca07-25fd-804b-a69e-d4eb53f938c6" class="" dir="auto"><strong>臘腸狗</strong></p><p id="3e6cca07-25fd-80e6-afbd-e6036147404a" class="" dir="auto">→ 身體很長</p><p id="3e6cca07-25fd-80fc-b372-ca1cc25e433d" class="" dir="auto"><strong>DOOOOOOG</strong></p><p id="3e6cca07-25fd-80b3-8523-cb71a72524a0" class="" dir="auto">→ 透過連續的 O 將文字橫向拉長</p><p id="3e6cca07-25fd-8011-a290-c2c67d244ede" class="" dir="auto">因此圖像與文字不是單純地上下擺放，而是可以透過「長條比例」互相呼應。</p><h3 id="3e6cca07-25fd-80a7-8d71-eaf06cf809a1" class="" dir="auto">視覺設定</h3><p id="3e6cca07-25fd-80fb-8180-c8b48bde049b" class="" dir="auto"><strong>圖像</strong></p><ul id="3e6cca07-25fd-80cb-8ecf-c877d33f1452" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色／深咖啡色臘腸狗</li></ul><ul id="3e6cca07-25fd-8083-b602-d5692d56d82e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留毛色與身體細節</li></ul><ul id="3e6cca07-25fd-80a0-be7a-eac13aa07be1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用紅色領巾作為小面積重點色</li></ul><p id="3e6cca07-25fd-800d-8c3c-dcfeedde2a55" class="" dir="auto"><strong>文字</strong></p><ul id="3e6cca07-25fd-8079-a7ee-e9894adfb471" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用 Cherry Bomb One 的原始字形</li></ul><ul id="3e6cca07-25fd-802f-9d48-ff7179e09bab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不改變原本字體結構</li></ul><ul id="3e6cca07-25fd-808e-9c84-dbdc72d77b34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DOOOOOOG 橫向排列</li></ul><ul id="3e6cca07-25fd-802f-98db-e341439e8761" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用粉紅、橘、黃、綠、藍、紫等糖果色</li></ul><ul id="3e6cca07-25fd-8049-ab02-d3b9385f4e64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以加入高光、陰影與少量立體效果</li></ul><ul id="3e6cca07-25fd-806e-a39b-ffbfd319c32b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">材質效果不能改變到看不出原本 Cherry Bomb One 的字形</li></ul><p id="3e6cca07-25fd-803b-869d-f57dc706661c" class="" dir="auto"><strong>背景</strong></p><ul id="3e6cca07-25fd-80c1-9fa5-cd1ef3da5acc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白色／奶油白</li></ul><ul id="3e6cca07-25fd-8024-8c9c-d238486b98d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留較大的乾淨空間</li></ul><ul id="3e6cca07-25fd-80db-bc58-e7acaff5684d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免加入大量糖果圖案</li></ul><h3 id="3e6cca07-25fd-800b-9d8b-f088d39dfbee" class="" dir="auto">核心概念</h3><blockquote id="3e6cca07-25fd-803d-a5c2-fea2573fb8e0" class="" dir="auto"><strong>狗是角色，文字是色彩主角。</strong></blockquote><p id="3e6cca07-25fd-80c2-bf7a-d0d8ca5ee210" class="" dir="auto">臘腸狗本身不需要被畫成糖果色。</p><p id="3e6cca07-25fd-80d0-a618-e2132b962c5c" class="" dir="auto">相反地，深色的狗可以與彩色文字形成對比，使糖果色更加突出。</p><p id="3e6cca07-25fd-80d6-a22b-f56197fbe71f" class="" dir="auto">紅色領巾則可以與文字中的紅色／粉紅色形成小面積的色彩呼應，讓圖像與文字產生連結。</p><hr id="3e6cca07-25fd-806d-8ff0-c827ffb74a95" dir="auto"/><h1 id="3e6cca07-25fd-807d-8409-d1c782f2883c" class="" dir="auto">08｜筆記本封面設計</h1><p id="3e6cca07-25fd-8049-bb0b-e0e9bc2155df" class="" dir="auto">最後將上述概念應用於 A5 筆記本封面。</p><figure id="3e6cca07-25fd-80b0-b51b-d16c7dadcc09" class="image" data-notion-image="images/candy-dog-notebook.png" dir="ltr"><a href="images/candy-dog-notebook.png"><img style="width:691.9921875px" src="images/candy-dog-notebook.png"/></a></figure><p id="3e6cca07-25fd-803d-881f-cc4f98453c0a" class="" dir="auto">設計採用：</p><h3 id="3e6cca07-25fd-80a1-8538-e63160a02bed" class="" dir="auto">設計原則</h3><ul id="3e6cca07-25fd-801b-80b1-d6a346c098c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A5 尺寸比例</li></ul><ul id="3e6cca07-25fd-8032-b0f9-ea51c9cf03ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中間保留裝訂／裁切空間</li></ul><ul id="3e6cca07-25fd-80d3-aa36-c9a7aba7794d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">外框保留安全留白</li></ul><ul id="3e6cca07-25fd-8023-a916-d87498817b5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體背景以米白色為主</li></ul><ul id="3e6cca07-25fd-80f2-92d6-c240cd80956b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用複雜照片背景</li></ul><ul id="3e6cca07-25fd-809b-b60d-f88abcb6a527" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臘腸狗與 DOOOOOOG 作為主要視覺</li></ul><ul id="3e6cca07-25fd-802e-9e02-fb283b27a38e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DOOOOOOG 使用 Cherry Bomb One 原本字形</li></ul><ul id="3e6cca07-25fd-80c7-ae9d-c1ed9d650925" class="bulleted-list" dir="auto"><li style="list-style-type:disc">糖果色主要集中在文字</li></ul><ul id="3e6cca07-25fd-80bd-94f5-c7d3620333cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高光與陰影只作為材質輔助</li></ul><ul id="3e6cca07-25fd-8067-a1c9-f111730e3f3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">減少不必要的小圖案與裝飾</li></ul><p id="3e6cca07-25fd-801e-92fc-ea9c79f1f38f" class="" dir="auto">希望整體呈現：</p><blockquote id="3e6cca07-25fd-8093-ab10-c570441da3ff" class="" dir="auto"><strong>可愛、活潑、明亮，但不過度幼兒化。</strong></blockquote><hr id="3e6cca07-25fd-8069-9f21-c397f5212b78" dir="auto"/><h1 id="3e6cca07-25fd-8000-9a22-def5dd40c6f2" class="" dir="auto">09｜對話重點節錄</h1><h3 id="3e6cca07-25fd-805a-9493-eb2b610139ef" class="" dir="auto">① 糖果色不是固定色票</h3><blockquote id="3e6cca07-25fd-80f9-82a9-f1429f0c0e6c" class="" dir="auto">糖果色比較接近一種「意象型配色」，不像莫蘭迪色可以單純用低彩度定義，也不像馬卡龍色主要透過高明度與加白感形成。</blockquote><hr id="3e6cca07-25fd-801a-bfc9-e599db8c8662" dir="auto"/><h3 id="3e6cca07-25fd-8027-9a16-e014db1db3f1" class="" dir="auto">② 糖果感不只來自顏色</h3><blockquote id="3e6cca07-25fd-802a-831f-ca94b8f26366" class="" dir="auto">糖果的視覺印象也來自透明、半透明、高光、圓潤與柔軟等材質，因此可以從「色彩 × 形狀 × 材質」三個方向建立糖果感。</blockquote><hr id="3e6cca07-25fd-8043-9306-d40729e400da" dir="auto"/><h3 id="3e6cca07-25fd-80ff-9ae2-ce7180ede958" class="" dir="auto">③ 字體與果凍材質是兩件事</h3><blockquote id="3e6cca07-25fd-8061-adb8-e9792a0df875" class="" dir="auto">Cherry Bomb One 負責提供胖、圓、膨脹的字形；透明、高光、折射與陰影則屬於後期材質處理。</blockquote><hr id="3e6cca07-25fd-80b9-b7a1-c1065ba6156f" dir="auto"/><h3 id="3e6cca07-25fd-8023-807a-f9cd6ccb06f6" class="" dir="auto">④ 圖案與文字不應同時搶焦點</h3><blockquote id="3e6cca07-25fd-8071-a989-fb57f124faf8" class="" dir="auto">Cherry Bomb One 本身已經具有很強的圖像性，因此如果再加入複雜插圖、糖果色與大量裝飾，很容易讓畫面失去主次。</blockquote><hr id="3e6cca07-25fd-808c-a073-e5fc5ac678ad" dir="auto"/><h3 id="3e6cca07-25fd-8092-ad63-e5d310a62c82" class="" dir="auto">⑤ 不需要讓所有元素都是糖果色</h3><blockquote id="3e6cca07-25fd-80f6-889e-c9a4f8ffe9ed" class="" dir="auto">「使用糖果色」不代表畫面中的所有東西都必須是糖果色。只要主要文字具有足夠大的視覺面積，便可以主導整張作品的色彩印象。</blockquote><hr id="3e6cca07-25fd-8007-b460-d2f9c7caf32a" dir="auto"/><h3 id="3e6cca07-25fd-80ac-87d2-d932ae467822" class="" dir="auto">⑥ 最後的設計關係</h3><blockquote id="3e6cca07-25fd-80fc-a089-e6750eeed719" class="" dir="auto"><strong>臘腸狗提供「長」DOOOOOOG 呼應「長」Cherry Bomb One 提供「圓胖」糖果色提供「甜、活潑」</strong></blockquote><p id="3e6cca07-25fd-804b-ba40-fedc4c1b7c22" class="" dir="auto">每個元素都有自己的功能，而不是所有元素都在重複表達「可愛」。</p><hr id="3e6cca07-25fd-8024-bc39-ec7d533c5375" dir="auto"/><h1 id="3e6cca07-25fd-8033-830f-e2649e5cdc4c" class="" dir="auto">10｜AI 對話分享連結</h1><blockquote id="3e6cca07-25fd-8037-aed8-ec6f194d4268" class="" dir="auto">🔗 <strong>AI 對話分享連結：</strong></blockquote><p id="3e6cca07-25fd-8065-901b-c79244605d75" class="" dir="auto"><a href="https://chatgpt.com/share/6ab5ed27-81e8-83ee-884d-ebff7bbd477c">https://chatgpt.com/share/6ab5ed27-81e8-83ee-884d-ebff7bbd477c</a></p><hr id="3e6cca07-25fd-8047-95b4-fefe299b5f09" dir="auto"/><h1 id="3e6cca07-25fd-8080-bec4-ca0d44d7fa85" class="" dir="auto">11｜對話重點圖卡</h1><blockquote id="3e6cca07-25fd-8060-8444-d1958f081940" class="" dir="auto">🖼️ <strong>AI 對話重點圖卡</strong></blockquote><figure id="3e6cca07-25fd-8090-92a8-c82a7ccea33b" class="image" data-notion-image="images/candy-design-infographic.png" dir="ltr"><a href="images/candy-design-infographic.png"><img style="width:691.9921875px" src="images/candy-design-infographic.png"/></a></figure><hr id="3e6cca07-25fd-8034-896a-fc3eafb2be80" dir="auto"/><h1 id="3e6cca07-25fd-80cb-a896-fc4b57f64000" class="" dir="auto">12｜心得</h1><blockquote id="3e6cca07-25fd-8077-8e43-ccdc2ed7a1e1" class="" dir="auto">✏️ <strong>設計研究心得</strong></blockquote><p id="3e6cca07-25fd-80a2-83ee-f797327de111" class="" dir="auto">一開始我對糖果色的理解其實很單純，只覺得它就是粉紅、黃色、藍色這類比較鮮豔、可愛的顏色，甚至會把它和馬卡龍色混在一起。但在這次討論後，我才發現糖果色不像莫蘭迪色或馬卡龍色一樣，可以單純透過降低彩度、提高明度來定義，它更像是一種從糖果產生的視覺聯想。除了粉嫩的顏色之外，高彩度、透明、高光、果凍感等元素，其實也都可以讓人聯想到糖果。</p><p id="3e6cca07-25fd-8038-9af9-d5d32c6b39f8" class="" dir="auto">我原本也以為，只要選一個圓潤可愛的字體，再套上糖果色，就可以直接做出想要的效果。但研究 Cherry Bomb One 後，我開始注意到「字形」和「材質」其實是兩件不同的事情。Cherry Bomb One 本身粗厚、圓潤又有膨脹感，很適合讓人聯想到軟糖或果凍，但真正讓文字產生果凍感的，其實是後續加入的高光、陰影、漸層與透明效果。這也讓我發現，選擇字體時不只是看它好不好看，而是可以思考字體本身的形狀能不能和整體設計概念產生關係。</p><p id="3e6cca07-25fd-8081-a1d2-cd39c2491dce" class="" dir="auto">在實際設計 DOOOOOOG 時，我一開始也會想，是不是臘腸狗、文字和其他元素都要使用糖果色，才能讓主題足夠明顯。但這樣反而容易讓每個元素都在搶視覺焦點。最後決定保留臘腸狗原本較深的毛色，只用紅色領巾作為點綴，再讓 DOOOOOOG 的文字負責呈現主要的糖果色。深色的狗和鮮豔的文字形成對比後，反而更能凸顯糖果色，也讓整體不會因為太多粉嫩元素而顯得過度幼兒化。</p><p id="3e6cca07-25fd-8051-98be-f5757ed016d3" class="" dir="auto">我自己最喜歡的是臘腸狗和 DOOOOOOG 之間「長」的呼應。臘腸狗本身的身體很長，而把 DOG 中間的 O 不斷延伸，也能讓文字變成一個長條形的視覺元素。這讓我發現，圖像和文字之間的關係不一定只能靠顏色或風格一致，也可以從形狀、比例或特徵找到共同點。這次的討論也讓我重新理解，設計不是把所有喜歡的元素全部加進去，而是思考每個元素分別負責什麼，再透過取捨讓它們共同完成同一個概念。</p><p id="3e6cca07-25fd-80d2-997f-d082f36621cf" class="" dir="auto">另外，這次使用 AI 討論的過程也和我過去查資料或看設計案例的學習方式很不一樣。自己搜尋資料時，我通常是先找到別人已經整理好的知識或案例，再從中挑選需要的內容；但和 AI 討論時，我可以直接從自己的疑問出發，例如「糖果色到底怎麼定義」、「狗一定也要使用糖果色嗎？」或「文字和圖像會不會互相搶焦點」，再根據回答繼續追問。很多問題其實也是在一問一答的過程中才慢慢出現的，因此最後得到的不只是答案，而是逐步釐清自己為什麼要這樣設計。</p><p id="3e6cca07-25fd-803f-a3eb-fec8b455809d" class="" dir="auto">不過我也發現 AI 比較適合作為討論與整理想法的工具，而不能完全取代其他學習方式。例如字體的官方設計理念、設計師的原意等資訊，仍然需要另外確認資料來源；實際的視覺效果也必須透過觀察案例和自己動手設計才能判斷。對我來說，AI 最大的不同不是直接幫我完成設計，而是可以快速回應我的想法，讓原本比較模糊的直覺透過不斷提問、比較與修改，逐漸變成有理由、有脈絡的設計選擇。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業7-A+ 文化資產創意獎研究</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="416cca07-25fd-80ef-8001-e06479e20802" class="page sans"><header><h1 class="page-title" dir="auto">作業7-A+ 文化資產創意獎研究</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>核取方塊</th><td><input type="checkbox" class="checkbox checkbox-off" disabled=""/></td></tr></tbody></table></header><div class="page-body"><h1 id="416cca07-25fd-8075-ad07-f5c5034f2883" class="" dir="auto">從傳統農具到親子共學：以「一粒米的旅程」為核心的文化創意包裝設計</h1><h2 id="416cca07-25fd-80c3-9acc-c6b6889eeda1" class="" dir="auto">1｜參賽動機與競賽介紹</h2><h3 id="416cca07-25fd-80d6-852b-cc75682f47d9" class="" dir="auto">競賽基本資料</h3><ul id="416cca07-25fd-8079-affd-ffb9d0016770" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>競賽名稱：</strong> A+ 文化資產創意獎</li></ul><ul id="416cca07-25fd-8071-80de-c86fbee8202e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>預計參賽類別：</strong> 視覺傳達設計類（實際組別及資格依當屆簡章確認）</li></ul><ul id="416cca07-25fd-8041-846a-e1fe5595779e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計方向：</strong> 文化資產 × 包裝設計 × 食農教育 × 親子互動</li></ul><ul id="416cca07-25fd-800c-a594-d77aef8e5761" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品暫定名稱：</strong> 《一粒米的旅程》</li></ul><ul id="416cca07-25fd-8025-851d-c93998d319ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>核心概念：</strong> 透過可實際操作的迷你傳統農具，讓使用者體驗稻米從稻穀到餐桌的過程，同時認識稻草與竹編工藝在傳統生活中的應用。</li></ul><h3 id="416cca07-25fd-80bf-bbad-c3f8c8a7f532" class="" dir="auto">為什麼想參加這項設計獎？</h3><p id="416cca07-25fd-805b-b3bf-d39ee20b1d5d" class="" dir="auto">A+ 文化資產創意獎鼓勵以設計重新詮釋文化資產，讓傳統文化透過當代創意與生活產生連結。</p><p id="416cca07-25fd-809c-a6c0-f1d1fb676145" class="" dir="auto">在選擇設計競賽時，我希望作品不只是具有視覺美感，也能承載文化意義，並且真正融入使用者的生活。因此，我選擇以傳統農業文化為切入點，嘗試將稻米、農具與植物纖維工藝結合成具有互動性的包裝設計。</p><p id="416cca07-25fd-80c9-920b-c93b1aa0d853" class="" dir="auto">稻米是臺灣日常生活中常見的食物，但多數人接觸到的已經是加工完成的白米，較少有機會了解稻穀如何經過處理，最終成為餐桌上的米飯。</p><p id="416cca07-25fd-807a-8615-e8dad143a46b" class="" dir="auto">我希望透過設計，將這些逐漸遠離現代生活的傳統知識重新帶回日常，讓使用者不只是觀看文化，而是能親自參與、理解並延續文化。</p><p id="416cca07-25fd-803b-afff-f64a9a341fcb" class="" dir="auto">此外，我也希望避免文化創意商品常見的問題：商品雖然具有文化象徵，卻在體驗結束後失去實際用途，最終成為閒置物品。因此，作品必須兼顧文化體驗、日常實用性與資源利用。</p><blockquote id="416cca07-25fd-800c-adcb-f2c3b9882e37" class="" dir="auto"><strong>文化資產連結待確認：</strong> 正式參賽前，仍須查證作品所引用的竹編、稻草編織或相關傳統工藝，是否符合當屆競賽對文化資產的定義與參賽規範。</blockquote><hr id="416cca07-25fd-80ac-ae83-e744dd5f2de0" dir="auto"/><h2 id="416cca07-25fd-8044-92ef-d06952f8a37d" class="" dir="auto">2｜與 AI 的對話大綱</h2><h3 id="416cca07-25fd-803e-b472-cd3398f74ec9" class="" dir="auto">第一階段：尋找設計方向</h3><p id="416cca07-25fd-8059-8727-f7a2346b4b5a" class="" dir="auto"><strong>討論主題：文化資產如何轉化為現代包裝設計？</strong></p><p id="416cca07-25fd-80c9-9a2c-e87915b3e1c8" class="" dir="auto">最初從臺灣文化資產與傳統工藝出發，思考有哪些文化元素能夠結合日常商品。</p><p id="416cca07-25fd-8049-9a2b-d35ab635e764" class="" dir="auto">討論後逐漸聚焦於「竹編工藝 × 稻米」。</p><p id="416cca07-25fd-808d-a37c-e901cb633473" class="" dir="auto">選擇這個方向的原因是竹編器具與傳統農業生活存在連結，部分竹製農具曾用於穀物盛裝、篩選或風選，具有可轉化為包裝設計的文化與造形元素。</p><p id="416cca07-25fd-807f-8de1-dd30b2b20198" class="" dir="auto"><strong>階段成果：</strong> 確立以稻米為商品、傳統農具為文化核心的設計方向。</p><h3 id="416cca07-25fd-80d0-810e-d9aefc09912c" class="" dir="auto">第二階段：從一般米禮盒轉向互動體驗</h3><p id="416cca07-25fd-80ce-9ced-c1aa9c82a676" class="" dir="auto"><strong>討論主題：如何讓文化不只是包裝上的裝飾？</strong></p><p id="416cca07-25fd-8071-90c2-f0203e218f7e" class="" dir="auto">一開始思考將竹編元素運用在米禮盒上，但發現如果只是印製竹編圖案，消費者可能無法真正理解農具的用途。</p><p id="416cca07-25fd-80a1-b32e-f4bf6ff5b868" class="" dir="auto">因此，提出在禮盒中加入迷你竹篩，讓消費者親手操作。</p><p id="416cca07-25fd-8001-a601-dec9ddb72b4c" class="" dir="auto">後續進一步思考，是否能把稻穀加工的不同步驟整合進禮盒，讓使用者體驗從稻穀到米飯的過程。</p><p id="416cca07-25fd-8044-9224-e28010bc9e26" class="" dir="auto">在討論中，我明確提出不希望使用不能食用的模擬體驗材料，而是希望消費者操作的米最終真的可以煮來吃。</p><p id="416cca07-25fd-8009-9212-efeb3ad9e7a3" class="" dir="auto"><strong>階段成果：</strong> 從靜態的文化包裝轉向可操作、可食用的製米體驗禮盒。</p><h3 id="416cca07-25fd-80cf-9243-de6e60c8c924" class="" dir="auto">第三階段：迷你農具的選擇與實用性</h3><p id="416cca07-25fd-8024-83e3-deff9156a736" class="" dir="auto"><strong>討論主題：如何讓傳統製米流程在小型禮盒中實現？</strong></p><p id="416cca07-25fd-8066-85a5-d61fed2e8b16" class="" dir="auto">討論過的工具包括：</p><ul id="416cca07-25fd-804b-bade-dfae59eeb141" class="bulleted-list" dir="auto"><li style="list-style-type:disc">迷你竹篩：協助篩選或分離材料。</li></ul><ul id="416cca07-25fd-803d-ab28-c45d9b6a78e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">木臼與木杵：嘗試以傳統舂米方式處理稻穀。</li></ul><ul id="416cca07-25fd-8063-b483-d97cd7d79d11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">擀麵棍、球體等：作為滾壓脫殼的替代工具。</li></ul><ul id="416cca07-25fd-8022-bb7c-d5685bfea34b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">家用碗：曾考慮用來取代木臼，以減少配件數量。</li></ul><p id="416cca07-25fd-8005-b079-c27b3e2ab656" class="" dir="auto">經過比較後，考量一般碗不一定適合承受舂米時的反覆敲擊，最終決定保留一組迷你木臼與木杵。</p><p id="416cca07-25fd-8031-ac72-d9234394f7d8" class="" dir="auto">同時，我提出一個重要的設計要求：</p><p id="416cca07-25fd-8057-8784-f6413dadffc8" class="" dir="auto"><strong>體驗結束後，工具仍然必須有日常用途，而不是成為垃圾。</strong></p><p id="416cca07-25fd-8009-b8fc-e79fa06d695c" class="" dir="auto">因此，木臼與木杵除了體驗傳統舂米，也可以在日常生活中用於搗碎芝麻、香料等少量食材。</p><p id="416cca07-25fd-8003-abc0-d2c7eaf64157" class="" dir="auto"><strong>階段成果：</strong> 確立迷你木臼、木杵與竹篩作為主要器具，並強調可重複使用。</p><p id="416cca07-25fd-806e-8920-c8b07bba9105" class="" dir="auto"><strong>技術待驗證：</strong> 迷你木臼是否能有效脫殼、竹篩是否能完成預期的分離，以及加工後的米是否符合食用安全要求，仍需要原型測試。</p><h3 id="416cca07-25fd-80a4-b68f-d2fd51165437" class="" dir="auto">第四階段：外包裝配色與視覺風格</h3><p id="416cca07-25fd-8033-a65a-ed7c99bd4c73" class="" dir="auto"><strong>討論主題：如何讓包裝同時呈現傳統文化與現代設計感？</strong></p><p id="416cca07-25fd-80d6-9b9b-d7557abe31c9" class="" dir="auto">AI 最初提出三種配色方向，經討論後選擇以米白、墨綠、竹黃與木褐作為主要色系。</p><table id="416cca07-25fd-803f-a936-e5ed314bfa83" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416cca07-25fd-80ba-bc14-f7949f5e93cb" dir="ltr"><th id="]@Xv" class="simple-table-header-color simple-table-header">顏色</th><th id="ZtSZ" class="simple-table-header-color simple-table-header">色碼</th><th id="vIy^" class="simple-table-header-color simple-table-header">象徵意義</th></tr></thead><tbody><tr id="416cca07-25fd-8033-8968-e642147e324e" dir="ltr"><td id="]@Xv" class="">米白色</td><td id="ZtSZ" class=""><code>#F4EFE3</code></td><td id="vIy^" class="">米粒、純淨、完成加工的食物</td></tr><tr id="416cca07-25fd-8043-9dee-c6c539cb53e8" dir="ltr"><td id="]@Xv" class="">墨綠色</td><td id="ZtSZ" class=""><code>#354D3A</code></td><td id="vIy^" class="">稻田、稻葉、生長階段</td></tr><tr id="416cca07-25fd-808b-a0ee-eaee85f84c4b" dir="ltr"><td id="]@Xv" class="">竹黃色</td><td id="ZtSZ" class=""><code>#C5A46A</code></td><td id="vIy^" class="">竹編、稻穗、自然材質</td></tr><tr id="416cca07-25fd-8084-b24e-d81c74d56b57" dir="ltr"><td id="]@Xv" class="">木褐色</td><td id="ZtSZ" class=""><code>#76543A</code></td><td id="vIy^" class="">木臼、木杵、傳統農具</td></tr><tr id="416cca07-25fd-8069-aba6-e38b51e73312" dir="ltr"><td id="]@Xv" class="">稻穗金</td><td id="ZtSZ" class=""><code>#B88C45</code></td><td id="vIy^" class="">成熟稻穗、收穫與農業勞動</td></tr></tbody></table><p id="416cca07-25fd-80c8-8168-c89c7abf85d0" class="" dir="auto">在討論中，我進一步質疑墨綠色與稻米之間的關係。</p><p id="416cca07-25fd-80e2-b877-faee9ed96f44" class="" dir="auto">經過分析，決定不只是為了視覺協調而使用顏色，而是讓配色與稻米的生長、收穫及加工過程相呼應。</p><p id="416cca07-25fd-806f-914e-f8f446d012c7" class="" dir="auto"><strong>階段成果：</strong> 建立具有文化象徵與視覺層次的配色系統。</p><h3 id="416cca07-25fd-80d4-b5d7-c7d6f015a919" class="" dir="auto">第五階段：內包裝與文化說明卡</h3><p id="416cca07-25fd-8041-a9de-ffd9c000f1bd" class="" dir="auto"><strong>討論主題：如何讓開盒過程本身成為文化體驗？</strong></p><p id="416cca07-25fd-809f-9d98-cf43083f2e6c" class="" dir="auto">內包裝延續外盒色系，但增加互動與敘事功能。</p><p id="416cca07-25fd-808b-adf1-eeb218613149" class="" dir="auto">主要設計構想包括：</p><ul id="416cca07-25fd-8031-a175-ed8804181e58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用分區內襯固定木臼、木杵與竹篩。</li></ul><ul id="416cca07-25fd-80ed-b8d6-f068c3c2821c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在器具取出後露出的底部印上對應的文化知識。</li></ul><ul id="416cca07-25fd-8015-b9f2-e8913bf51ba3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以竹編交錯結構設計紙封套。</li></ul><ul id="416cca07-25fd-802c-bf5a-d9205d5b2e6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將文化說明卡設計為可展開的摺頁。</li></ul><ul id="416cca07-25fd-8063-994a-f802da9c996e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用米粒造型鏤空呈現稻米加工的轉變。</li></ul><p id="416cca07-25fd-8084-aadf-ee530349eeeb" class="" dir="auto">文化說明卡除了介紹加工流程，也能加入簡單食譜，讓使用者在體驗結束後繼續使用木臼與木杵。</p><p id="416cca07-25fd-80e6-bd65-ffab7cf412bf" class="" dir="auto"><strong>階段成果：</strong> 將包裝從單純的收納容器轉化為具有引導功能的文化媒介。</p><h3 id="416cca07-25fd-80f1-96c2-c2b3c65a7b24" class="" dir="auto">第六階段：發現親子共學的可能性</h3><p id="416cca07-25fd-80cd-a02f-d38ba8011926" class="" dir="auto"><strong>討論主題：這份禮盒適合哪些使用者？</strong></p><p id="416cca07-25fd-8035-a8bc-c201c0a16ff3" class="" dir="auto">觀看第一版設計示意後，我發現如果自己收到這份禮盒，會覺得它很適合親子互動與機會教育。</p><p id="416cca07-25fd-8038-9717-d4af6774175e" class="" dir="auto">因此，作品進一步延伸出食農教育、文化傳承與親子共學的價值。</p><p id="416cca07-25fd-8009-8497-f312fa053b8f" class="" dir="auto">設計不需要刻意變得卡通化，而是可以透過說明卡中的問題引導，讓家長與孩子共同觀察與討論。</p><p id="416cca07-25fd-80d2-b495-f5c9674165e7" class="" dir="auto">例如：</p><ul id="416cca07-25fd-80f3-b228-cb4c14faf1a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">稻穀與平常吃的白米有什麼不同？</li></ul><ul id="416cca07-25fd-8071-aeae-d870033d5676" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼以前的人需要使用木臼與木杵？</li></ul><ul id="416cca07-25fd-80bd-ab8c-dcfc5eab0f3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一小把稻穀可以得到多少米？</li></ul><ul id="416cca07-25fd-8058-a3cd-ebbff5a638ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼我們應該珍惜食物？</li></ul><p id="416cca07-25fd-80ef-ba87-e858f401c410" class="" dir="auto"><strong>階段成果：</strong> 將作品定位延伸為適合家庭共同參與的文化與食農教育禮盒。</p><h3 id="416cca07-25fd-806f-90d7-facd597ac599" class="" dir="auto">第七階段：加入稻草文化與永續理念</h3><p id="416cca07-25fd-8045-8961-caccbdc02932" class="" dir="auto"><strong>討論主題：稻草如何真正融入包裝與內容物？</strong></p><p id="416cca07-25fd-8079-a8b8-eb418a0ba020" class="" dir="auto">我注意到原本的設計雖然包含稻穀與農具，卻缺乏稻草的介紹與設計理念。</p><p id="416cca07-25fd-80a7-9ac0-feea2e7158e9" class="" dir="auto">因此，討論如何讓稻草不只是裝飾，而是實際參與包裝。</p><p id="416cca07-25fd-8022-9377-cb9dd1078baa" class="" dir="auto">最後提出以下設計：</p><ol type="1" id="416cca07-25fd-80bc-9ea7-fadaf060efe7" class="numbered-list" start="1" dir="auto"><li>使用稻草編織束帶固定外盒。</li></ol><ol type="1" id="416cca07-25fd-80f0-98c8-dc20c291501c" class="numbered-list" start="2" dir="auto"><li>以稻草編織墊作為木臼的保護或收納配件。</li></ol><ol type="1" id="416cca07-25fd-8098-9dfd-f94dcba9772c" class="numbered-list" start="3" dir="auto"><li>研究使用含稻草纖維的紙材製作文化說明卡。</li></ol><ol type="1" id="416cca07-25fd-80e7-bc31-e1369420e966" class="numbered-list" start="4" dir="auto"><li>將文化說明卡改為「一株稻子，兩條旅程」的雙主軸。</li></ol><p id="416cca07-25fd-807d-bd28-c4cea4bb21ff" class="" dir="auto">其中，兩條旅程分別為：</p><p id="416cca07-25fd-8009-a894-d0eb9c25cb6d" class="" dir="auto"><strong>稻穀的旅程：</strong> 從稻穀加工到米飯，走向餐桌。</p><p id="416cca07-25fd-809c-a777-cae473cd36aa" class="" dir="auto"><strong>稻草的旅程：</strong> 從田間的稻草到編織器物與農業利用，走進日常生活。</p><p id="416cca07-25fd-807c-94a1-debb14b76c20" class="" dir="auto"><strong>階段成果：</strong> 將原本以製米為主的設計，延伸成介紹整株稻子不同用途的文化禮盒。</p><hr id="416cca07-25fd-8099-9fc2-dae8dc71b8c2" dir="auto"/><h2 id="416cca07-25fd-806c-b2e1-e10b6fa3cb56" class="" dir="auto">3｜重要對話節錄</h2><p id="416cca07-25fd-8056-b8ae-cf262b9dc101" class="" dir="auto">以下保留討論中影響設計方向的關鍵語句，並整理 AI 回應的主要觀點。</p><h3 id="416cca07-25fd-80fd-92a0-f3aee7713a76" class="" dir="auto">對話一：希望文化體驗具有真實用途</h3><p id="416cca07-25fd-805a-a1fd-eba8d3401b36" class="" dir="auto"><strong>我：</strong></p><blockquote id="416cca07-25fd-80c6-be12-dd1f8184cea5" class="" dir="auto">「但我不想要體驗包，我想要直接可以吃的。我是想說把米從篩米之後的流程都整合進去這個作品裡，用迷你的器具。」</blockquote><p id="416cca07-25fd-8095-994e-eae29afc16d7" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="416cca07-25fd-80f8-8c97-c079e3916ff2" class="" dir="auto">設計可以朝實際的稻米加工流程發展，但必須區分稻穀去殼、糙米碾白、篩選與烹煮等不同工序，並確認迷你器具是否真的可以完成操作。</p><p id="416cca07-25fd-803b-a50b-c9ad14debbe2" class="" dir="auto"><strong>設計影響：</strong> 確立「真實可操作」與「可食用」為作品的重要目標。</p><h3 id="416cca07-25fd-80ea-b671-ff25a54ca33b" class="" dir="auto">對話二：不希望工具成為一次性垃圾</h3><p id="416cca07-25fd-80e7-97a9-d8fe729eb2a2" class="" dir="auto"><strong>我：</strong></p><blockquote id="416cca07-25fd-8089-a354-e3e9920b5a4c" class="" dir="auto">「那假如我做迷你木杵組，做完之後可以拿來幹嘛？除了擺飾，我不希望它就變成一個垃圾。」</blockquote><p id="416cca07-25fd-80ff-9525-caf4b8caf567" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="416cca07-25fd-8082-9c97-c24e32b5fa53" class="" dir="auto">木臼與木杵可以延伸為日常料理工具，例如搗碎芝麻、香料與堅果，讓傳統工具在體驗後仍具有使用價值。</p><p id="416cca07-25fd-801a-a849-d591f40e5136" class="" dir="auto"><strong>設計影響：</strong> 將重複使用納入器具設計的重要條件。</p><h3 id="416cca07-25fd-80d8-b5f4-fb2b5bdd94c2" class="" dir="auto">對話三：調整器具數量</h3><p id="416cca07-25fd-80c0-bbfb-d267e196d73c" class="" dir="auto"><strong>我：</strong></p><blockquote id="416cca07-25fd-80aa-b458-e74e7e31daa4" class="" dir="auto">「如果只提供木杵，木臼用碗代替可以嗎？」</blockquote><p id="416cca07-25fd-80ca-b8a2-f34197a375b4" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="416cca07-25fd-80c8-994d-e6e17b3b70ea" class="" dir="auto">一般碗雖然能協助處理部分食材，但未必適合承受舂米時的敲擊，因此需要在減少材料與操作安全之間取得平衡。</p><p id="416cca07-25fd-8024-ade1-d9ac6681f36e" class="" dir="auto"><strong>我：</strong></p><blockquote id="416cca07-25fd-80cc-af58-cf14983f5a40" class="" dir="auto">「那還是保留木臼好了，做一組很小的放進去禮盒內。」</blockquote><p id="416cca07-25fd-8026-b8c7-f2005156e333" class="" dir="auto"><strong>設計影響：</strong> 決定保留迷你木臼與木杵，讓體驗不必依賴額外的家用器具。</p><h3 id="416cca07-25fd-8079-b1e5-ddf2027738ff" class="" dir="auto">對話四：配色必須有文化意義</h3><p id="416cca07-25fd-8057-baef-e80513b6572e" class="" dir="auto"><strong>我：</strong></p><blockquote id="416cca07-25fd-8018-a17f-d791ab27be7e" class="" dir="auto">「為什麼要用墨綠色作為配色呢？它跟稻米的關係是什麼？」</blockquote><p id="416cca07-25fd-802d-b637-c82ab77b5914" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="416cca07-25fd-800b-b558-da9278e0fd8e" class="" dir="auto">墨綠可以象徵稻米生長時的稻葉與稻田，但作品的核心是製米，因此應搭配稻穗金、竹黃與米白，讓顏色對應不同階段。</p><p id="416cca07-25fd-803b-b284-f425af043091" class="" dir="auto"><strong>設計影響：</strong> 配色從美感選擇轉變為文化敘事的一部分。</p><h3 id="416cca07-25fd-8018-ab00-cc0e64b4a8cc" class="" dir="auto">對話五：發現親子共學的定位</h3><p id="416cca07-25fd-800a-8dff-d849791d4237" class="" dir="auto"><strong>我：</strong></p><blockquote id="416cca07-25fd-804c-b736-edc499137468" class="" dir="auto">「要是我拿到這個禮盒，我可能會覺得適合親子互動和機會教育？」</blockquote><p id="416cca07-25fd-80ee-b72d-f67a7de91fa3" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="416cca07-25fd-80f5-8f33-e61e6f5ff445" class="" dir="auto">禮盒可以結合食農教育、文化教育與生活教育，讓孩子透過實際操作理解食物來源及傳統農具的價值。</p><p id="416cca07-25fd-8013-9c2a-e0e457f1896d" class="" dir="auto"><strong>設計影響：</strong> 加入親子互動問題與適合家庭共讀的文化說明內容。</p><h3 id="416cca07-25fd-80f3-a315-f162cddcf549" class="" dir="auto">對話六：補足稻草的文化意義</h3><p id="416cca07-25fd-802a-8acb-fb21a67f7a2a" class="" dir="auto"><strong>我：</strong></p><blockquote id="416cca07-25fd-8017-80e9-e9eb29625c47" class="" dir="auto">「但包裝和內容物好像都沒有稻草的介紹或是理念，你建議增加在哪裡？」</blockquote><p id="416cca07-25fd-8004-b273-fb71add09cb6" class="" dir="auto"><strong>AI 回應重點：</strong></p><p id="416cca07-25fd-80f7-8e82-e06fdb595b69" class="" dir="auto">讓稻草成為包裝束帶、可再利用的編織配件或說明卡材質，並以「一株稻子，兩條旅程」介紹稻穀與稻草的不同用途。</p><p id="416cca07-25fd-806d-b07f-e38bc0024924" class="" dir="auto"><strong>設計影響：</strong> 將稻草文化整合進包裝結構、材質與文化敘事。</p><hr id="416cca07-25fd-805e-a94d-d953df6034dd" dir="auto"/><h2 id="416cca07-25fd-8046-868b-d319c2d4fd84" class="" dir="auto">4｜作品設計理念</h2><h3 id="416cca07-25fd-8086-9beb-edd04ebb87f7" class="" dir="auto">作品名稱</h3><p id="416cca07-25fd-8088-9be5-c0b5fdfc39d1" class="" dir="auto"><strong>《一粒米的旅程》</strong></p><p id="416cca07-25fd-80e6-ae00-c430894c1325" class="" dir="auto">副標題：一株稻子，兩條旅程——從田間到餐桌，也走進日常生活。</p><h3 id="416cca07-25fd-80a5-a8bc-c4dfc7605294" class="" dir="auto">核心理念</h3><p id="416cca07-25fd-80ed-95a6-e7b1c43e1146" class="" dir="auto">我們每天都在吃米飯，卻未必了解一粒米是如何來到餐桌上的。</p><p id="416cca07-25fd-8044-b378-fe682582f295" class="" dir="auto">《一粒米的旅程》以臺灣稻作生活與傳統農具為設計靈感，將稻穀、迷你木臼、木杵與竹篩整合進文化體驗禮盒，邀請使用者透過觀察、操作與烹煮，重新認識稻米加工的過程。</p><p id="416cca07-25fd-807d-bd0c-f192134ed112" class="" dir="auto">作品不希望傳統文化只停留在圖像與文字之中，而是讓文化透過親手操作被感受與理解。</p><p id="416cca07-25fd-8018-8ce4-ffe946b2db72" class="" dir="auto">在設計中，木臼與木杵不只是傳統農具的縮小模型，也被賦予日常料理的延伸用途；竹篩則保留傳統植物纖維器物的材質與工藝特色。</p><p id="416cca07-25fd-8021-9081-e38d078d431a" class="" dir="auto">此外，作品進一步將稻草納入包裝，透過稻草編織束帶與文化摺頁，呈現稻穀與稻草各自的利用方式。</p><p id="416cca07-25fd-805c-b45d-dc10c6f0dac4" class="" dir="auto">一株稻子不只帶來食物，也能成為生活中的器物與材料。</p><p id="416cca07-25fd-8060-a00f-d019c6bca307" class="" dir="auto">因此，這份禮盒不只是製米體驗，更是一場關於食物來源、傳統工藝、文化傳承與資源利用的學習旅程。</p><h3 id="416cca07-25fd-80fa-9c4f-edcb74c1a295" class="" dir="auto">設計目標</h3><p id="416cca07-25fd-8016-bd59-c05b806c168a" class="" dir="auto"><strong>目標一｜讓文化可以被實際體驗</strong></p><p id="416cca07-25fd-8090-a01e-d2cc4d0771e3" class="" dir="auto">透過迷你傳統農具，讓使用者從操作中認識稻米加工，而非單純閱讀文化介紹。</p><p id="416cca07-25fd-80a4-80a7-d4160ec8d74e" class="" dir="auto"><strong>目標二｜創造親子共同學習的機會</strong></p><p id="416cca07-25fd-8054-8c6b-c5d9f79c506f" class="" dir="auto">透過操作引導與提問，讓家長與孩子一起觀察、思考與討論，理解米飯背後的加工與勞動。</p><p id="416cca07-25fd-80e4-a21e-fa5498cbf3eb" class="" dir="auto"><strong>目標三｜讓文化器具回到現代生活</strong></p><p id="416cca07-25fd-8018-a69b-c4f0a3b07cb8" class="" dir="auto">讓木臼、木杵等器具在完成體驗後，仍能用於少量食材的日常處理，降低一次性體驗商品被閒置的可能性。</p><p id="416cca07-25fd-8022-87e1-ca3b99968b38" class="" dir="auto"><strong>目標四｜呈現稻米與稻草的多元價值</strong></p><p id="416cca07-25fd-8094-9291-e581e7fb3983" class="" dir="auto">以稻穀與稻草兩條旅程，介紹稻作文化如何同時連結食物與生活器物。</p><p id="416cca07-25fd-805b-8375-ef27111367ae" class="" dir="auto"><strong>目標五｜以現代視覺語言重新詮釋傳統文化</strong></p><p id="416cca07-25fd-8097-84ee-e83b149c085f" class="" dir="auto">結合天然材質、低彩度配色、竹編結構與摺頁設計，讓文化禮盒兼具美感、互動性與實用性。</p><hr id="416cca07-25fd-8071-81ff-ce83530c192e" dir="auto"/><h2 id="416cca07-25fd-80e4-b840-d83a4a50cc52" class="" dir="auto">5｜包裝與內容物設計</h2><h3 id="416cca07-25fd-8085-886f-c26dd04f947d" class="" dir="auto">外包裝設計</h3><p id="416cca07-25fd-8048-8f5d-e2c1485a0f87" class="" dir="auto"><strong>主要配色：</strong> 米白、墨綠、竹黃、木褐與稻穗金。</p><p id="416cca07-25fd-80fb-932b-fb7fe33953a8" class="" dir="auto"><strong>視覺元素：</strong></p><ul id="416cca07-25fd-80e9-bf5e-d7a2128191c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">稻穗插畫與田野景觀。</li></ul><ul id="416cca07-25fd-804f-9709-edfafe4adc22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以竹編交錯形式轉化的幾何線條。</li></ul><ul id="416cca07-25fd-8067-9516-d613f2127c77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有自然纖維質感的紙材。</li></ul><ul id="416cca07-25fd-8022-8a79-e62a106dea28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">稻草編織束帶與可拆卸繩結。</li></ul><ul id="416cca07-25fd-80c3-a153-e36ddfb3993f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡約、具有文化質感的文字排版。</li></ul><p id="416cca07-25fd-8066-a616-fcc1a7eaaf4c" class="" dir="auto"><strong>設計特色：</strong></p><p id="416cca07-25fd-804c-a232-ffa0d0ea7d22" class="" dir="auto">外盒以米白為主，搭配墨綠與稻穗金，呈現自然、沉穩的視覺風格。</p><p id="416cca07-25fd-8011-8233-dbf53ddb41a6" class="" dir="auto">稻草編織束帶取代一般裝飾緞帶，讓消費者在開盒之前就能接觸到稻草工藝。</p><h3 id="416cca07-25fd-80c2-8f9c-d3dc70fbc491" class="" dir="auto">內包裝設計</h3><p id="416cca07-25fd-80ba-b0b6-f3ee6e5e06e2" class="" dir="auto"><strong>主要內容物：</strong></p><table id="416cca07-25fd-8091-811e-f3369f889173" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416cca07-25fd-8091-96b7-e1d5280beb93" dir="ltr"><th id="quZ[" class="simple-table-header-color simple-table-header">內容物</th><th id="Bi}P" class="simple-table-header-color simple-table-header">體驗功能</th><th id="HNAZ" class="simple-table-header-color simple-table-header">後續用途</th></tr></thead><tbody><tr id="416cca07-25fd-80ab-92db-c45c72d70401" dir="ltr"><td id="quZ[" class="">迷你木臼</td><td id="Bi}P" class="">嘗試傳統舂米、稻穀去殼</td><td id="HNAZ" class="">搗芝麻、香料</td></tr><tr id="416cca07-25fd-80f1-8a0a-f28d371d43a8" dir="ltr"><td id="quZ[" class="">迷你木杵</td><td id="Bi}P" class="">搭配木臼操作</td><td id="HNAZ" class="">日常少量食材處理</td></tr><tr id="416cca07-25fd-8004-8e61-df83c0f64904" dir="ltr"><td id="quZ[" class="">迷你竹篩</td><td id="Bi}P" class="">嘗試篩選、分離材料</td><td id="HNAZ" class="">依孔徑與材質作適當的重複使用</td></tr><tr id="416cca07-25fd-80f1-a828-f6c8e66df90b" dir="ltr"><td id="quZ[" class="">食品級稻穀</td><td id="Bi}P" class="">製米體驗材料</td><td id="HNAZ" class="">成功去殼並確認安全後烹煮</td></tr><tr id="416cca07-25fd-808c-8614-f065c09c5433" dir="ltr"><td id="quZ[" class="">文化摺頁</td><td id="Bi}P" class="">說明製米與稻草利用</td><td id="HNAZ" class="">保存、共讀與教學</td></tr><tr id="416cca07-25fd-809d-93cf-d76c56ffeb6e" dir="ltr"><td id="quZ[" class="">稻草編織束帶</td><td id="Bi}P" class="">外盒固定與文化呈現</td><td id="HNAZ" class="">可作為可重複使用的束帶</td></tr><tr id="416cca07-25fd-809c-9fda-d43745d486e7" dir="ltr"><td id="quZ[" class="">稻草編織墊（選配）</td><td id="Bi}P" class="">保護或固定木臼</td><td id="HNAZ" class="">日常置物墊</td></tr></tbody></table><p id="416cca07-25fd-80f7-97cd-e6e570eecd9f" class="" dir="auto"><strong>內包裝巧思：</strong></p><p id="416cca07-25fd-8023-9ceb-d480afc55d2c" class="" dir="auto">使用分區內襯固定不同器具，並在取出器具後露出的區域印上相對應的文化說明，讓開盒順序與學習過程結合。</p><p id="416cca07-25fd-8031-982d-ec07eb183a79" class="" dir="auto">稻穀需以適合食品的方式獨立包裝，避免直接接觸非食品級紙材與包裝內襯。</p><h3 id="416cca07-25fd-8038-b83c-d9292f168967" class="" dir="auto">文化說明卡設計</h3><p id="416cca07-25fd-8033-ae1b-cdb5f15e8fe6" class="" dir="auto"><strong>形式：</strong> 可展開式摺頁。</p><p id="416cca07-25fd-8000-99f1-fb27e6904250" class="" dir="auto"><strong>主題：</strong> 一株稻子，兩條旅程。</p><p id="416cca07-25fd-8093-9964-cb635456fcab" class="" dir="auto"><strong>第一條旅程：稻穀的旅程</strong></p><ol type="1" id="416cca07-25fd-808d-920b-ce4a437573a4" class="numbered-list" start="1" dir="auto"><li>認識稻穀與稻米構造。</li></ol><ol type="1" id="416cca07-25fd-80d9-bfe9-fffbd09a13f6" class="numbered-list" start="2" dir="auto"><li>了解傳統舂米與去殼。</li></ol><ol type="1" id="416cca07-25fd-8066-8953-fefb51dee2ba" class="numbered-list" start="3" dir="auto"><li>認識篩選與分離的原理。</li></ol><ol type="1" id="416cca07-25fd-8021-a746-d9c3e0f7a438" class="numbered-list" start="4" dir="auto"><li>清洗、烹煮，完成米飯。</li></ol><p id="416cca07-25fd-80a1-abd6-e88201cfcdab" class="" dir="auto"><strong>第二條旅程：稻草的旅程</strong></p><ol type="1" id="416cca07-25fd-80dc-8665-dd3b35eb0f7f" class="numbered-list" start="1" dir="auto"><li>認識稻草與稻穀的差異。</li></ol><ol type="1" id="416cca07-25fd-80ce-a85d-ef261162d90b" class="numbered-list" start="2" dir="auto"><li>了解稻草編織與傳統生活器物。</li></ol><ol type="1" id="416cca07-25fd-80a9-813b-e3835901c0c3" class="numbered-list" start="3" dir="auto"><li>認識稻草在農業上的利用。</li></ol><ol type="1" id="416cca07-25fd-800b-ac07-cf107e713cd6" class="numbered-list" start="4" dir="auto"><li>思考材料再利用與資源循環。</li></ol><p id="416cca07-25fd-80b5-8e6b-cd50e7650bcc" class="" dir="auto"><strong>親子互動設計：</strong></p><p id="416cca07-25fd-8057-ac70-fcbb02be8e3a" class="" dir="auto">在摺頁中加入觀察問題，讓家長與孩子共同探索。</p><p id="416cca07-25fd-803d-8157-d21db5b94a0f" class="" dir="auto"><strong>視覺巧思：</strong></p><ul id="416cca07-25fd-8066-82c6-c8bb4f9d7411" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米粒形狀的鏤空設計。</li></ul><ul id="416cca07-25fd-80f4-aa93-e8c722e68676" class="bulleted-list" dir="auto"><li style="list-style-type:disc">竹編交錯結構的紙封套。</li></ul><ul id="416cca07-25fd-80f5-85cf-d2b5f81e6407" class="bulleted-list" dir="auto"><li style="list-style-type:disc">稻草纖維紙的材質應用。</li></ul><ul id="416cca07-25fd-8075-9ab5-e7b77d4a2041" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雙路線的流程插畫。</li></ul><ul id="416cca07-25fd-8003-9d95-cd9ed368ffb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正面介紹文化、背面延伸料理與日常使用方式。</li></ul><hr id="416cca07-25fd-8025-87f8-fdcabac8f838" dir="auto"/><h2 id="416cca07-25fd-8092-97fb-d39d8afd79ea" class="" dir="auto">6｜作品特色與創新性</h2><h3 id="416cca07-25fd-80b2-948d-d755a51138a5" class="" dir="auto">1. 從文化展示轉向文化參與</h3><p id="416cca07-25fd-80d3-acb7-fd0953bbeea6" class="" dir="auto">不只將傳統農具印製在包裝上，而是讓使用者透過實際操作認識工具與工序。</p><h3 id="416cca07-25fd-807c-9711-f68476561bea" class="" dir="auto">. 將包裝轉化為學習媒介</h3><p id="416cca07-25fd-807a-8897-c7ca26300e27" class="" dir="auto">包裝的開啟、器具取出與摺頁展開，都能對應不同的文化知識，讓使用者自然接觸資訊。</p><h3 id="416cca07-25fd-8043-a453-df70272394a0" class="" dir="auto">3. 兼顧文化體驗與日常實用性</h3><p id="416cca07-25fd-809f-959d-d09e6d5b9160" class="" dir="auto">迷你木臼與木杵在體驗後仍能用於日常料理，使文化商品具有持續使用的可能。</p><h3 id="416cca07-25fd-8077-a317-fd2a2cb3d3eb" class="" dir="auto">4. 以親子互動促進文化傳承</h3><p id="416cca07-25fd-80c2-8d43-c4b5fcf2d1ec" class="" dir="auto">透過共同操作與討論，讓文化知識不只由說明卡單向傳遞，也能成為家庭交流的內容。</p><h3 id="416cca07-25fd-801a-bb52-d8b34863d279" class="" dir="auto">5. 從一粒米延伸到整株稻子的價值</h3><p id="416cca07-25fd-8090-8792-e5d9839e60df" class="" dir="auto">透過稻穀與稻草兩條旅程，呈現食物、工藝、生活與資源利用之間的關係。</p><hr id="416cca07-25fd-805e-a8cc-c0031b1624f0" dir="auto"/><h2 id="416cca07-25fd-8072-ae26-c8357fb51279" class="" dir="auto">7｜目前仍待解決的設計問題</h2><p id="416cca07-25fd-80e3-a3a8-ff937c143c5a" class="" dir="auto">作品目前仍處於概念與視覺設計階段，後續需要進行以下驗證：</p><ol type="1" id="416cca07-25fd-80bd-80ba-c27b125b1725" class="numbered-list" start="1" dir="auto"><li><strong>器具可行性：</strong> 迷你木臼與木杵是否能有效完成稻穀脫殼。</li></ol><ol type="1" id="416cca07-25fd-8069-b908-e45cf3c9f4a9" class="numbered-list" start="2" dir="auto"><li><strong>竹篩功能：</strong> 竹篩孔徑是否適合預期的篩選工作；篩分與風選功能需清楚區分。</li></ol><ol type="1" id="416cca07-25fd-8006-9146-c69bca3f9106" class="numbered-list" start="3" dir="auto"><li><strong>食品安全：</strong> 稻穀來源、工具材質、清潔方式及加工後的食用安全。</li></ol><ol type="1" id="416cca07-25fd-8040-88ba-d8b745bc5178" class="numbered-list" start="4" dir="auto"><li><strong>兒童操作安全：</strong> 木杵重量、尺寸與操作方式是否適合在成人陪同下使用。</li></ol><ol type="1" id="416cca07-25fd-80aa-8bd9-ff6741501b54" class="numbered-list" start="5" dir="auto"><li><strong>包裝結構：</strong> 內襯是否能穩定固定木臼、木杵與竹篩。</li></ol><ol type="1" id="416cca07-25fd-80f7-b67d-d17cb45d42d8" class="numbered-list" start="6" dir="auto"><li><strong>稻草材料：</strong> 編織束帶、編織墊及稻草纖維紙的實際製作可行性。</li></ol><ol type="1" id="416cca07-25fd-8043-9f55-e243e871fba6" class="numbered-list" start="7" dir="auto"><li><strong>文化考證：</strong> 查證所引用的傳統農具、稻草利用與竹編工藝的歷史資料及文化資產連結。</li></ol><ol type="1" id="416cca07-25fd-803b-8986-ed7c8d893b15" class="numbered-list" start="8" dir="auto"><li><strong>使用者測試：</strong> 親子是否能理解操作指引，並在合理時間內完成體驗。</li></ol><hr id="416cca07-25fd-805b-b86b-f897fd722f87" dir="auto"/><h2 id="416cca07-25fd-802e-99b3-d8be757e8517" class="" dir="auto">8｜AI 對話連結與設計圖卡</h2><h3 id="416cca07-25fd-809f-9708-c49cbc397745" class="" dir="auto">AI 對話連結</h3><ul id="416cca07-25fd-80b3-82e4-ef3a2ed0ac4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>完整對話連結：</strong><a href="https://chatgpt.com/share/6af5b1b0-b810-83ee-a6c5-7ce2127eca2f">https://chatgpt.com/share/6af5b1b0-b810-83ee-a6c5-7ce2127eca2f</a></li></ul><h3 id="416cca07-25fd-80de-a3c3-c1db8133bd7e" class="" dir="auto">對話重點圖卡</h3><blockquote id="416cca07-25fd-80db-a803-d776a363e357" class="" dir="auto"><figure id="416cca07-25fd-8006-a41f-db72987e98db" class="image" data-notion-image="images/rice-learning-summary.png" dir="ltr"><a href="images/rice-learning-summary.png"><img style="width:645px" src="images/rice-learning-summary.png"/></a></figure></blockquote><hr id="416cca07-25fd-80e0-b18e-e5782cee83fd" dir="auto"/><h2 id="416cca07-25fd-80b8-b484-cffd3ab96e91" class="" dir="auto">9｜作品示意與設計成果</h2><h3 id="416cca07-25fd-80e7-984c-f73e9ae7833d" class="" dir="auto">作品示意一｜外包裝與內容物</h3><p id="416cca07-25fd-8002-b863-f8aeb7c1140b" class="" dir="auto">
+</p><figure id="416cca07-25fd-8088-9798-e975d00a2147" class="image" data-notion-image="images/rice-packaging-gift-box.png" dir="ltr"><a href="images/rice-packaging-gift-box.png"><img style="width:691.9921875px" src="images/rice-packaging-gift-box.png"/></a></figure><h3 id="416cca07-25fd-805a-80a0-f30d6905d67a" class="" dir="auto">作品示意二｜文化摺頁</h3><figure id="416cca07-25fd-80a2-958f-f68415d26146" class="image" data-notion-image="images/rice-cultural-foldout.png" dir="ltr"><a href="images/rice-cultural-foldout.png"><img style="width:692px" src="images/rice-cultural-foldout.png"/></a></figure><hr id="416cca07-25fd-808f-a6d1-e6548c88afb9" dir="auto"/><h2 id="416cca07-25fd-80e3-9c1e-df5f4270684a" class="" dir="auto">10｜設計心得與反思</h2><p id="416cca07-25fd-80b0-a2ff-d5d8486b2d08" class="" dir="auto">這次與 AI 共學的設計過程，讓我體會到設計不只是追求視覺上的美感，更重要的是思考作品能夠傳遞什麼價值，以及使用者能從中獲得什麼體驗。</p><p id="416cca07-25fd-808b-ae62-c5d4861f33d5" class="" dir="auto">一開始，我只是希望找到一個能夠結合臺灣傳統文化與現代生活的設計主題，因此選擇以竹編工藝與稻米包裝作為切入點。但在與 AI 不斷討論的過程中，我逐漸發現，如果只是將竹編圖案印在包裝上，雖然能呈現傳統文化的視覺特色，卻不一定能讓使用者真正理解這些文化背後的意義。因此，我開始思考如何讓消費者不只是觀看，而是能夠親自參與，最終才發展出結合迷你傳統農具的製米體驗禮盒。</p><p id="416cca07-25fd-8051-84f3-fe41f7204a03" class="" dir="auto">在整個討論過程中，我認為最重要的並不是 AI 提出了多少創意，而是我能否進一步思考這些建議是否合理。例如，當 AI 建議加入迷你木臼與木杵時，我首先想到的是，使用者完成體驗後，這些工具是否就會變成沒有用途的擺飾？我不希望為了傳遞永續理念，反而製造更多不必要的物品。因此，我們進一步討論工具的日常用途，讓木臼與木杵未來也能用於處理芝麻、香料等食材。這讓我意識到，設計不能只考慮使用者第一次接觸產品的感受，也應該思考產品在體驗結束後的生命週期。</p><p id="416cca07-25fd-8012-a5ad-fcae8ef366a4" class="" dir="auto">另外，這次設計方向的一個重要轉變，是我在看到 AI 生成的包裝示意圖後，發現這份禮盒其實很適合親子共同使用。原本我只是想透過傳統農具介紹稻米加工，但從使用者的角度重新觀看作品後，我開始想到家長可以陪伴孩子操作工具，並藉此討論米飯的來源、農業勞動與珍惜食物的重要性。這個發現讓作品從單純的文化創意商品，進一步延伸成具有食農教育意義的親子共學禮盒，也讓我體會到設計定位並不一定要在最初就完全確立，而是可以透過反覆討論與觀察逐漸發展。</p><p id="416cca07-25fd-8064-8748-fb001606c4e1" class="" dir="auto">在視覺設計方面，我也學習到配色不應該只是為了好看。例如，當 AI 建議使用墨綠色時，我曾質疑這個顏色與稻米之間有什麼關聯。經過討論後，我才逐漸建立起以稻葉、成熟稻穗、竹編與白米對應不同顏色的概念。後來，我也注意到作品雖然介紹了稻穀與傳統農具，卻忽略了稻草的文化價值，因此進一步將稻草編織融入包裝結構，並發展出「一株稻子，兩條旅程」的敘事方式。這些調整讓我發現，好的設計不只是增加元素，而是讓每個元素都有存在的理由，並且能夠共同支持作品的核心理念。</p><p id="416cca07-25fd-803e-9fbe-d5365f1595fb" class="" dir="auto">不過，我也發現 AI 雖然能快速協助我發想概念與生成視覺示意，卻不代表這些設計都能直接實際製作。例如，迷你木臼是否真的能有效去除稻殼、竹篩能否完成預期的篩選功能，以及加工後的稻米是否適合食用，都還需要透過實際測試才能確認。這提醒我，AI 可以協助縮短前期發想與視覺探索的時間，但無法取代設計者對材料、功能、安全性與文化資料的查證。</p><p id="416cca07-25fd-806f-beb4-fe690c49896e" class="" dir="auto">回顧這次共學經驗，我認為 AI 最有價值的地方，是能夠讓我快速看見不同的設計可能性，再透過持續提問、質疑與修正，逐漸找到自己真正想要的方向。從最初的竹編米禮盒，到後來結合製米體驗、親子共學與稻草文化的完整概念，作品的每一次轉變，都來自於我對原有方案提出新的問題。</p><p id="416cca07-25fd-80dc-b78a-d2c0e1928329" class="" dir="auto">這次經驗也讓我更加確定，<strong>設計不應該只是將傳統文化包裝得更漂亮，而是要思考如何讓文化重新與現代人的生活產生關係。</strong> 我希望《一粒米的旅程》最終不只是一份具有文化特色的禮盒，更能讓使用者在親手操作的過程中，理解一碗米飯背後的知識與勞動，並讓傳統文化以新的形式延續下去。</p><hr id="416cca07-25fd-8032-aaf9-f35a8053ad6d" dir="auto"/><h2 id="416cca07-25fd-8014-b322-dd299abeb421" class="" dir="auto">11｜設計概念總結</h2><p id="416cca07-25fd-8076-8da2-ecc72241b49a" class="" dir="auto"><strong>《一粒米的旅程》不只是一份米禮盒，而是一場從田間延伸到餐桌與日常生活的文化體驗。</strong></p><p id="416cca07-25fd-80da-9778-d038a5969a88" class="" dir="auto">透過迷你傳統農具、互動式包裝與雙路線文化摺頁，讓使用者親手認識稻米加工，理解稻草的多元利用，並在親子共同操作的過程中，重新建立人與土地、食物及傳統文化之間的連結。</p><p id="416cca07-25fd-80b1-b81f-d544c61eed42" class="" dir="auto">作品希望傳達的是：</p><p id="416cca07-25fd-8005-a287-f47abfdb0b8d" class="" dir="auto"><strong>「讓文化不只是被看見，而是被使用、被理解，並在日常生活中繼續延續。」</strong></p><hr id="416cca07-25fd-800d-8cf9-ff38dc364db1" dir="auto"/><p id="416cca07-25fd-80a6-ac2f-d672f827cec3" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

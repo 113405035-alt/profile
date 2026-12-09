@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業5-Canva 視覺設計實作｜從配色、字體到版面構圖</title><meta name="data-notion-page-icon" content="✏️"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%E2%9C%8F%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="408cca07-25fd-8096-b043-c5544f428b72" class="page sans" data-notion-page-icon="✏️"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="✏️"></span></div><h1 class="page-title" dir="auto">作業5-Canva 視覺設計實作｜從配色、字體到版面構圖</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Tags</th><td></td></tr></tbody></table></header><div class="page-body"><h2 id="408cca07-25fd-8060-a87f-ffed654d3663" class="" dir="auto">01｜學習動機與目標</h2><p id="408cca07-25fd-806b-99a1-ccef2fa84826" class="" dir="auto">這次嘗試使用 Canva 從空白畫布開始設計，希望將先前學習的配色理論、字體選擇、視覺階層及案例分析等知識，實際應用到作品中。</p><p id="408cca07-25fd-80ee-9196-d1ac484746c1" class="" dir="auto">本次實作包含兩件作品：</p><ol type="1" id="408cca07-25fd-8010-abd9-f27d58f3070a" class="numbered-list" start="1" dir="auto"><li><strong>Summer Bloom｜夏日花園主題海報</strong></li></ol><ol type="1" id="408cca07-25fd-802d-8f98-c60ef05d415d" class="numbered-list" start="2" dir="auto"><li><strong>Dessert Time｜甜點生活紀錄限時動態</strong></li></ol><hr id="408cca07-25fd-802a-9efc-c139df27070d" dir="auto"/><h2 id="408cca07-25fd-8080-b2ad-ebf80f52f8c4" class="" dir="auto">02｜設計工具與基本操作</h2><p id="408cca07-25fd-802c-b691-f8db43eb910a" class="" dir="auto"><strong>使用工具：Canva</strong></p><p id="408cca07-25fd-801f-bb48-f440bb3b4c7c" class="" dir="auto">本次學習的功能包含：</p><ul id="408cca07-25fd-803d-b52f-e78e95e4a235" class="bulleted-list" dir="auto"><li style="list-style-type:disc">從空白畫布開始設計，不使用現成範本。</li></ul><ul id="408cca07-25fd-808f-ba42-c3b2b48bf6d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運用 HEX 色碼自訂配色。</li></ul><ul id="408cca07-25fd-8046-98a1-dc85b2cf236d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇具有一致視覺風格的插畫素材。</li></ul><ul id="408cca07-25fd-803e-930d-e83fcc7a3c26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整圖片大小、位置、圖層與排列。</li></ul><ul id="408cca07-25fd-8099-9792-e6ac7c2ec67e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配不同字體建立文字階層。</li></ul><ul id="408cca07-25fd-80d8-90a4-e44226edc4de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用留白、對比及色彩比例改善構圖。</li></ul><h3 id="408cca07-25fd-8064-b699-fc2572679869" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-8031-bb6b-c2131cc7e8c9" class="" dir="auto"><strong>我：</strong> Canva 中建議的調色盤是 AI 建議的，還是它預設的？</p><p id="408cca07-25fd-80ba-9555-cae9b207d1f9" class="" dir="auto"><strong>AI：</strong> Canva 的建議調色盤主要是系統提供的配色組合，不能直接認定是 AI 即時生成。建議將配色當成參考與分析對象，而不是直接採用的答案。</p><p id="408cca07-25fd-8083-808a-f11919db4d4d" class="" dir="auto"><strong>學習重點：</strong> 設計工具能提供素材與配色選項，但最終仍需要依照設計主題及視覺傳達目的進行判斷。</p><hr id="408cca07-25fd-80bf-a629-f174b8e3d1d5" dir="auto"/><h1 id="408cca07-25fd-80e5-941c-ec44ce6a242f" class="" dir="auto">Part 1｜Summer Bloom 夏日花園海報</h1><h2 id="408cca07-25fd-8088-ac29-e41e52fbf304" class="" dir="auto">03｜設計構思與素材選擇</h2><p id="408cca07-25fd-804a-8e58-e5597ecc9ecc" class="" dir="auto">以花卉插畫作為主要視覺，希望呈現溫暖、活潑、清新且帶有復古感的夏日氛圍。</p><p id="408cca07-25fd-80ff-a79e-c8043875269e" class="" dir="auto">選擇的插畫具有以下特徵：</p><ul id="408cca07-25fd-8022-af53-e15974293296" class="bulleted-list" dir="auto"><li style="list-style-type:disc">珊瑚粉、深藍、橄欖綠與黃色的配色。</li></ul><ul id="408cca07-25fd-8066-9702-ce6a6d1efb46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不規則且略帶手繪感的花瓣形狀。</li></ul><ul id="408cca07-25fd-8008-aaff-cc2c8d13db40" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用扁平色塊，沒有明顯的寫實光影。</li></ul><ul id="408cca07-25fd-80f6-97a6-dff027a2c081" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過點狀與短線條增加童趣感。</li></ul><h3 id="408cca07-25fd-80ef-bd4f-cc27862fc66f" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-80d4-9a40-e0c6b28979a1" class="" dir="auto"><strong>我：</strong> 如果我想使用這樣的圖案來做設計，你有什麼建議？</p><p id="408cca07-25fd-807c-bc04-d2eeabd11286" class="" dir="auto"><strong>AI：</strong> 建議選擇一朵主要花卉作為視覺焦點，再以其他花朵作為陪襯，透過比例、位置與色彩建立層次。</p><hr id="408cca07-25fd-803e-95dc-fa1057f9d983" dir="auto"/><h2 id="408cca07-25fd-80ed-8eb7-e8b753c26b85" class="" dir="auto">04｜構圖探索與調整</h2><p id="408cca07-25fd-8072-95ff-d162a835e925" class="" dir="auto">設計初期以最大花朵的邊緣作為其他元素的排列基準，但實際操作後發現，物件即使圍繞主體排列，也不一定能形成平衡的畫面。</p><h3 id="408cca07-25fd-8054-a9da-d23116339816" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-8009-b18a-f8a4fcc421bd" class="" dir="auto"><strong>我：</strong> 我是以最大花朵的邊緣來做其他物件的排列，但我感覺我得再調整他們的大小。</p><p id="408cca07-25fd-802a-983d-fa053c41ebab" class="" dir="auto"><strong>AI：</strong> 除了位置之外，還需要建立大小階層，讓主花、次要花卉及角落裝飾具有不同的視覺重量。</p><h3 id="408cca07-25fd-802f-8cfb-cff99434aa5b" class="" dir="auto">修改內容</h3><ul id="408cca07-25fd-80ff-a38c-ef47f411cd6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整主花與次要花卉的比例。</li></ul><ul id="408cca07-25fd-8092-9a3f-fd203c1b0d91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">縮小左上深藍色花枝。</li></ul><ul id="408cca07-25fd-8035-aec0-d4991be0a9be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整黃色花卉的位置及大小。</li></ul><ul id="408cca07-25fd-80f5-97cf-ec8956e97a2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將部分花卉安排在畫布邊緣。</li></ul><ul id="408cca07-25fd-804a-aa5c-f82df094f618" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留右側留白，作為文字區域。</li></ul><h3 id="408cca07-25fd-8050-b535-eb07953eb505" class="" dir="auto">理論應用</h3><p id="408cca07-25fd-80c8-b9ad-e294cfbeea1e" class="" dir="auto"><strong>視覺階層：</strong> 利用大小、位置與色彩對比區分主要及次要元素。</p><p id="408cca07-25fd-80be-bac5-d3858e758a0e" class="" dir="auto"><strong>非對稱平衡：</strong> 透過左側大型花卉與右側文字建立視覺平衡。</p><p id="408cca07-25fd-8070-bf70-cdd8b95329c5" class="" dir="auto"><strong>留白：</strong> 避免所有區域都被裝飾填滿，使主視覺更加突出。</p><hr id="408cca07-25fd-8037-ae23-c9970cda0945" dir="auto"/><h2 id="408cca07-25fd-80ba-93dd-e82d5093feef" class="" dir="auto">05｜配色調整</h2><p id="408cca07-25fd-809c-9b43-f50bd2271234" class="" dir="auto">初稿使用較明亮的黃色，後來為了讓花卉色彩更統一，將黃色調整成低彩度的芥末黃。</p><h3 id="408cca07-25fd-8026-9db3-c72d039b8166" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-80e8-9280-f650885a9cc2" class="" dir="auto"><strong>我：</strong> 黃色建議改成什麼色號？</p><p id="408cca07-25fd-8048-bea0-f65c012c660b" class="" dir="auto"><strong>AI：</strong> 可以嘗試柔和芥末黃 <code>#D9AD55</code>，保留夏日的溫暖感，同時降低黃色花朵的視覺搶眼程度。</p><h3 id="408cca07-25fd-8085-b027-c3cb4ff088c3" class="" dir="auto">主要配色</h3><table id="408cca07-25fd-8052-b89b-ca03fcb73b5d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="408cca07-25fd-808c-9c45-dc6375e6ffda" dir="ltr"><th id="Ibe&lt;" class="simple-table-header-color simple-table-header">色彩</th><th id="Vix&gt;" class="simple-table-header-color simple-table-header">色碼</th><th id="~`N:" class="simple-table-header-color simple-table-header">用途</th></tr></thead><tbody><tr id="408cca07-25fd-805f-a298-f81e2339cd51" dir="ltr"><td id="Ibe&lt;" class="">奶油米白</td><td id="Vix&gt;" class="">#FFF3DE</td><td id="~`N:" class="">背景</td></tr><tr id="408cca07-25fd-8048-890e-e37cdb171f87" dir="ltr"><td id="Ibe&lt;" class="">珊瑚粉</td><td id="Vix&gt;" class="">#F7A394</td><td id="~`N:" class="">主花</td></tr><tr id="408cca07-25fd-8032-bcc2-e995c0299b22" dir="ltr"><td id="Ibe&lt;" class="">深藍</td><td id="Vix&gt;" class="">#31577D</td><td id="~`N:" class="">標題、枝葉</td></tr><tr id="408cca07-25fd-803b-9e14-d260ebd974d0" dir="ltr"><td id="Ibe&lt;" class="">橄欖綠</td><td id="Vix&gt;" class="">#657F32</td><td id="~`N:" class="">葉片</td></tr><tr id="408cca07-25fd-80f0-a087-e050ae41b8dc" dir="ltr"><td id="Ibe&lt;" class="">芥末黃</td><td id="Vix&gt;" class="">#D9AD55</td><td id="~`N:" class="">次要花卉</td></tr></tbody></table><p id="408cca07-25fd-8085-b023-efd6b597166e" class="" dir="auto"><strong>理論應用：</strong> 色彩不需要平均分配，而是透過主色、輔助色與點綴色建立視覺秩序。</p><hr id="408cca07-25fd-80c1-83db-fe609a7c8e20" dir="auto"/><h2 id="408cca07-25fd-8011-990a-d13da46ec1ce" class="" dir="auto">06｜字體搭配與視覺階層</h2><p id="408cca07-25fd-807d-a61a-d6fdfd1aeafe" class="" dir="auto">以「Summer Bloom」為主標題，使用厚重圓潤字體搭配手寫風格字體。</p><p id="408cca07-25fd-80a5-b88b-d6f53fbe897e" class="" dir="auto">初稿使用黑色文字，後來調整為深藍色，使標題與花卉插畫的色彩更加一致。</p><h3 id="408cca07-25fd-809e-aad9-e9cf29e6648b" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-8089-aab4-dbdf5557ba1c" class="" dir="auto"><strong>我：</strong> 右邊需要加入更多花卉嗎？</p><p id="408cca07-25fd-800a-abf9-d56888bd2025" class="" dir="auto"><strong>AI：</strong> 右側已經具有標題及次要花卉，不需要再增加完整的花朵。適當留白能讓文字更加突出。</p><h3 id="408cca07-25fd-8057-bc55-f31acab122c3" class="" dir="auto">修改內容</h3><ul id="408cca07-25fd-805b-b5aa-e542244d3970" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將標題改成深藍色。</li></ul><ul id="408cca07-25fd-80f8-af7d-fdc6af905c60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整 Summer 與 Bloom 的大小及排列。</li></ul><ul id="408cca07-25fd-80d1-90cb-d42526f3905f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將標題移往右側留白區域。</li></ul><ul id="408cca07-25fd-80d6-8598-c93e8c0e84b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入標語「Let yourself bloom this summer.」。</li></ul><ul id="408cca07-25fd-803b-a638-eeb09fe88f85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">移除風格不一致的裝飾葉片。</li></ul><h3 id="408cca07-25fd-806c-8bc0-d7d29ce7da5b" class="" dir="auto">理論應用</h3><p id="408cca07-25fd-8023-af18-e388292363b6" class="" dir="auto"><strong>字體個性：</strong> 圓潤字體與手寫字體傳達活潑、自然的感受。</p><p id="408cca07-25fd-8036-b8e9-e4b82d2a125f" class="" dir="auto"><strong>對比原則：</strong> 不同字重與字體形式建立主次關係。</p><p id="408cca07-25fd-803e-8e67-f546ee8fd0ab" class="" dir="auto"><strong>接近性原則：</strong> 將相關文字安排在接近的位置，形成共同的資訊區域。</p><hr id="408cca07-25fd-8086-9fe4-ef84d114557c" dir="auto"/><h2 id="408cca07-25fd-809a-b3d7-e069ff53ac3a" class="" dir="auto">07｜Summer Bloom 作品展示</h2><p id="408cca07-25fd-8007-bd29-dc417090d94c" class="" dir="auto">
+</p><figure id="408cca07-25fd-80cf-967a-fb4f8b610c4e" class="image" data-notion-image="images/canva-summer-bloom.png" dir="ltr"><a href="images/canva-summer-bloom.png"><img style="width:692px" src="images/canva-summer-bloom.png"/></a></figure><h3 id="408cca07-25fd-809d-add8-f1aab45a9a52" class="" dir="auto">作品連結</h3><p id="408cca07-25fd-803e-90ae-fb8067791234" class="" dir="auto"><a href="https://canva.link/ii401w541oisjx0">https://canva.link/ii401w541oisjx0</a></p><hr id="408cca07-25fd-80ce-969e-f0d04d4a0cbb" dir="auto"/><h1 id="408cca07-25fd-8072-817e-fe72e0835102" class="" dir="auto">Part 2｜Dessert Time 甜點生活紀錄</h1><h2 id="408cca07-25fd-8056-8963-f02196b2edf4" class="" dir="auto">08｜設計構思</h2><p id="408cca07-25fd-8039-bb12-f47ca58ab183" class="" dir="auto">以 Instagram 限時動態為形式，最初選擇紅絲絨蛋糕照片與去背磅蛋糕圖片，希望設計一張分享日常甜點的作品。</p><p id="408cca07-25fd-8088-a651-d539cc7703b8" class="" dir="auto">經過討論後，決定以「甜點手帳 × 拼貼風格」作為主要方向，而非商業甜點廣告。</p><h3 id="408cca07-25fd-8043-adbd-ed018e80fdd5" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-80b5-820f-c187755270f6" class="" dir="auto"><strong>我：</strong> 如果是以分享自己吃到的甜點為方向呢？</p><p id="408cca07-25fd-80ca-b98e-d516775e3d6e" class="" dir="auto"><strong>AI：</strong> 可以改成甜點日記的方向，透過照片、文字與裝飾元素，呈現個人生活紀錄，而不只是展示蛋糕。</p><h3 id="408cca07-25fd-8032-a88a-e896bf444492" class="" dir="auto">設計方向</h3><ul id="408cca07-25fd-8098-a9a8-d481af93ca5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拍立得照片外框。</li></ul><ul id="408cca07-25fd-8005-acc0-eec695e93abd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油色背景。</li></ul><ul id="408cca07-25fd-8081-8dbf-c6d63196e212" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手寫風格文字。</li></ul><ul id="408cca07-25fd-80b5-a714-dc99347b3ffb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙膠帶與甜點貼圖。</li></ul><ul id="408cca07-25fd-8067-a15b-ea4e73ce59f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">少量花卉裝飾。</li></ul><hr id="408cca07-25fd-8021-92c8-e401e82c7bac" dir="auto"/><h2 id="408cca07-25fd-805d-a13c-f9e24d342238" class="" dir="auto">09｜配色探索</h2><p id="408cca07-25fd-8049-a9ef-e06211e9e12a" class="" dir="auto">原本使用灰色背景，但與希望營造的溫暖、生活化氛圍不完全一致，因此改為奶油米色。</p><h3 id="408cca07-25fd-8053-97df-c3bfe9412fef" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-8055-9a4b-fe784c46ccd7" class="" dir="auto"><strong>我：</strong> 馬卡龍改顏色會不會比較和諧？</p><p id="408cca07-25fd-8072-8b2b-cc0a195ef31c" class="" dir="auto"><strong>AI：</strong> 建議嘗試低彩度、偏暖的粉色，讓它與紅絲絨蛋糕及焦糖色系更加協調。</p><h3 id="408cca07-25fd-8030-ba10-da2f82012fbb" class="" dir="auto">主要配色</h3><table id="408cca07-25fd-803a-b853-eaf75c8aca87" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="408cca07-25fd-80b8-a72b-c537a67e16e3" dir="ltr"><th id="?Z[?" class="simple-table-header-color simple-table-header">色彩</th><th id="Bgky" class="simple-table-header-color simple-table-header">色碼</th><th id="jB\K" class="simple-table-header-color simple-table-header">用途</th></tr></thead><tbody><tr id="408cca07-25fd-8029-8dc9-dfb174fc2075" dir="ltr"><td id="?Z[?" class="">紙張米白</td><td id="Bgky" class="">#F5E8D6</td><td id="jB\K" class="">背景</td></tr><tr id="408cca07-25fd-808d-8944-d7e74355ad75" dir="ltr"><td id="?Z[?" class="">咖啡棕</td><td id="Bgky" class="">#754D3E</td><td id="jB\K" class="">標題、文字</td></tr><tr id="408cca07-25fd-8097-a867-dae1247685f0" dir="ltr"><td id="?Z[?" class="">乾燥玫瑰</td><td id="Bgky" class="">#B86A66</td><td id="jB\K" class="">裝飾</td></tr><tr id="408cca07-25fd-80ce-876a-ffd99606ac8b" dir="ltr"><td id="?Z[?" class="">奶茶玫瑰粉</td><td id="Bgky" class="">#DDA6A0</td><td id="jB\K" class="">馬卡龍改色參考</td></tr><tr id="408cca07-25fd-8037-a9b3-ff398f5a25c4" dir="ltr"><td id="?Z[?" class="">奶茶杏</td><td id="Bgky" class="">#E9CCB1</td><td id="jB\K" class="">輔助色</td></tr></tbody></table><p id="408cca07-25fd-80a7-adda-cb3b9d06d9b0" class="" dir="auto"><strong>理論應用：</strong> 從照片本身提取主要色彩，再延伸成整體配色系統，使不同元素具有一致的色彩關係。</p><hr id="408cca07-25fd-805c-8e5e-fb2d6a6d69e3" dir="auto"/><h2 id="408cca07-25fd-8037-bd89-e9d3bcbaaa36" class="" dir="auto">10｜素材選擇與刪減</h2><p id="408cca07-25fd-807f-8ba3-d45b6b02b454" class="" dir="auto">設計初期加入多種甜點素材，包含馬卡龍、草莓蛋糕切片、杯子蛋糕及擠花袋等。</p><p id="408cca07-25fd-80e9-8224-faeb5515efb9" class="" dir="auto">但裝飾元素過多，容易分散觀眾對主要照片的注意力，因此逐步減少素材。</p><h3 id="408cca07-25fd-8056-ac6f-dcd340456db3" class="" dir="auto">AI 對話節錄</h3><p id="408cca07-25fd-80da-ad75-c4475db6791c" class="" dir="auto"><strong>我：</strong> 我覺得磅蛋糕好像很難融入畫面，所以把它刪掉了，這樣如何？</p><p id="408cca07-25fd-80b9-98c2-ef983df29c60" class="" dir="auto"><strong>AI：</strong> 刪除磅蛋糕後，紅絲絨蛋糕成為更加明確的視覺焦點，作品也更接近個人甜點日記的方向。</p><h3 id="408cca07-25fd-8025-91f2-ebd74eec3579" class="" dir="auto">修改內容</h3><ul id="408cca07-25fd-809c-b4a8-d71b8a0e7cca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">移除擠花袋及杯子蛋糕。</li></ul><ul id="408cca07-25fd-8000-a3aa-fae09968e932" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整馬卡龍與草莓蛋糕切片的比例。</li></ul><ul id="408cca07-25fd-8041-89fa-c78fad82aebe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">刪除與整體構圖不易融合的磅蛋糕。</li></ul><ul id="408cca07-25fd-80f1-83bb-f777396e1a0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入格紋紙膠帶及花卉邊條。</li></ul><ul id="408cca07-25fd-80ce-b0e2-c574f0b53f1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留紅絲絨蛋糕作為主要視覺。</li></ul><p id="408cca07-25fd-8044-a24e-f92cfdf94c44" class="" dir="auto"><strong>理論應用：</strong> 透過刪減素材強化視覺階層，避免多個主體互相競爭。</p><hr id="408cca07-25fd-80d4-be79-eaa5544e7641" dir="auto"/><h2 id="408cca07-25fd-80b2-8b30-c824f5ad84b3" class="" dir="auto">11｜文字與版面設計</h2><p id="408cca07-25fd-80d3-b52a-dc731f337073" class="" dir="auto">最終將紅絲絨蛋糕照片放入拍立得外框，加入紙膠帶，並使用簡短文字營造生活紀錄感。</p><h3 id="408cca07-25fd-80a0-951f-ce37fa4ae93d" class="" dir="auto">文字內容</h3><p id="408cca07-25fd-80dc-84f2-c0d3112816ae" class="" dir="auto"><strong>主標題：</strong> Dessert time</p><p id="408cca07-25fd-80a8-a0d4-c71d8464f17b" class="" dir="auto"><strong>手寫短句：</strong> Today&#x27;s little happiness ♡</p><h3 id="408cca07-25fd-808d-9e1a-f8f5e877f51f" class="" dir="auto">構圖安排</h3><ul id="408cca07-25fd-8074-948a-c08ef0a3c929" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上方：圓潤字體標題。</li></ul><ul id="408cca07-25fd-80e3-9365-f199e591f8ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中央：紅絲絨蛋糕與拍立得外框。</li></ul><ul id="408cca07-25fd-8034-98eb-e8a363383d1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">照片下方：手寫風格短句。</li></ul><ul id="408cca07-25fd-8077-a381-e63011227cf4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">照片角落：甜點貼圖與紙膠帶。</li></ul><ul id="408cca07-25fd-8008-819a-dba137de02fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">底部：淡粉色花卉邊條。</li></ul><h3 id="408cca07-25fd-807d-9eea-c0fd36e26503" class="" dir="auto">理論應用</h3><p id="408cca07-25fd-8000-91cb-c4750dcd11b8" class="" dir="auto"><strong>視覺階層：</strong> 透過照片面積、文字大小及位置建立閱讀順序。</p><p id="408cca07-25fd-8006-b422-de731f201bc6" class="" dir="auto"><strong>重疊：</strong> 利用紙膠帶與外框交疊，增加拼貼層次。</p><p id="408cca07-25fd-803f-a648-efc745f12df9" class="" dir="auto"><strong>重複與一致性：</strong> 透過米白、暖粉及咖啡棕建立統一風格。</p><p id="408cca07-25fd-80d4-a67c-f3ac0210d3a2" class="" dir="auto"><strong>接近性原則：</strong> 將照片與手寫短句組合成一個完整的生活紀錄區域。</p><hr id="408cca07-25fd-805f-bb49-e03fd5188530" dir="auto"/><h2 id="408cca07-25fd-805e-962e-cf47e50243ba" class="" dir="auto">12｜Dessert Time 作品展示</h2><figure id="408cca07-25fd-80b7-9ca0-ecc0b2f93b10" class="image" data-notion-image="images/canva-dessert-time.png" dir="ltr"><a href="images/canva-dessert-time.png"><img style="width:691.9921875px" src="images/canva-dessert-time.png"/></a></figure><h3 id="408cca07-25fd-80ec-807a-ca7292fb73c6" class="" dir="auto">作品連結</h3><p id="408cca07-25fd-80fa-b47e-f16ccb4be201" class="" dir="auto"><a href="https://canva.link/nh2kiwz0jfwhmxy">https://canva.link/nh2kiwz0jfwhmxy</a></p><hr id="408cca07-25fd-8026-adb2-c6164f933652" dir="auto"/><h2 id="408cca07-25fd-80c6-90d4-f630a49f126f" class="" dir="auto">13｜兩件作品的比較</h2><table id="408cca07-25fd-8040-a704-c288b7132f59" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="408cca07-25fd-802b-8dd2-d4ddd513d06a" dir="ltr"><th id="CRH&gt;" class="simple-table-header-color simple-table-header">比較項目</th><th id="qYOJ" class="simple-table-header-color simple-table-header">Summer Bloom</th><th id="xCxV" class="simple-table-header-color simple-table-header">Dessert Time</th></tr></thead><tbody><tr id="408cca07-25fd-8070-9940-cf0200b6c8c8" dir="ltr"><td id="CRH&gt;" class="">設計形式</td><td id="qYOJ" class="">主題海報</td><td id="xCxV" class="">Instagram 限時動態</td></tr><tr id="408cca07-25fd-80a3-8fea-e6ea970ac037" dir="ltr"><td id="CRH&gt;" class="">主要素材</td><td id="qYOJ" class="">手繪花卉插畫</td><td id="xCxV" class="">甜點照片與貼圖</td></tr><tr id="408cca07-25fd-8090-b5cc-f68956ca82c9" dir="ltr"><td id="CRH&gt;" class="">配色風格</td><td id="qYOJ" class="">清新、復古、活潑</td><td id="xCxV" class="">溫暖、柔和、生活感</td></tr><tr id="408cca07-25fd-8006-978c-f305c478f6bb" dir="ltr"><td id="CRH&gt;" class="">字體搭配</td><td id="qYOJ" class="">圓潤粗體＋手寫字</td><td id="xCxV" class="">圓潤標題＋手寫短句</td></tr><tr id="408cca07-25fd-8017-9fa6-de92648353da" dir="ltr"><td id="CRH&gt;" class="">構圖方式</td><td id="qYOJ" class="">非對稱平衡</td><td id="xCxV" class="">中央構圖與拼貼</td></tr><tr id="408cca07-25fd-801e-8ad8-e43d26df4aa9" dir="ltr"><td id="CRH&gt;" class="">主要挑戰</td><td id="qYOJ" class="">物件比例與留白</td><td id="xCxV" class="">素材取捨與風格統一</td></tr><tr id="408cca07-25fd-80ae-a649-dc812ed90f12" dir="ltr"><td id="CRH&gt;" class="">理論應用</td><td id="qYOJ" class="">視覺重量、對比、留白</td><td id="xCxV" class="">接近性、重疊、視覺階層</td></tr></tbody></table><hr id="408cca07-25fd-8070-ba1a-f1a90a1e79c3" dir="auto"/><h2 id="408cca07-25fd-8029-8c9e-d08db85a99b2" class="" dir="auto">14｜與 AI 討論的學習方式</h2><p id="408cca07-25fd-8090-94a8-ddd78622f419" class="" dir="auto">這次沒有直接套用 Canva 範本，而是從空白畫布開始，透過實際操作與 AI 討論，不斷修正設計。</p><p id="408cca07-25fd-800d-a4ce-ccb45ac63b22" class="" dir="auto">在討論過程中，AI 協助將一些原本比較主觀的視覺感受，連結到具體的設計理論。</p><p id="408cca07-25fd-808e-b503-dc72ade907b5" class="" dir="auto">例如：</p><ul id="408cca07-25fd-80db-929a-dd0608600c78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面太滿，可以從留白與視覺階層分析。</li></ul><ul id="408cca07-25fd-80af-90d6-edf71f3e87cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">素材不協調，可以比較色彩、形狀及插畫風格。</li></ul><ul id="408cca07-25fd-803d-9150-deebf7b674b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">元素太突兀，可以檢查大小、位置與視覺重量。</li></ul><ul id="408cca07-25fd-80aa-9573-f1c26bcef442" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與照片缺乏連結，可以運用接近性與對齊原則。</li></ul><p id="408cca07-25fd-80bf-9dba-d9bb67288e94" class="" dir="auto">不過，AI 的建議仍需要透過實際修改與比較進行判斷，而不是完全照單全收。</p><hr id="408cca07-25fd-80cc-b072-d0733fe8bd96" dir="auto"/><h2 id="408cca07-25fd-80de-bf31-f093103b4f73" class="" dir="auto">15｜學習心得與反思</h2><p id="408cca07-25fd-8002-a1da-f37a0ea4af16" class="" dir="auto">這次透過 Canva 進行設計練習，並搭配 AI 討論，讓我對視覺設計有了更深入的理解。過去在製作圖片時，我通常比較依賴自己的直覺，覺得哪個顏色好看、哪個元素適合就直接放上去，但透過這次與 AI 共學，我開始學習從配色、構圖、視覺平衡及整體風格等不同角度思考設計。</p><p id="408cca07-25fd-8095-a60f-f496880b9cac" class="" dir="auto">在製作夏日花園主題海報時，我原先以最大花朵的邊緣作為其他元素的排列依據，但在與 AI 討論後，我才發現構圖不只是將物件排列整齊，還需要考慮視覺重心、留白及元素之間的關係。另外，在製作甜點主題的限時動態時，我也遇到了不同素材難以融入畫面的問題。起初我嘗試透過調整磅蛋糕及馬卡龍的顏色，讓整體畫面更加協調，但後來發現有些元素即使經過調整，仍然不一定適合，因此最後選擇刪除磅蛋糕。這讓我體會到，設計並不是加入越多元素就越豐富，有時候適當刪減反而能讓畫面更加完整。</p><p id="408cca07-25fd-807e-9015-ff30a2df4b9c" class="" dir="auto">我認為與 AI 共學最大的優點，是能夠在設計過程中即時獲得不同角度的建議。相較於過去自己反覆嘗試，AI 不只能提供具體的色號或排版方向，也能協助我分析畫面不協調的原因，讓修改不再只是憑感覺。不過，我也發現 AI 的建議不一定完全符合自己想呈現的風格，因此仍然需要透過實際操作、比較與判斷，決定哪些建議值得採納。</p><p id="408cca07-25fd-8066-a5fa-e836d52cb512" class="" dir="auto">這次練習讓我覺得，<strong>AI 更像是一個可以反覆討論的設計夥伴，而不是直接替我完成作品的工具。</strong> 透過不斷提出問題、調整作品，再重新檢視成果，我不只學會了 Canva 的操作，也逐漸培養出分析設計的能力。比起單純完成一張好看的圖片，我認為更重要的收穫是開始理解每個設計選擇背後的原因，並學習如何在 AI 的建議與自己的美感判斷之間取得平衡。</p><hr id="408cca07-25fd-80d8-a18e-daf808531463" dir="auto"/><h2 id="408cca07-25fd-80b5-b43d-f091148fd04e" class="" dir="auto">16｜與ＡＩ共學對話連結</h2><p id="408cca07-25fd-800a-9b82-df5f7669a0d0" class="" dir="auto"><a href="https://chatgpt.com/share/6ae34ca9-27c4-83ee-baa7-4230cf2bb555">https://chatgpt.com/share/6ae34ca9-27c4-83ee-baa7-4230cf2bb555</a></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

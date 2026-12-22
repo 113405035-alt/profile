@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>影片作品展示｜Portfolio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f6f0;
+  color: #493f35;
+  font-family: "Noto Sans TC", sans-serif;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 24px 80px;
+}
+
+.back {
+  text-decoration: none;
+  color: #718c78;
+  font-size: 14px;
+}
+
+header {
+  text-align: center;
+  padding: 65px 0 40px;
+}
+
+.eyebrow {
+  color: #8da58e;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #8c877e;
+  font-size: 15px;
+}
+
+.video-box {
+  background: #fff;
+  padding: 12px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(80, 65, 40, 0.07);
+}
+
+.video-box iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+
+.info {
+  margin-top: 45px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e9e5db;
+  border-radius: 18px;
+}
+
+.info h2 {
+  color: #708b76;
+  font-size: 21px;
+}
+
+.info p {
+  color: #77736b;
+  font-size: 15px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 65px;
+  color: #aaa397;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .container {
+    padding: 25px 16px 55px;
+  }
+  header {
+    padding: 45px 0 30px;
+  }
+  .info {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <a class="back" href="../index.html">
+    ← 返回個人網站
+  </a>
+
+  <header>
+    <div class="eyebrow">MY CREATIVE PORTFOLIO</div>
+    <h1>影片作品展示</h1>
+    <div class="subtitle">
+      記錄創意、設計與每一次的實作成果。
+    </div>
+  </header>
+
+  <div class="video-box">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/SkILGCV3obw"
+      title="影片作品展示"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <section class="info">
+    <h2>作品介紹</h2>
+    <p>
+      在這裡介紹這部影片的主題、創作理念
+      以及希望透過影像傳達的內容。
+    </p>
+
+    <h2>創作紀錄</h2>
+    <p>
+      記錄從企劃發想、視覺設計、拍攝
+      到剪輯製作的過程與學習成果。
+    </p>
+  </section>
+
+  <footer>
+    CREATIVE WORK · PERSONAL PORTFOLIO
+  </footer>
+
+</div>
+</body>
+</html>
